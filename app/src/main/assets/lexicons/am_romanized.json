@@ -1,0 +1,87 @@
+{
+  "language": "AMHARIC",
+  "rules": [
+    {
+      "id": "am_rom_threat",
+      "category": "THREAT",
+      "slot": "THREAT_VIOLENCE",
+      "pattern": "\\b(egedilshalehu|gedilshalehu|egedilhalhu|atefashalehu|emetashalehu|wagashin tagenyalesh|nefsishin)\\b",
+      "weight": 2.4,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Romanized Amharic threat of physical harm"
+    },
+    {
+      "id": "am_rom_asset",
+      "category": "BLACKMAIL",
+      "slot": "BLACKMAIL_ASSET",
+      "pattern": "\\b(foton|fotoshin|mistirshin|video shin|videoshin)\\b",
+      "weight": 0.65,
+      "requiresCoSignal": true,
+      "isStrongTrigger": false,
+      "signalDescription": "Romanized Amharic reference to private photo/video"
+    },
+    {
+      "id": "am_rom_exposure",
+      "category": "BLACKMAIL",
+      "slot": "BLACKMAIL_EXPOSURE",
+      "pattern": "\\b(ilekewalehu|iletfewalehu|aserachalehu|agaltalehu|lebetesebsh)\\b",
+      "weight": 1.5,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Romanized Amharic exposure/leak threat"
+    },
+    {
+      "id": "am_rom_extortion",
+      "category": "BLACKMAIL",
+      "slot": "EXTORTION_DEMAND",
+      "pattern": "\\b(birr laki|birr kalakish|genzeb laki|kalseteshign|kalkefelsh|birr amchi)\\b",
+      "weight": 2.05,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Romanized Amharic extortion demand"
+    },
+    {
+      "id": "am_rom_stalking",
+      "category": "CYBERSTALKING",
+      "slot": "SURVEILLANCE_STALKING",
+      "pattern": "\\b(asadedshalehu|ekettelshalehu|ketelshalehu|yet endalesh awkalehu|betishin awkalehu)\\b",
+      "weight": 2.25,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Romanized Amharic stalking or tracking cue"
+    },
+    {
+      "id": "am_rom_harassment",
+      "category": "HARASSMENT",
+      "slot": "HARASSMENT_ABUSE",
+      "pattern": "\\b(shermuta|dedeb|atrebim|waga yeleshim)\\b",
+      "weight": 1.9,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Romanized Amharic severe insult or harassment"
+    }
+  ],
+  "contextGuards": {
+    "negation": [
+      "algedilshim",
+      "algodashim",
+      "alilekewim"
+    ],
+    "quotesOrAwareness": [
+      "sile tinkosa",
+      "news",
+      "report"
+    ],
+    "idiomOrSong": [],
+    "affectionateOrBanter": [
+      "ewedishalehu",
+      "ameseginalehu",
+      "selam nesh",
+      "dehna hugni",
+      "ayzosh",
+      "keld new",
+      "haha"
+    ]
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "language": "AFAAN_OROMO",
+  "rules": [
+    {
+      "id": "om_threat_lethal",
+      "category": "THREAT",
+      "slot": "THREAT_VIOLENCE",
+      "pattern": "\\b(si ajjeesa|sin ajjeesa|lubbuu kee nan baasa|ni duuta|si rukuta|si miidha|jireenya kee nan balleessa|si balleessa)\\b",
+      "weight": 2.5,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Afaan Oromoo explicit threat of harm"
+    },
+    {
+      "id": "om_threat_intimidation",
+      "category": "THREAT",
+      "slot": "THREAT_VIOLENCE",
+      "pattern": "\\b(nagaa hin argattu|si hin dhiisu|ni gaabbita|ni gaabbitu|miidhaa sirraan)\\b",
+      "weight": 1.9,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Afaan Oromoo intimidation or safety threat"
+    },
+    {
+      "id": "om_blackmail_asset",
+      "category": "BLACKMAIL",
+      "slot": "BLACKMAIL_ASSET",
+      "pattern": "\\b(suuraa kee|viidiyoo kee|iccitii kee|fakkii kee)\\b",
+      "weight": 0.65,
+      "requiresCoSignal": true,
+      "isStrongTrigger": false,
+      "signalDescription": "Afaan Oromoo reference to private photo/video (needs co-signal)"
+    },
+    {
+      "id": "om_blackmail_exposure",
+      "category": "BLACKMAIL",
+      "slot": "BLACKMAIL_EXPOSURE",
+      "pattern": "\\b(nan maxxansa|nan saaxila|maatii keetti nan erga|interneetii irratti nan|uummataaf nan baasa|nama hundatti nan agarsiisa|nan baasa)\\b",
+      "weight": 1.5,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Afaan Oromoo threat to publish or expose private media"
+    },
+    {
+      "id": "om_extortion_demand",
+      "category": "BLACKMAIL",
+      "slot": "EXTORTION_DEMAND",
+      "pattern": "\\b(qarshii ergi|qarshii naaf ergi|maallaqa naaf ergi|yoo hin ergine|qarshii kenni|kaffali yoo didde|qarshii yoo hin ergine)\\b",
+      "weight": 2.1,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Afaan Oromoo extortion or conditional payment demand"
+    },
+    {
+      "id": "om_doxxing_asset",
+      "category": "DOXXING",
+      "slot": "DOXXING_PRIVATE_INFO",
+      "pattern": "\\b(lakkoofsa bilbilaa kee|teessoo kee|eenyummaa kee|bakka hojii kee)\\b",
+      "weight": 0.7,
+      "requiresCoSignal": true,
+      "isStrongTrigger": false,
+      "signalDescription": "Afaan Oromoo reference to private phone/address info"
+    },
+    {
+      "id": "om_cyberstalking",
+      "category": "CYBERSTALKING",
+      "slot": "SURVEILLANCE_STALKING",
+      "pattern": "\\b(si hordofa|bakka ati jirtu beeka|mana kee beeka|si eegaan jira|duuba kee jira|bilbila kee nan hordofa|dhokachuu hin dandeessu)\\b",
+      "weight": 2.3,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Afaan Oromoo tracking or cyberstalking cue"
+    },
+    {
+      "id": "om_sexual_harassment",
+      "category": "SEXUAL_HARASSMENT",
+      "slot": "SEXUAL_HARASSMENT",
+      "pattern": "\\b(suuraa qullaa|qaama kee agarsiisi|na waliin buli|sharmuuxa|gaaffii saalqunnamtii)\\b",
+      "weight": 2.3,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Afaan Oromoo sexual harassment or degrading slur"
+    },
+    {
+      "id": "om_coercion",
+      "category": "COERCION",
+      "slot": "COERCION_ISOLATION",
+      "pattern": "\\b(namatti hin himin|iccitii haa ta'u|kophaa kee koottu|filannoo hin qabdu|eenyuyyuu si hin amanu)\\b",
+      "weight": 1.9,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Afaan Oromoo coercive secrecy or ultimatum"
+    },
+    {
+      "id": "om_impersonation",
+      "category": "IMPERSONATION",
+      "slot": "IMPERSONATION_DECEPTION",
+      "pattern": "\\b(maqaa keetiin akaawuntii|piroofaayilii sobaa)\\b",
+      "weight": 1.95,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Afaan Oromoo impersonation cue"
+    },
+    {
+      "id": "om_harassment",
+      "category": "HARASSMENT",
+      "slot": "HARASSMENT_ABUSE",
+      "pattern": "\\b(gowwaa|gatii hin qabdu|xuraawaa|doofaa|callisi ati)\\b",
+      "weight": 1.85,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Afaan Oromoo targeted abusive language"
+    }
+  ],
+  "contextGuards": {
+    "negation": [
+      "si hin miidhu",
+      "si hin ajjeesu",
+      "hin maxxansu",
+      "hin saaxilu",
+      "si hin hordofu",
+      "hin doorsisu"
+    ],
+    "quotesOrAwareness": [
+      "hubannoo",
+      "barnoota",
+      "oduu",
+      "qorannoo",
+      "ittisa doorsisaa",
+      "fakkeenya",
+      "fiilmii",
+      "na doorsise",
+      "hiriyaa koo gargaaruuf"
+    ],
+    "idiomOrSong": [
+      "kolfee du'e",
+      "sirba"
+    ],
+    "affectionateOrBanter": [
+      "sin jaalladha",
+      "galatoomi",
+      "nagaa ooli",
+      "nagaa buli",
+      "baga nagaan",
+      "obboleettii",
+      "maatii",
+      "jaalala",
+      "ayyaana gaarii",
+      "akkam jirta",
+      "nagaan ooli",
+      "qoosaadha",
+      "qoosaa jira",
+      "hahaha"
+    ]
+  }
+}

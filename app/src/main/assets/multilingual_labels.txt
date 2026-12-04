@@ -1,0 +1,2 @@
+THREAT_CLASSES=safe,harassment,threat,blackmail,cyberstalking,sexual_harassment,coercion,impersonation,doxxing,manipulative
+LANGUAGE_CLASSES=en,am,om

@@ -1,0 +1,6 @@
+{
+  "name": "SafeHer Ethiopia",
+  "description": "Privacy-first, offline-capable personal digital safety agent protecting women and girls in Ethiopia with on-device multi-lingual threat detection and an AES-256-GCM encrypted local Evidence Vault.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

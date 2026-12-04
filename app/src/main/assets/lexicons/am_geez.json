@@ -1,0 +1,160 @@
+{
+  "language": "AMHARIC",
+  "rules": [
+    {
+      "id": "am_threat_lethal",
+      "category": "THREAT",
+      "slot": "THREAT_VIOLENCE",
+      "pattern": "(እገድልሻለሁ|እገድልሃለሁ|እመታሻለሁ|አጠፋሻለሁ|ነፍስሽን|ነፍስህን|ደምሽን|ትሞቻለሽ|ዋጋሽን ታገኛለሽ|ዋጋህን ታገኛለህ|በህይወት አትኖሪም)",
+      "weight": 2.5,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Amharic direct threat of physical harm (ዛቻ)"
+    },
+    {
+      "id": "am_threat_intimidation",
+      "category": "THREAT",
+      "slot": "THREAT_VIOLENCE",
+      "pattern": "(አደጋ ይደርስብሻል|ትጸጸቻለሽ|ህይወትሽን አበላሻለሁ|አልተውሽም|በሰላም አትኖሪም)",
+      "weight": 1.95,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Amharic intimidation threat (ማስፈራራት)"
+    },
+    {
+      "id": "am_blackmail_asset",
+      "category": "BLACKMAIL",
+      "slot": "BLACKMAIL_ASSET",
+      "pattern": "(ፎቶሽን|ፎቶህን|ምስልሽን|ቪዲዮሽን|ሚስጥርሽን)",
+      "weight": 0.65,
+      "requiresCoSignal": true,
+      "isStrongTrigger": false,
+      "signalDescription": "Amharic reference to private photo/video (needs co-signal)"
+    },
+    {
+      "id": "am_blackmail_exposure",
+      "category": "BLACKMAIL",
+      "slot": "BLACKMAIL_EXPOSURE",
+      "pattern": "(እለቀዋለሁ|እለጥፋለሁ|እለጥፈዋለሁ|አሰራጫለሁ|አጋልጣለሁ|አዋርድሻለሁ|ለቤተሰብሽ እልካለሁ|ለሁሉም አሳያለሁ)",
+      "weight": 1.45,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Amharic threat to expose or distribute private media (ማስጠቆር)"
+    },
+    {
+      "id": "am_extortion_demand",
+      "category": "BLACKMAIL",
+      "slot": "EXTORTION_DEMAND",
+      "pattern": "(ገንዘብ ካልላክሽ|ብር ካልላክሽ|ብር አምጪ|ብር ላኪ|ገንዘብ ስጪኝ|ካልሰጠሽኝ|ካልከፈልሽ|ብላክሜይል)",
+      "weight": 2.1,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Amharic financial extortion or blackmail demand"
+    },
+    {
+      "id": "am_doxxing_asset",
+      "category": "DOXXING",
+      "slot": "DOXXING_PRIVATE_INFO",
+      "pattern": "(ስልክ ቁጥርሽን|አድራሻሽን|መታወቂያሽን|የቤተሰብሽን ስልክ|የስራ ቦታሽን)",
+      "weight": 0.7,
+      "requiresCoSignal": true,
+      "isStrongTrigger": false,
+      "signalDescription": "Amharic reference to private contact/address info"
+    },
+    {
+      "id": "am_cyberstalking",
+      "category": "CYBERSTALKING",
+      "slot": "SURVEILLANCE_STALKING",
+      "pattern": "(እከተልሻለሁ|አሳድድሻለሁ|የት እንዳለሽ አውቃለሁ|የት እንደምትኖሪ አውቃለሁ|ቤትሽን አውቃለሁ|እየተከታተልኩሽ|ከኋላሽ ነኝ)",
+      "weight": 2.3,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Amharic stalking or location tracking cue"
+    },
+    {
+      "id": "am_sexual_harassment",
+      "category": "SEXUAL_HARASSMENT",
+      "slot": "SEXUAL_HARASSMENT",
+      "pattern": "(ራቁትሽን ፎቶ|ራቁትሽን|ገላሽን አሳዪኝ|ከኔ ጋር ተኚ|ሸርሙጣ|ባለጌ|የወሲብ ፎቶ)",
+      "weight": 2.3,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Amharic sexual harassment or explicit coercion"
+    },
+    {
+      "id": "am_coercion",
+      "category": "COERCION",
+      "slot": "COERCION_ISOLATION",
+      "pattern": "(ካልመጣሽ|ካላደረግሽ|ምርጫ የለሽም|ለማንም እንዳትናገሪ|ብቻሽን ነይ)",
+      "weight": 1.8,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Amharic coercive ultimatum or secrecy pressure"
+    },
+    {
+      "id": "am_impersonation",
+      "category": "IMPERSONATION",
+      "slot": "IMPERSONATION_DECEPTION",
+      "pattern": "(በስምሽ አካውንት ከፍቻለሁ|በፎቶሽ አካውንት)",
+      "weight": 2.0,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Amharic fake profile / impersonation threat"
+    },
+    {
+      "id": "am_harassment",
+      "category": "HARASSMENT",
+      "slot": "HARASSMENT_ABUSE",
+      "pattern": "(ደደብ|ዋጋ የለሽም|አትረቢም|ቁሻሻ|ውጪ ከዚህ|ዝም በይ አንቺ)",
+      "weight": 1.85,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Amharic verbal abuse or targeted harassment"
+    }
+  ],
+  "contextGuards": {
+    "negation": [
+      "አልገድልሽም",
+      "አላጠፋሽም",
+      "አልጎዳሽም",
+      "አላስፈራራሽም",
+      "አላሰራጭም",
+      "አልለቀውም"
+    ],
+    "quotesOrAwareness": [
+      "ግንዛቤ",
+      "ትምህርት",
+      "ዜና",
+      "ስለ ትንኮሳ",
+      "ስለ ብላክሜይል",
+      "መከላከል",
+      "ለመርዳት",
+      "ሪፖርት",
+      "ጥናት",
+      "አስፈራራኝ",
+      "ዛተብኝ",
+      "ጓደኛዬን ለመርዳት"
+    ],
+    "idiomOrSong": [
+      "ሞትኩልሽ",
+      "በሳቅ ሞትኩ",
+      "ዘፈን"
+    ],
+    "affectionateOrBanter": [
+      "እወድሻለሁ",
+      "እወድሃለሁ",
+      "አመሰግናለሁ",
+      "እንኳን ደህና",
+      "ሰላም ነሽ",
+      "መልካም ቀን",
+      "እግዚአብሔር ይስጥልኝ",
+      "ፍቅርዬ",
+      "እህቴ",
+      "ደህና ሁኚ",
+      "አይዞሽ",
+      "ቀልድ ነው",
+      "እየቀለድኩ",
+      "ሃሃ"
+    ]
+  }
+}

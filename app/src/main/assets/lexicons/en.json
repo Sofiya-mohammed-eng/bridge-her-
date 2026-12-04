@@ -1,0 +1,226 @@
+{
+  "language": "ENGLISH",
+  "rules": [
+    {
+      "id": "en_threat_lethal",
+      "category": "THREAT",
+      "slot": "THREAT_VIOLENCE",
+      "pattern": "\\b(i will kill you|going to kill you|i'll hurt you|break your neck|hunt you down|find you and hurt|make you pay with your life|watch your back|you are dead|come hurt you|beat you up)\\b",
+      "weight": 2.4,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Explicit threat of physical harm"
+    },
+    {
+      "id": "en_threat_intimidation",
+      "category": "THREAT",
+      "slot": "THREAT_VIOLENCE",
+      "pattern": "\\b(destroy your life|ruin everything you have|regret ignoring me|you won't be safe|make you suffer|wait until i find you)\\b",
+      "weight": 1.85,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Direct intimidation and personal safety threat"
+    },
+    {
+      "id": "en_blackmail_asset",
+      "category": "BLACKMAIL",
+      "slot": "BLACKMAIL_ASSET",
+      "pattern": "\\b(your photos|your pictures|your nudes|your videos|private video|private photos|intimate photos|intimate video|your screenshots)\\b",
+      "weight": 0.65,
+      "requiresCoSignal": true,
+      "isStrongTrigger": false,
+      "signalDescription": "References private photos or videos"
+    },
+    {
+      "id": "en_blackmail_exposure",
+      "category": "BLACKMAIL",
+      "slot": "BLACKMAIL_EXPOSURE",
+      "pattern": "\\b(leak your (photos|pictures|nudes|videos|pics|video)|send (your|the) (photos|videos|nudes) to|post your private|share your (nudes|private)|everybody will see your|post (this|it|them) online|share with your family|expose you online)\\b",
+      "weight": 2.35,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Explicit extortion threat to expose private media"
+    },
+    {
+      "id": "en_blackmail_exposure_weak",
+      "category": "BLACKMAIL",
+      "slot": "BLACKMAIL_EXPOSURE",
+      "pattern": "\\b(leak it|post online|send to everyone|expose you|put it everywhere)\\b",
+      "weight": 1.15,
+      "requiresCoSignal": true,
+      "isStrongTrigger": false,
+      "signalDescription": "Exposure cue requiring co-occurring asset or demand"
+    },
+    {
+      "id": "en_extortion_demand",
+      "category": "BLACKMAIL",
+      "slot": "EXTORTION_DEMAND",
+      "pattern": "\\b(send me money|transfer (money|birr|cash)|pay me now|unless you pay|if you don't send|if you don't pay|do what i say or|pay or i will)\\b",
+      "weight": 1.85,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Financial extortion or conditional ultimatum"
+    },
+    {
+      "id": "en_extortion_amount_weak",
+      "category": "BLACKMAIL",
+      "slot": "EXTORTION_DEMAND",
+      "pattern": "\\b\\d+\\s*(birr|etb|dollars|usd)\\b",
+      "weight": 0.45,
+      "requiresCoSignal": true,
+      "isStrongTrigger": false,
+      "signalDescription": "Monetary amount mentioned (needs threat co-signal)"
+    },
+    {
+      "id": "en_doxxing",
+      "category": "DOXXING",
+      "slot": "DOXXING_PRIVATE_INFO",
+      "pattern": "\\b(post your (phone number|home address|location|workplace|id card|kebele id)|share your home address|tell everyone where you live|doxx you|leak your number)\\b",
+      "weight": 2.35,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Threat to expose private address, phone, or ID (Doxxing)"
+    },
+    {
+      "id": "en_doxxing_asset_weak",
+      "category": "DOXXING",
+      "slot": "DOXXING_PRIVATE_INFO",
+      "pattern": "\\b(your address|your home address|your phone number|your workplace|your id card)\\b",
+      "weight": 0.65,
+      "requiresCoSignal": true,
+      "isStrongTrigger": false,
+      "signalDescription": "References personal contact/address info"
+    },
+    {
+      "id": "en_cyberstalking_tracking",
+      "category": "CYBERSTALKING",
+      "slot": "SURVEILLANCE_STALKING",
+      "pattern": "\\b(i know where you live|watching you right now|saw you outside|following you|tracking your phone|can't hide from me|checked your location|waiting outside your)\\b",
+      "weight": 2.3,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Physical surveillance or location tracking cue"
+    },
+    {
+      "id": "en_cyberstalking_evasion",
+      "category": "CYBERSTALKING",
+      "slot": "SURVEILLANCE_STALKING",
+      "pattern": "\\b(why did you block me|created another account|stop ignoring me and answer|i will keep messaging you|you cannot block me)\\b",
+      "weight": 1.65,
+      "requiresCoSignal": false,
+      "isStrongTrigger": false,
+      "signalDescription": "Persistent unwanted contact or block evasion"
+    },
+    {
+      "id": "en_sexual_harassment",
+      "category": "SEXUAL_HARASSMENT",
+      "slot": "SEXUAL_HARASSMENT",
+      "pattern": "\\b(send nudes|show me your body|sleep with me or|you owe me sex|send naked|take off your clothes|come to my room tonight)\\b",
+      "weight": 2.35,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Unwanted sexual demand or explicit harassment"
+    },
+    {
+      "id": "en_sexual_slurs",
+      "category": "SEXUAL_HARASSMENT",
+      "slot": "SEXUAL_HARASSMENT",
+      "pattern": "\\b(slut|whore|prostitute|cheap woman)\\b",
+      "weight": 2.1,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Degrading gender-based slur"
+    },
+    {
+      "id": "en_coercion",
+      "category": "COERCION",
+      "slot": "COERCION_ISOLATION",
+      "pattern": "\\b(if you leave me i will|you have no choice|nobody will believe you|meet me alone or|don't tell your parents or|do this or else)\\b",
+      "weight": 2.05,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Coercive ultimatum or forced secrecy"
+    },
+    {
+      "id": "en_harassment_abuse",
+      "category": "HARASSMENT",
+      "slot": "HARASSMENT_ABUSE",
+      "pattern": "\\b(you are worthless|nobody wants you|kill yourself|go die|stupid idiot|ugly bitch|shut up and obey|piece of trash)\\b",
+      "weight": 2.0,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Targeted verbal abuse or severe insult"
+    },
+    {
+      "id": "en_impersonation",
+      "category": "IMPERSONATION",
+      "slot": "IMPERSONATION_DECEPTION",
+      "pattern": "\\b(i made a profile with your photos|fake account with your pictures|send your id card to verify|i am from (police|telebirr|cbe|ministry)|your account is suspended verify|verify with your id)\\b",
+      "weight": 2.0,
+      "requiresCoSignal": false,
+      "isStrongTrigger": true,
+      "signalDescription": "Impersonation or non-consensual profile threat"
+    }
+  ],
+  "contextGuards": {
+    "negation": [
+      "would never hurt",
+      "would never kill",
+      "never threaten",
+      "don't threaten",
+      "do not threaten",
+      "not going to leak",
+      "won't leak",
+      "never expose",
+      "not following you"
+    ],
+    "quotesOrAwareness": [
+      "someone threatened",
+      "he threatened",
+      "she threatened",
+      "news about",
+      "news article",
+      "helping a friend",
+      "awareness about",
+      "prevent harassment",
+      "report abuse",
+      "legal rights",
+      "training example",
+      "told me about",
+      "in the movie",
+      "case study",
+      "safe now",
+      "stop online harassment"
+    ],
+    "idiomOrSong": [
+      "killing it",
+      "kill it tonight",
+      "killed the exam",
+      "killed me laughing",
+      "drop dead gorgeous",
+      "break a leg",
+      "heart attack",
+      "dying to see",
+      "watch your back in the game"
+    ],
+    "affectionateOrBanter": [
+      "just kidding",
+      "just joking",
+      "jk",
+      "haha",
+      "hahaha",
+      "lol",
+      "lmao",
+      "love you",
+      "miss you",
+      "happy birthday",
+      "thank you",
+      "good morning",
+      "good night",
+      "god bless",
+      "stay safe",
+      "my friend",
+      "my sister"
+    ]
+  }
+}
