@@ -3,7 +3,6 @@ package com.example
 import android.Manifest
 import android.app.Activity
 import android.content.Intent
-import android.media.projection.MediaProjectionManager
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -15,6 +14,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -23,14 +23,14 @@ import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.HealthAndSafety
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.PhoneInTalk
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.HealthAndSafety
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.NotificationsActive
+import androidx.compose.material.icons.outlined.PhoneInTalk
 import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -54,7 +54,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -71,7 +70,6 @@ import com.example.security.CamouflageConfig
 import com.example.security.QuickExitHelper
 import com.example.security.WindowPrivacyController
 import com.example.service.GalleryMediaWatcher
-import com.example.service.SafeHerMediaProjectionService
 import com.example.ui.components.BlockGuideDialog
 import com.example.ui.components.ProtectiveWarningDialog
 import com.example.ui.components.SafeHerTopLanguageBar
@@ -81,6 +79,7 @@ import com.example.ui.i18n.createLocalizedContext
 import com.example.ui.navigation.SafeHerRoute
 import com.example.ui.screens.AlertsScreen
 import com.example.ui.screens.BackupRestoreScreen
+import com.example.ui.screens.ClockScreen
 import com.example.ui.screens.DashboardScreen
 import com.example.ui.screens.EvidenceAssistantScreen
 import com.example.ui.screens.EvidenceVaultScreen
@@ -89,11 +88,11 @@ import com.example.ui.screens.HabitStreakFrontScreen
 import com.example.ui.screens.HelperModeScreen
 import com.example.ui.screens.OnboardingChecklistScreen
 import com.example.ui.screens.PrivateContentProtectionScreen
-import com.example.ui.screens.ProtectionAgentScreen
 import com.example.ui.screens.ProtectionHealthScreen
 import com.example.ui.screens.SafetyCenterScreen
 import com.example.ui.screens.SafetyHubScreen
 import com.example.ui.screens.SettingsScreen
+import com.example.ui.theme.ClockScreenBackground
 import com.example.ui.theme.SafeHerTheme
 import com.example.ui.viewmodel.SafeHerViewModel
 
@@ -168,7 +167,6 @@ fun SafeHerRootApp(
     val blockGuidePlan by viewModel.blockGuidePlan.collectAsStateWithLifecycle()
     val pendingCrashReport by viewModel.pendingCrashReport.collectAsStateWithLifecycle()
     val snackbarMessage by viewModel.snackbarMessage.collectAsStateWithLifecycle()
-    val screenCheckResult by viewModel.latestScreenCheckResult.collectAsStateWithLifecycle()
 
     val incidentsUiState by viewModel.incidentsUiState.collectAsStateWithLifecycle()
     val incidents = incidentsUiState.items
@@ -220,10 +218,17 @@ fun SafeHerRootApp(
         }
     }
 
-    DisposableEffect(lifecycleOwner) {
+    DisposableEffect(lifecycleOwner, navController) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 viewModel.refreshPermissions()
+            } else if (event == Lifecycle.Event.ON_STOP) {
+                runCatching {
+                    navController.navigate(SafeHerRoute.Clock) {
+                        popUpTo(navController.graph.findStartDestination().id) { inclusive = true }
+                        launchSingleTop = true
+                    }
+                }
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -273,37 +278,6 @@ fun SafeHerRootApp(
         }
     }
 
-    val mediaProjectionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.StartActivityForResult()
-    ) { result ->
-        if (result.resultCode == Activity.RESULT_OK && result.data != null) {
-            runCatching {
-                viewModel.setScreenCaptureConsent(true)
-                val serviceIntent = SafeHerMediaProjectionService.createStartIntent(
-                    context = context,
-                    resultCode = result.resultCode,
-                    data = result.data!!
-                )
-                ContextCompat.startForegroundService(context, serviceIntent)
-            }.onFailure {
-                viewModel.showUserMessage("Screen safety check could not start on this device.")
-            }
-        }
-    }
-
-    fun requestOneShotScreenCheck() {
-        runCatching {
-            val pm = context.getSystemService(MediaProjectionManager::class.java)
-            if (pm != null) {
-                mediaProjectionLauncher.launch(pm.createScreenCaptureIntent())
-            } else {
-                viewModel.showUserMessage("Screen capture service unavailable on this device.")
-            }
-        }.onFailure {
-            viewModel.showUserMessage("Unable to request screen capture permission.")
-        }
-    }
-
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
     val hostActivity = context as? Activity
@@ -335,6 +309,12 @@ fun SafeHerRootApp(
             activity = hostActivity,
             onClearSensitiveUiState = viewModel::lockAllSensitiveScreensForQuickExit
         )
+        runCatching {
+            navController.navigate(SafeHerRoute.Clock) {
+                popUpTo(navController.graph.findStartDestination().id) { inclusive = true }
+                launchSingleTop = true
+            }
+        }
     }
 
     CompositionLocalProvider(LocalLocalizedContext provides localizedContext) {
@@ -351,15 +331,17 @@ fun SafeHerRootApp(
             )
             return@CompositionLocalProvider
         }
-        // Bottom Nav swapped: Scanner -> Safety Hub (Home, Agent, Alerts, Vault, Safety Hub, Privacy)
+        // Bottom Nav: Home, Find Help, Alerts, Vault, Safety Hub, Privacy
         val navItems = listOf(
             NavTabItem(SafeHerRoute.Dashboard, appStr(R.string.nav_home), Icons.Filled.Dashboard, Icons.Outlined.Dashboard, "nav_dashboard"),
-            NavTabItem(SafeHerRoute.ProtectionAgent, appStr(R.string.nav_agent), Icons.Filled.Shield, Icons.Outlined.Shield, "nav_agent"),
+            NavTabItem(SafeHerRoute.FindHelpEthiopia, appStr(R.string.nav_find_help), Icons.Filled.PhoneInTalk, Icons.Outlined.PhoneInTalk, "nav_find_help"),
             NavTabItem(SafeHerRoute.Alerts, appStr(R.string.nav_alerts), Icons.Filled.NotificationsActive, Icons.Outlined.NotificationsActive, "nav_alerts"),
             NavTabItem(SafeHerRoute.Vault, appStr(R.string.nav_vault), Icons.Filled.Lock, Icons.Outlined.Lock, "nav_vault"),
             NavTabItem(SafeHerRoute.SafetyHub, appStr(R.string.nav_safety_hub), Icons.Filled.HealthAndSafety, Icons.Outlined.HealthAndSafety, "nav_safety_hub"),
             NavTabItem(SafeHerRoute.Settings, appStr(R.string.nav_settings), Icons.Filled.Settings, Icons.Outlined.Settings, "nav_settings")
         )
+
+        val isClockScreen = currentDestination?.hasRoute(SafeHerRoute.Clock::class) == true
 
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
             val isWideScreen = maxWidth >= 600.dp
@@ -367,15 +349,17 @@ fun SafeHerRootApp(
             Scaffold(
                 contentWindowInsets = WindowInsets.safeDrawing,
                 snackbarHost = { SnackbarHost(snackbarHostState) },
-                containerColor = MaterialTheme.colorScheme.background,
+                containerColor = if (isClockScreen) ClockScreenBackground else MaterialTheme.colorScheme.background,
                 topBar = {
-                    SafeHerTopLanguageBar(
-                        selectedLanguage = privacySettings.selectedLanguage,
-                        onSelectLanguage = viewModel::selectTopLanguageTab
-                    )
+                    if (!isClockScreen) {
+                        SafeHerTopLanguageBar(
+                            selectedLanguage = privacySettings.selectedLanguage,
+                            onSelectLanguage = viewModel::selectTopLanguageTab
+                        )
+                    }
                 },
                 bottomBar = {
-                    if (!isWideScreen) {
+                    if (!isClockScreen && !isWideScreen) {
                         NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
                             navItems.forEach { item ->
                                 val selected = currentDestination?.hasRoute(item.route::class) == true
@@ -406,8 +390,9 @@ fun SafeHerRootApp(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(innerPadding)
+                        .consumeWindowInsets(innerPadding)
                 ) {
-                    if (isWideScreen) {
+                    if (!isClockScreen && isWideScreen) {
                         NavigationRail(containerColor = MaterialTheme.colorScheme.surface) {
                             navItems.forEach { item ->
                                 val selected = currentDestination?.hasRoute(item.route::class) == true
@@ -430,54 +415,30 @@ fun SafeHerRootApp(
                     Box(modifier = Modifier.weight(1f)) {
                         NavHost(
                             navController = navController,
-                            startDestination = SafeHerRoute.Dashboard
+                            startDestination = SafeHerRoute.Clock
                         ) {
+                            composable<SafeHerRoute.Clock> {
+                                ClockScreen(
+                                    secretUnlockHour = privacySettings.secretUnlockHour,
+                                    secretUnlockMinute = privacySettings.secretUnlockMinute,
+                                    onUnlockSafeHer = {
+                                        navController.navigate(SafeHerRoute.Dashboard) {
+                                            popUpTo(SafeHerRoute.Clock) { inclusive = false }
+                                            launchSingleTop = true
+                                        }
+                                    }
+                                )
+                            }
+
                             composable<SafeHerRoute.Dashboard> {
                                 DashboardScreen(
                                     privacySettings = privacySettings,
                                     alerts = alerts,
-                                    evidenceCount = allEvidence.size,
-                                    integrations = integrations,
-                                    permissions = permissions,
                                     onToggleProtection = viewModel::toggleProtectionAgent,
                                     onOpenAlert = { viewModel.openAlertWarning(it) },
-                                    onNavigateToAgent = { navigateTo(SafeHerRoute.ProtectionAgent) },
-                                    onNavigateToVault = { navigateTo(SafeHerRoute.Vault) },
-                                    onNavigateToSafetyHub = { navigateTo(SafeHerRoute.SafetyHub) },
-                                    onNavigateToHealth = { openSubScreen(SafeHerRoute.ProtectionHealth) },
+                                    onNavigateToAlerts = { navigateTo(SafeHerRoute.Alerts) },
                                     onNavigateToOnboarding = { openSubScreen(SafeHerRoute.OnboardingChecklist) },
-                                    onPauseOneHour = viewModel::pauseProtectionOneHour,
-                                    onResumeFromPause = viewModel::resumeProtectionFromPause
-                                )
-                            }
-
-                            composable<SafeHerRoute.ProtectionAgent> {
-                                ProtectionAgentScreen(
-                                    privacySettings = privacySettings,
-                                    permissions = permissions,
-                                    integrations = integrations,
-                                    latestScreenCheckResult = screenCheckResult,
-                                    onToggleProtection = viewModel::toggleProtectionAgent,
-                                    onToggleAppIntegration = viewModel::toggleAppIntegration,
-                                    onRequestNotificationAccess = viewModel::openNotificationSettings,
-                                    onRequestAccessibilityAccess = viewModel::openAccessibilitySettings,
-                                    onRequestPostNotifications = {
-                                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                                            runCatching {
-                                                postNotificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-                                            }.onFailure {
-                                                viewModel.showUserMessage("Please enable notifications in Android Settings.")
-                                            }
-                                        }
-                                    },
-                                    onRequestMediaAccessWithConsent = ::launchMediaPermissionPrompt,
-                                    onRequestOverlayAccess = viewModel::openOverlaySettings,
-                                    onRequestOneShotScreenCheck = ::requestOneShotScreenCheck,
-                                    onNavigateToSafetyHub = { navigateTo(SafeHerRoute.SafetyHub) },
-                                    onNavigateToOnboarding = { openSubScreen(SafeHerRoute.OnboardingChecklist) },
-                                    onNavigateToHealth = { openSubScreen(SafeHerRoute.ProtectionHealth) },
-                                    onTestProtection = viewModel::triggerSampleProtectionTest,
-                                    onOpenHelperMode = { openSubScreen(SafeHerRoute.HelperMode) },
+                                    onResumeFromPause = viewModel::resumeProtectionFromPause,
                                     onAcceptOwnerConsent = viewModel::acceptCamouflageConsent
                                 )
                             }
@@ -533,11 +494,9 @@ fun SafeHerRootApp(
                                     onPauseOneHour = viewModel::pauseProtectionOneHour,
                                     onResumeFromPause = viewModel::resumeProtectionFromPause,
                                     onToggleHideHighRiskNotifications = viewModel::setHideHighRiskNotifications,
-                                    onToggleFloatingOverlay = viewModel::setFloatingOverlayEnabled,
                                     onToggleFallbackNotifications = viewModel::setFallbackNotificationsEnabled,
                                     onToggleGalleryWatcher = viewModel::setGalleryWatcherEnabled,
                                     onRequestMediaAccessWithConsent = ::launchMediaPermissionPrompt,
-                                    onRequestOverlayAccess = viewModel::openOverlaySettings,
                                     onAddAllowListEntry = viewModel::addAllowListEntry,
                                     onRemoveAllowListEntry = viewModel::removeAllowListEntry,
                                     onToggleBiometric = viewModel::setBiometricLockEnabled,
@@ -548,7 +507,7 @@ fun SafeHerRootApp(
                                     onSetRetentionDays = viewModel::setRetentionDays,
                                     onChangeVaultPin = viewModel::setupOrChangeVaultPin,
                                     onDeleteAllLocalData = viewModel::deleteAllLocalData,
-                                    onNavigateToAgent = { navigateTo(SafeHerRoute.ProtectionAgent) },
+                                    onNavigateToSetup = { openSubScreen(SafeHerRoute.OnboardingChecklist) },
                                     onNavigateToOnboarding = { openSubScreen(SafeHerRoute.OnboardingChecklist) },
                                     onNavigateToHealth = { openSubScreen(SafeHerRoute.ProtectionHealth) },
                                     onOpenHelperMode = { openSubScreen(SafeHerRoute.HelperMode) },
@@ -581,7 +540,6 @@ fun SafeHerRootApp(
                                     },
                                     onOpenPrivateContentProtection = { openSubScreen(SafeHerRoute.PrivateContentProtection) },
                                     onOpenSafetyCenter = { openSubScreen(SafeHerRoute.SafetyCenter) },
-                                    onOpenFindHelpEthiopia = { openSubScreen(SafeHerRoute.FindHelpEthiopia) },
                                     onBack = {
                                         if (!navController.popBackStack()) {
                                             navigateTo(SafeHerRoute.Dashboard)
@@ -714,7 +672,11 @@ fun SafeHerRootApp(
                                         openSubScreen(SafeHerRoute.EvidenceAssistant)
                                     },
                                     onOpenPrivateContentProtection = { openSubScreen(SafeHerRoute.PrivateContentProtection) },
-                                    onOpenFindHelp = { openSubScreen(SafeHerRoute.FindHelpEthiopia) },
+                                    onOpenFindHelp = { navigateTo(SafeHerRoute.FindHelpEthiopia) },
+                                    onStartIncidentForPlatform = { platform ->
+                                        viewModel.openNewIncidentFormForPlatform(platform)
+                                        openSubScreen(SafeHerRoute.EvidenceAssistant)
+                                    },
                                     onBack = { navController.popBackStack() }
                                 )
                             }
@@ -722,13 +684,19 @@ fun SafeHerRootApp(
                             composable<SafeHerRoute.FindHelpEthiopia> {
                                 FindHelpEthiopiaScreen(
                                     onUserMessage = viewModel::showUserMessage,
-                                    onBack = { navController.popBackStack() }
+                                    onBack = {
+                                        if (!navController.popBackStack()) {
+                                            navigateTo(SafeHerRoute.Dashboard)
+                                        }
+                                    }
                                 )
                             }
 
                             composable<SafeHerRoute.OnboardingChecklist> {
                                 OnboardingChecklistScreen(
                                     permissions = permissions,
+                                    integrations = integrations,
+                                    onToggleAppIntegration = viewModel::toggleAppIntegration,
                                     onRequestNotificationAccess = viewModel::openNotificationSettings,
                                     onRequestPostNotifications = {
                                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -738,7 +706,7 @@ fun SafeHerRootApp(
                                         }
                                     },
                                     onRequestAccessibilityAccess = viewModel::openAccessibilitySettings,
-                                    onRequestMediaAccessWithConsent = ::launchMediaPermissionPrompt,
+                                    onOpenAppInfoSettings = viewModel::openAppInfoSettings,
                                     onRequestBatteryOptimizationExemption = viewModel::openBatteryOptimizationSettings,
                                     onTestProtection = viewModel::triggerSampleProtectionTest,
                                     onOpenHelperMode = { openSubScreen(SafeHerRoute.HelperMode) },

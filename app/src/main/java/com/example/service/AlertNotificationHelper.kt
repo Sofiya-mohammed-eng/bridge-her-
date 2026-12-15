@@ -354,45 +354,6 @@ object AlertNotificationHelper {
             .build()
     }
 
-    fun buildMediaProjectionForegroundNotification(
-        context: Context,
-        languagePreference: LanguagePreference = LanguagePreference.AUTO,
-        discreet: Boolean = false,
-        streakMode: Boolean = false
-    ): Notification {
-        val locCtx = createLocalizedContext(context, languagePreference)
-        ensureChannels(context, languagePreference)
-        if (streakMode) {
-            val coded = CamouflageConfig.CodedAlertType.SERVICE_ACTIVE
-            return NotificationCompat.Builder(context, CHANNEL_REMINDERS)
-                .setSmallIcon(R.drawable.ic_notification_streak)
-                .setContentTitle(locCtx.getString(coded.codedTitleRes))
-                .setContentText(locCtx.getString(coded.codedBodyRes))
-                .setPriority(NotificationCompat.PRIORITY_LOW)
-                .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
-                .setOngoing(true)
-                .build()
-        }
-        val title = if (discreet) {
-            locCtx.getString(R.string.notif_discreet_fg_title)
-        } else {
-            locCtx.getString(R.string.notif_screen_check_title)
-        }
-        val body = if (discreet) {
-            locCtx.getString(R.string.notif_discreet_fg_body)
-        } else {
-            locCtx.getString(R.string.notif_screen_check_body)
-        }
-        return NotificationCompat.Builder(context, CHANNEL_PROTECTION)
-            .setSmallIcon(R.drawable.ic_notification_shield)
-            .setContentTitle(title)
-            .setContentText(body)
-            .setPriority(NotificationCompat.PRIORITY_LOW)
-            .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
-            .setOngoing(true)
-            .build()
-    }
-
     fun buildBackgroundProtectionNotification(
         context: Context,
         languagePreference: LanguagePreference = LanguagePreference.AUTO,

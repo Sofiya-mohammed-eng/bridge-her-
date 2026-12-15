@@ -134,7 +134,7 @@ data class BackupSafeSettings(
     val manualEngineLanguage: String,
     val autoDeleteRetentionDays: Int,
     val hideHighRiskNotifications: Boolean,
-    val floatingOverlayEnabled: Boolean,
+    val floatingOverlayEnabled: Boolean = false,
     val discreetNotificationsEnabled: Boolean,
     val backupReminderEnabled: Boolean,
     val backupReminderThreshold: Int
@@ -369,7 +369,7 @@ class EncryptedBackupManager(
                 manualEngineLanguage = settings.manualEngineLanguage.storageKey,
                 autoDeleteRetentionDays = settings.autoDeleteRetentionDays,
                 hideHighRiskNotifications = settings.hideHighRiskNotifications,
-                floatingOverlayEnabled = settings.floatingOverlayEnabled,
+                floatingOverlayEnabled = false,
                 discreetNotificationsEnabled = settings.discreetNotificationsEnabled,
                 backupReminderEnabled = settings.backupReminderEnabled,
                 backupReminderThreshold = settings.backupReminderThreshold
@@ -767,7 +767,6 @@ class EncryptedBackupManager(
             manualEngineLanguage = payload.safeSettings.manualEngineLanguage,
             autoDeleteRetentionDays = payload.safeSettings.autoDeleteRetentionDays,
             hideHighRiskNotifications = payload.safeSettings.hideHighRiskNotifications,
-            floatingOverlayEnabled = payload.safeSettings.floatingOverlayEnabled,
             discreetNotificationsEnabled = payload.safeSettings.discreetNotificationsEnabled,
             backupReminderEnabled = payload.safeSettings.backupReminderEnabled,
             backupReminderThreshold = payload.safeSettings.backupReminderThreshold

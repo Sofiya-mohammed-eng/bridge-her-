@@ -318,15 +318,15 @@ class SafeHerGrammarlyProtectionRobolectricTest {
         )
         controller.ensureDefaultIntegrationsSeeded()
 
-        // Allow-listed contact suppresses live alert
+        // CONTACT allow-list entries are rejected; only APP allow-listing suppresses live alerts
         controller.addAllowListEntry("CONTACT", "Trusted Lawyer", "Trusted Lawyer")
-        val skippedForContact = controller.processMonitoredText(
+        val contactNotSkipped = controller.processMonitoredText(
             sourcePackage = "com.whatsapp",
             senderLabel = "Trusted Lawyer",
-            rawText = "I will leak your photo test",
+            rawText = "Send 5000 birr or I will leak your photos",
             channelSource = "Notification"
         )
-        assertNull(skippedForContact)
+        assertNotNull(contactNotSkipped)
 
         // Allow-listed app package suppresses live alert
         controller.addAllowListEntry("APP", "org.telegram.messenger", "Telegram")
@@ -435,30 +435,29 @@ class SafeHerGrammarlyProtectionRobolectricTest {
     fun `compose ui navigates across all six bottom tabs subscreens and handles malformed share intent without crashing`() {
         composeRule.waitForIdle()
 
-        // Verify all 6 bottom tabs (Dashboard, Agent, Alerts, Vault, Safety Hub, Settings)
+        // Unlock SafeHer from ClockScreen disguise
+        composeRule.onNodeWithTag("secret_unlock_trigger").performClick()
+        composeRule.waitForIdle()
+
+        // Verify all 6 bottom tabs (Home, Find Help, Alerts, Vault, Safety Hub, Privacy)
         composeRule.onNodeWithTag("nav_dashboard").assertIsDisplayed()
         composeRule.onNodeWithTag("nav_scanner").assertDoesNotExist()
+        composeRule.onNodeWithTag("nav_agent").assertDoesNotExist()
 
-        composeRule.onNodeWithTag("nav_agent").assertIsDisplayed().performClick()
-        composeRule.waitForIdle()
-        composeRule.onNodeWithTag("agent_master_switch").assertIsDisplayed()
-
-        // Open Guided Setup Wizard from Agent screen, advance through steps 1..5, then finish
-        composeRule.onNodeWithTag("agent_open_onboarding_button").performScrollTo().performClick()
+        // Open 3-Step Guided Setup Wizard from Home, advance through steps 1..3, then finish
+        composeRule.onNodeWithTag("dashboard_onboarding_button").assertIsDisplayed().performClick()
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("onboarding_step_indicator").assertIsDisplayed()
-        repeat(4) {
+        repeat(2) {
             composeRule.onNodeWithTag("onboarding_next_button").performScrollTo().performClick()
             composeRule.waitForIdle()
         }
         composeRule.onNodeWithTag("onboarding_finish_button").performScrollTo().performClick()
         composeRule.waitForIdle()
 
-        // Open Protection Health from Agent screen, then navigate back
-        composeRule.onNodeWithTag("agent_open_health_button").performScrollTo().performClick()
+        composeRule.onNodeWithTag("nav_find_help").assertIsDisplayed().performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("health_back_button").performClick()
-        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("crisis_support_card").assertIsDisplayed()
 
         composeRule.onNodeWithTag("nav_alerts").assertIsDisplayed().performClick()
         composeRule.waitForIdle()

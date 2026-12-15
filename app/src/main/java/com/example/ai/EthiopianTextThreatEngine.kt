@@ -64,7 +64,8 @@ class EthiopianTextThreatEngine(
         manualAnalysisLanguage: LanguagePreference = LanguagePreference.ENGLISH,
         sourcePackage: String = "",
         senderLabel: String = "",
-        isOutgoing: Boolean = false
+        isOutgoing: Boolean = false,
+        isRepeatSenderWithin24h: Boolean = false
     ): TextThreatResult {
         if (neuralClassifierEnabled && liteRtEngine != null) {
             return liteRtEngine.analyze(
@@ -81,8 +82,17 @@ class EthiopianTextThreatEngine(
             manualAnalysisLanguage = manualAnalysisLanguage,
             sourcePackage = sourcePackage,
             senderLabel = senderLabel,
-            isOutgoing = isOutgoing
+            isOutgoing = isOutgoing,
+            isRepeatSenderWithin24h = isRepeatSenderWithin24h
         )
+    }
+
+    fun recordSenderThreatEvent(key: String, category: ThreatCategory, risk: RiskLevel, score: Float, now: Long = System.currentTimeMillis()) {
+        ruleEngine.recordSenderThreatEvent(key, category, risk, score, now)
+    }
+
+    fun getPriorThreatEvents(key: String, now: Long = System.currentTimeMillis()): List<RuleBasedThreatEngine.SenderThreatEvent> {
+        return ruleEngine.getPriorThreatEvents(key, now)
     }
     private fun normalizeText(input: String): String =
         LanguageDetector.normalizeApostrophes(input)

@@ -99,6 +99,7 @@ import com.example.ui.theme.RiskHighOnContainer
 import com.example.ui.theme.RiskLowSafeColor
 import com.example.ui.theme.RiskLowSafeContainer
 import com.example.ui.theme.RiskLowSafeOnContainer
+import com.example.ui.theme.RiskMediumColor
 import com.example.ui.theme.RiskMediumContainer
 import com.example.ui.theme.RiskMediumOnContainer
 import com.example.ui.components.SafeWrapLayout
@@ -1078,6 +1079,36 @@ private fun IncidentFormDialog(
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.testTag("incident_form_title")
                 )
+
+                Card(
+                    shape = RoundedCornerShape(14.dp),
+                    colors = CardDefaults.cardColors(containerColor = RiskMediumContainer.copy(alpha = 0.85f)),
+                    border = BorderStroke(1.dp, RiskMediumColor.copy(alpha = 0.6f)),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("suspect_form_safety_reminder_banner")
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Shield,
+                            contentDescription = null,
+                            tint = RiskMediumOnContainer,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Text(
+                            text = appStr(R.string.suspect_form_safety_reminder),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = RiskMediumOnContainer,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                }
 
                 Text(
                     text = appStr(R.string.evidence_field_category),

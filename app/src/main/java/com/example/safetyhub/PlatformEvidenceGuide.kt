@@ -101,6 +101,12 @@ object PlatformEvidenceGuide {
                     stability = FieldStability.STABLE
                 ),
                 GuidedPlatformField(
+                    key = PlatformFieldKey.MESSAGE_OR_POST_LINKS,
+                    labelRes = R.string.suspect_field_tg_message_link,
+                    howToFindRes = R.string.howto_tg_message_link,
+                    stability = FieldStability.STABLE
+                ),
+                GuidedPlatformField(
                     key = PlatformFieldKey.CURRENT_USERNAME,
                     labelRes = R.string.suspect_current_handle,
                     howToFindRes = R.string.howto_tg_username,
@@ -117,12 +123,6 @@ object PlatformEvidenceGuide {
                     labelRes = R.string.suspect_field_profile_link,
                     howToFindRes = R.string.howto_tg_profile_link,
                     stability = FieldStability.CAN_CHANGE
-                ),
-                GuidedPlatformField(
-                    key = PlatformFieldKey.MESSAGE_OR_POST_LINKS,
-                    labelRes = R.string.suspect_field_tg_message_link,
-                    howToFindRes = R.string.howto_tg_message_link,
-                    stability = FieldStability.STABLE
                 ),
                 GuidedPlatformField(
                     key = PlatformFieldKey.GROUP_NAME,
@@ -181,16 +181,22 @@ object PlatformEvidenceGuide {
             extraExportNoteRes = R.string.guide_fb_messenger_note,
             fields = listOf(
                 GuidedPlatformField(
-                    key = PlatformFieldKey.PROFILE_LINK,
-                    labelRes = R.string.suspect_field_fb_profile_link,
-                    howToFindRes = R.string.howto_fb_profile_link,
-                    stability = FieldStability.CAN_CHANGE
-                ),
-                GuidedPlatformField(
                     key = PlatformFieldKey.STABLE_ID,
                     labelRes = R.string.suspect_field_fb_id,
                     howToFindRes = R.string.howto_fb_numeric_id,
                     stability = FieldStability.STABLE
+                ),
+                GuidedPlatformField(
+                    key = PlatformFieldKey.MESSAGE_OR_POST_LINKS,
+                    labelRes = R.string.suspect_field_fb_permalinks,
+                    howToFindRes = R.string.howto_fb_permalinks,
+                    stability = FieldStability.STABLE
+                ),
+                GuidedPlatformField(
+                    key = PlatformFieldKey.PROFILE_LINK,
+                    labelRes = R.string.suspect_field_fb_profile_link,
+                    howToFindRes = R.string.howto_fb_profile_link,
+                    stability = FieldStability.CAN_CHANGE
                 ),
                 GuidedPlatformField(
                     key = PlatformFieldKey.CURRENT_USERNAME,
@@ -203,12 +209,6 @@ object PlatformEvidenceGuide {
                     labelRes = R.string.suspect_field_display_name,
                     howToFindRes = R.string.howto_fb_display_name,
                     stability = FieldStability.CAN_CHANGE
-                ),
-                GuidedPlatformField(
-                    key = PlatformFieldKey.MESSAGE_OR_POST_LINKS,
-                    labelRes = R.string.suspect_field_fb_permalinks,
-                    howToFindRes = R.string.howto_fb_permalinks,
-                    stability = FieldStability.STABLE
                 ),
                 GuidedPlatformField(
                     key = PlatformFieldKey.GROUP_NAME,
@@ -230,6 +230,18 @@ object PlatformEvidenceGuide {
             extraExportNoteRes = R.string.guide_ig_about_note,
             fields = listOf(
                 GuidedPlatformField(
+                    key = PlatformFieldKey.STABLE_ID,
+                    labelRes = R.string.suspect_field_ig_id,
+                    howToFindRes = R.string.howto_ig_numeric_id,
+                    stability = FieldStability.STABLE
+                ),
+                GuidedPlatformField(
+                    key = PlatformFieldKey.MESSAGE_OR_POST_LINKS,
+                    labelRes = R.string.suspect_field_post_permalinks,
+                    howToFindRes = R.string.howto_ig_post_links,
+                    stability = FieldStability.STABLE
+                ),
+                GuidedPlatformField(
                     key = PlatformFieldKey.PROFILE_LINK,
                     labelRes = R.string.suspect_field_profile_link,
                     howToFindRes = R.string.howto_ig_profile_link,
@@ -240,12 +252,6 @@ object PlatformEvidenceGuide {
                     labelRes = R.string.suspect_current_handle,
                     howToFindRes = R.string.howto_ig_username,
                     stability = FieldStability.CAN_CHANGE
-                ),
-                GuidedPlatformField(
-                    key = PlatformFieldKey.MESSAGE_OR_POST_LINKS,
-                    labelRes = R.string.suspect_field_post_permalinks,
-                    howToFindRes = R.string.howto_ig_post_links,
-                    stability = FieldStability.STABLE
                 ),
                 GuidedPlatformField(
                     key = PlatformFieldKey.IG_BIO_AND_FOLLOWERS,
@@ -261,6 +267,18 @@ object PlatformEvidenceGuide {
             warningBannerRes = R.string.guide_tiktok_weaker_warning,
             isWeakerEvidencePlatform = true,
             fields = listOf(
+                GuidedPlatformField(
+                    key = PlatformFieldKey.STABLE_ID,
+                    labelRes = R.string.suspect_field_tt_id,
+                    howToFindRes = R.string.howto_tt_numeric_id,
+                    stability = FieldStability.STABLE
+                ),
+                GuidedPlatformField(
+                    key = PlatformFieldKey.MESSAGE_OR_POST_LINKS,
+                    labelRes = R.string.suspect_field_video_links,
+                    howToFindRes = R.string.howto_tt_video_links,
+                    stability = FieldStability.STABLE
+                ),
                 GuidedPlatformField(
                     key = PlatformFieldKey.PROFILE_LINK,
                     labelRes = R.string.suspect_field_tiktok_share_link,
@@ -278,12 +296,6 @@ object PlatformEvidenceGuide {
                     labelRes = R.string.suspect_field_display_name,
                     howToFindRes = R.string.howto_tt_display_name,
                     stability = FieldStability.CAN_CHANGE
-                ),
-                GuidedPlatformField(
-                    key = PlatformFieldKey.MESSAGE_OR_POST_LINKS,
-                    labelRes = R.string.suspect_field_video_links,
-                    howToFindRes = R.string.howto_tt_video_links,
-                    stability = FieldStability.STABLE
                 )
             )
         )
@@ -299,16 +311,16 @@ object PlatformEvidenceGuide {
                     stability = FieldStability.STABLE
                 ),
                 GuidedPlatformField(
-                    key = PlatformFieldKey.SMS_CARRIER,
-                    labelRes = R.string.suspect_field_sms_carrier,
-                    howToFindRes = R.string.howto_sms_carrier,
-                    stability = FieldStability.CAN_CHANGE
-                ),
-                GuidedPlatformField(
                     key = PlatformFieldKey.SMS_CALL_TIMESTAMP,
                     labelRes = R.string.suspect_field_sms_call_time,
                     howToFindRes = R.string.howto_sms_timestamp,
                     stability = FieldStability.STABLE
+                ),
+                GuidedPlatformField(
+                    key = PlatformFieldKey.SMS_CARRIER,
+                    labelRes = R.string.suspect_field_sms_carrier,
+                    howToFindRes = R.string.howto_sms_carrier,
+                    stability = FieldStability.CAN_CHANGE
                 )
             )
         )
@@ -329,6 +341,12 @@ object PlatformEvidenceGuide {
                     stability = FieldStability.STABLE
                 ),
                 GuidedPlatformField(
+                    key = PlatformFieldKey.MESSAGE_OR_POST_LINKS,
+                    labelRes = R.string.suspect_field_post_message_links,
+                    howToFindRes = R.string.howto_other_links,
+                    stability = FieldStability.STABLE
+                ),
+                GuidedPlatformField(
                     key = PlatformFieldKey.CURRENT_USERNAME,
                     labelRes = R.string.suspect_current_handle,
                     howToFindRes = R.string.howto_other_username,
@@ -345,12 +363,6 @@ object PlatformEvidenceGuide {
                     labelRes = R.string.suspect_field_profile_link,
                     howToFindRes = R.string.howto_other_links,
                     stability = FieldStability.CAN_CHANGE
-                ),
-                GuidedPlatformField(
-                    key = PlatformFieldKey.MESSAGE_OR_POST_LINKS,
-                    labelRes = R.string.suspect_field_post_message_links,
-                    howToFindRes = R.string.howto_other_links,
-                    stability = FieldStability.STABLE
                 )
             )
         )

@@ -112,7 +112,8 @@ class SafeHerIntegrationRobolectricTest {
         assertTrue("Must disable cloud backup", xml.contains("android:allowBackup=\"false\""))
         assertTrue("Must declare NotificationListenerService", xml.contains("BIND_NOTIFICATION_LISTENER_SERVICE"))
         assertTrue("Must declare AccessibilityService", xml.contains("BIND_ACCESSIBILITY_SERVICE"))
-        assertTrue("Must declare mediaProjection FGS type", xml.contains("android:foregroundServiceType=\"mediaProjection\""))
+        assertFalse("Must NOT declare removed mediaProjection FGS type", xml.contains("mediaProjection"))
+        assertFalse("Must NOT declare FOREGROUND_SERVICE_MEDIA_PROJECTION", xml.contains("FOREGROUND_SERVICE_MEDIA_PROJECTION"))
         assertTrue("Must declare specialUse FGS type for opted-in Gallery Watcher", xml.contains("android:foregroundServiceType=\"specialUse\""))
         assertTrue("Must declare Share Sheet ACTION_SEND", xml.contains("android.intent.action.SEND"))
 

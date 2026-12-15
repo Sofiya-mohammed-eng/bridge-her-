@@ -656,7 +656,7 @@ private fun GuidedFieldInputBlock(
     onChange: (CapturedFieldValue) -> Unit
 ) {
     val isStable = fieldSpec.stability == FieldStability.STABLE
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -708,11 +708,18 @@ private fun GuidedFieldInputBlock(
             color = MutedSlateLavender
         )
 
+        Text(
+            text = appStr(R.string.suspect_how_found_label),
+            style = MaterialTheme.typography.labelSmall,
+            color = SubtleLavender,
+            fontWeight = FontWeight.SemiBold
+        )
+
         SafeWrapLayout(
             horizontalSpacing = 6.dp,
             verticalSpacing = 2.dp
         ) {
-            CaptureMethod.entries.forEach { method ->
+            CaptureMethod.userSelectable.forEach { method ->
                 val selected = value.howCaptured == method.storageKey
                 FilterChip(
                     selected = selected,
@@ -725,9 +732,47 @@ private fun GuidedFieldInputBlock(
                         )
                     },
                     label = { Text(appStr(method.labelRes), style = MaterialTheme.typography.labelSmall) },
-                    modifier = Modifier.minimumInteractiveComponentSize()
+                    modifier = Modifier
+                        .minimumInteractiveComponentSize()
+                        .testTag("method_chip_${fieldSpec.key.name.lowercase(Locale.US)}_${method.storageKey.lowercase(Locale.US)}")
                 )
             }
+        }
+
+        // Verification checkbox: "I reopened the profile with this ID to check it"
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .minimumInteractiveComponentSize(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Checkbox(
+                checked = value.verifiedByReopening,
+                onCheckedChange = { checked ->
+                    onChange(
+                        value.copy(
+                            verifiedByReopening = checked,
+                            capturedAtIso = value.capturedAtIso.ifBlank { VaultKeyManager.utcIsoNow() }
+                        )
+                    )
+                },
+                modifier = Modifier.testTag("reopened_check_${fieldSpec.key.name.lowercase(Locale.US)}")
+            )
+            Text(
+                text = appStr(R.string.suspect_reopened_check),
+                style = MaterialTheme.typography.bodySmall,
+                color = SubtleLavender
+            )
+        }
+
+        // Date and time captured
+        if (value.capturedAtIso.isNotBlank()) {
+            Text(
+                text = appStr(R.string.suspect_captured_time_fmt, value.capturedAtIso),
+                style = MaterialTheme.typography.labelSmall,
+                color = MutedSlateLavender,
+                modifier = Modifier.testTag("captured_time_${fieldSpec.key.name.lowercase(Locale.US)}")
+            )
         }
     }
 }

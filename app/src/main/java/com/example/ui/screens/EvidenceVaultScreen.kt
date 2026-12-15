@@ -279,6 +279,72 @@ fun EvidenceVaultScreen(
             }
 
             item {
+                val lastBackupFormatted = remember(privacySettings.lastBackupAtMs) {
+                    if (privacySettings.lastBackupAtMs <= 0L) null
+                    else SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(Date(privacySettings.lastBackupAtMs))
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = appStr(
+                            R.string.vault_last_backup_fmt,
+                            lastBackupFormatted ?: appStr(R.string.backup_never_label)
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = SubtleLavender,
+                        modifier = Modifier.testTag("vault_last_backup_text")
+                    )
+                    if (privacySettings.evidenceCountSinceBackup >= 5) {
+                        Card(
+                            shape = RoundedCornerShape(16.dp),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                            border = BorderStroke(1.dp, ElectricViolet.copy(alpha = 0.5f)),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("vault_backup_reminder_card")
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.Backup,
+                                    contentDescription = null,
+                                    tint = ElectricViolet,
+                                    modifier = Modifier.size(22.dp)
+                                )
+                                Column(
+                                    modifier = Modifier.weight(1f),
+                                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                                ) {
+                                    Text(
+                                        text = appStr(R.string.vault_backup_reminder_title),
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.SemiBold
+                                    )
+                                    Text(
+                                        text = appStr(R.string.vault_backup_reminder_body, privacySettings.evidenceCountSinceBackup),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MutedSlateLavender
+                                    )
+                                }
+                                OutlinedButton(
+                                    onClick = onOpenBackupRestore,
+                                    modifier = Modifier
+                                        .minimumInteractiveComponentSize()
+                                        .testTag("vault_reminder_open_backup_btn")
+                                ) {
+                                    Text(appStr(R.string.vault_open_backup_btn))
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            item {
                 OutlinedTextField(
                     value = vaultState.searchQuery,
                     onValueChange = onSearchChange,

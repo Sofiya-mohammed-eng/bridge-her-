@@ -19,21 +19,39 @@ import java.io.File
 import java.util.UUID
 
 enum class CaptureMethod(@StringRes val labelRes: Int, val storageKey: String) {
+    DESKTOP_SETTING(R.string.capture_method_desktop_setting, "DESKTOP_SETTING"),
+    PAGE_SOURCE(R.string.capture_method_page_source, "PAGE_SOURCE"),
+    LINK(R.string.capture_method_link, "LINK"),
+    CHAT_EXPORT(R.string.capture_method_chat_export, "CHAT_EXPORT"),
+    PHONE_NUMBER(R.string.capture_method_phone_number, "PHONE_NUMBER"),
+    OTHER(R.string.capture_method_other, "OTHER"),
+
+    // Legacy methods preserved for backward compatibility
     TYPED(R.string.capture_method_typed, "TYPED"),
     PASTED_FROM_LINK(R.string.capture_method_pasted_link, "PASTED_FROM_LINK"),
     FROM_EXPORT(R.string.capture_method_export, "FROM_EXPORT");
 
     companion object {
+        val userSelectable: List<CaptureMethod> = listOf(
+            DESKTOP_SETTING,
+            PAGE_SOURCE,
+            LINK,
+            CHAT_EXPORT,
+            PHONE_NUMBER,
+            OTHER
+        )
+
         fun fromStorageKey(key: String?): CaptureMethod =
-            entries.firstOrNull { it.storageKey.equals(key, ignoreCase = true) } ?: TYPED
+            entries.firstOrNull { it.storageKey.equals(key, ignoreCase = true) } ?: OTHER
     }
 }
 
 @Serializable
 data class CapturedFieldValue(
     val value: String = "",
-    val howCaptured: String = "TYPED",
-    val capturedAtIso: String = ""
+    val howCaptured: String = "OTHER",
+    val capturedAtIso: String = "",
+    val verifiedByReopening: Boolean = false
 ) {
     fun isNonBlank(): Boolean = value.isNotBlank()
 }

@@ -152,14 +152,7 @@ class SafeHerViewModel(
         container.protectionAgentController.observeHealthEvents()
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
-    private val _permissionSnapshot = MutableStateFlow(
-        PermissionStatusSnapshot(
-            notificationListenerGranted = false,
-            accessibilityServiceEnabled = false,
-            postNotificationsGranted = false,
-            screenCaptureConsentActive = false
-        )
-    )
+    private val _permissionSnapshot = MutableStateFlow(PermissionStatusSnapshot())
     val permissionSnapshot: StateFlow<PermissionStatusSnapshot> = _permissionSnapshot.asStateFlow()
 
     private val _isKeystoreActive = MutableStateFlow(false)
@@ -194,9 +187,6 @@ class SafeHerViewModel(
 
     private val _snackbarMessage = MutableStateFlow<String?>(null)
     val snackbarMessage: StateFlow<String?> = _snackbarMessage.asStateFlow()
-
-    val latestScreenCheckResult: StateFlow<MediaAnalysisResult?> =
-        container.protectionAgentController.latestScreenCheckResult
 
     // --- Safety Hub: Evidence Assistant & Cyberstalking Tracker ---
     private val _incidentsUiState = MutableStateFlow(IncidentsUiState())
@@ -310,12 +300,10 @@ class SafeHerViewModel(
     }
 
     private fun loadPendingCrashAsync() {
-        viewModelScope.launch(Dispatchers.IO) {
-            val crash = runCatching {
-                CrashGuardHandler.readPendingCrash(appContext)?.let { "${it.exceptionType}: ${it.summary}" }
-            }.getOrNull()
-            _pendingCrashReport.value = crash
-        }
+        val crash = runCatching {
+            CrashGuardHandler.readPendingCrash(appContext)?.let { "${it.exceptionType}: ${it.summary}" }
+        }.getOrNull()
+        _pendingCrashReport.value = crash
     }
 
     fun retryLoadIncidents() {
@@ -377,10 +365,9 @@ class SafeHerViewModel(
     }
 
     fun refreshPermissions() {
-        val screenConsent = privacySettings.value.screenCaptureConsentActive
         viewModelScope.launch(Dispatchers.IO) {
             val snap = runCatching {
-                container.protectionAgentController.getPermissionSnapshot(screenConsent)
+                container.protectionAgentController.getPermissionSnapshot()
             }.getOrNull() ?: return@launch
             _permissionSnapshot.value = snap
         }
@@ -429,12 +416,6 @@ class SafeHerViewModel(
         }
     }
 
-    fun setFloatingOverlayEnabled(enabled: Boolean) {
-        viewModelScope.launch {
-            container.privacyPreferencesRepository.setFloatingOverlayEnabled(enabled)
-        }
-    }
-
     fun setGalleryWatcherEnabled(enabled: Boolean) {
         viewModelScope.launch {
             container.privacyPreferencesRepository.setGalleryWatcherEnabled(enabled)
@@ -463,9 +444,9 @@ class SafeHerViewModel(
     }
 
     fun addAllowListEntry(entryType: String, identifier: String, displayLabel: String = identifier) {
-        if (identifier.isBlank()) return
+        if (identifier.isBlank() || !entryType.equals("APP", ignoreCase = true)) return
         viewModelScope.launch {
-            container.protectionAgentController.addAllowListEntry(entryType, identifier, displayLabel)
+            container.protectionAgentController.addAllowListEntry("APP", identifier, displayLabel)
             _snackbarMessage.value = locStr(R.string.msg_allowlist_added, displayLabel.ifBlank { identifier })
         }
     }
@@ -490,8 +471,16 @@ class SafeHerViewModel(
         container.protectionAgentController.openAccessibilitySettings()
     }
 
-    fun openOverlaySettings() {
-        container.protectionAgentController.openOverlaySettings()
+    fun openAppInfoSettings() {
+        runCatching {
+            val intent = Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                data = Uri.fromParts("package", appContext.packageName, null)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            appContext.startActivity(intent)
+        }.onFailure {
+            _snackbarMessage.value = locStr(R.string.error_generic_title)
+        }
     }
 
     fun openBatteryOptimizationSettings() {
@@ -511,13 +500,6 @@ class SafeHerViewModel(
             _snackbarMessage.value = locStr(
                 if (ok) R.string.msg_rebind_requested else R.string.msg_rebind_failed
             )
-        }
-    }
-
-    fun setScreenCaptureConsent(granted: Boolean) {
-        viewModelScope.launch {
-            container.privacyPreferencesRepository.setScreenCaptureConsent(granted)
-            refreshPermissions()
         }
     }
 
@@ -1370,6 +1352,17 @@ class SafeHerViewModel(
         _isIncidentFormOpen.value = true
     }
 
+    fun openNewIncidentFormForPlatform(platform: IncidentPlatform) {
+        _editingIncident.value = null
+        _incidentFormDraft.value = IncidentPrefillDraft(
+            platform = platform,
+            incidentDate = currentLocalDateString(),
+            incidentTime = currentLocalTimeString()
+        )
+        _requestedEvidenceTab.value = 0
+        _isIncidentFormOpen.value = true
+    }
+
     fun openEditIncidentForm(incident: IncidentRecordView) {
         _editingIncident.value = incident
         _incidentFormDraft.value = null
@@ -1724,6 +1717,13 @@ class SafeHerViewModel(
                 DiagnosticsLogger.logError(appContext, "DisguiseMode", err)
                 _snackbarMessage.value = err.message ?: locStr(R.string.error_generic_title)
             }
+        }
+    }
+
+    fun setSecretUnlockTime(hour: Int, minute: Int) {
+        viewModelScope.launch {
+            container.privacyPreferencesRepository.setSecretUnlockTime(hour, minute)
+            _snackbarMessage.value = "Secret unlock alarm time updated to %02d:%02d".format(hour, minute)
         }
     }
 

@@ -107,11 +107,9 @@ fun SettingsScreen(
     onPauseOneHour: () -> Unit = {},
     onResumeFromPause: () -> Unit = {},
     onToggleHideHighRiskNotifications: (Boolean) -> Unit = {},
-    onToggleFloatingOverlay: (Boolean) -> Unit = {},
     onToggleFallbackNotifications: (Boolean) -> Unit = {},
     onToggleGalleryWatcher: (Boolean) -> Unit = {},
     onRequestMediaAccessWithConsent: () -> Unit = {},
-    onRequestOverlayAccess: () -> Unit = {},
     onAddAllowListEntry: (entryType: String, identifier: String, displayLabel: String) -> Unit = { _, _, _ -> },
     onRemoveAllowListEntry: (Long) -> Unit = {},
     onToggleBiometric: (Boolean) -> Unit,
@@ -122,7 +120,7 @@ fun SettingsScreen(
     onSetRetentionDays: (Int) -> Unit,
     onChangeVaultPin: (String) -> Unit,
     onDeleteAllLocalData: () -> Unit,
-    onNavigateToAgent: () -> Unit,
+    onNavigateToSetup: () -> Unit = {},
     onNavigateToOnboarding: () -> Unit = {},
     onNavigateToHealth: () -> Unit = {},
     onOpenHelperMode: () -> Unit = {},
@@ -147,7 +145,6 @@ fun SettingsScreen(
     var streakConsentChecked by remember { mutableStateOf(false) }
     var pendingStreakAfterPin by remember { mutableStateOf(false) }
 
-    var allowListType by remember { mutableStateOf("CONTACT") }
     var allowListInput by remember { mutableStateOf("") }
 
     val retentionOptions = listOf(
@@ -232,7 +229,7 @@ fun SettingsScreen(
                         }
 
                         OutlinedButton(
-                            onClick = onNavigateToAgent,
+                            onClick = onNavigateToSetup,
                             modifier = Modifier.fillMaxWidth().height(48.dp)
                         ) {
                             Text(appStr(R.string.settings_manage_integrations))
@@ -313,33 +310,6 @@ fun SettingsScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
-                                Text(appStr(R.string.settings_floating_overlay_title), style = MaterialTheme.typography.titleSmall)
-                                Text(
-                                    text = appStr(R.string.settings_floating_overlay_desc),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MutedSlateLavender
-                                )
-                            }
-                            Switch(
-                                checked = privacySettings.floatingOverlayEnabled,
-                                onCheckedChange = { wantEnable ->
-                                    if (wantEnable && !permissions.overlayGranted) {
-                                        onRequestOverlayAccess()
-                                    }
-                                    onToggleFloatingOverlay(wantEnable)
-                                },
-                                modifier = Modifier.testTag("settings_floating_overlay_switch")
-                            )
-                        }
-
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
                                 Text(appStr(R.string.settings_fallback_notif_title), style = MaterialTheme.typography.titleSmall)
                                 Text(
                                     text = appStr(R.string.settings_fallback_notif_desc),
@@ -385,7 +355,7 @@ fun SettingsScreen(
                 }
             }
 
-            // Allow-list (Trusted Contacts & Apps)
+            // Allow-list (Trusted Apps Only)
             item {
                 Card(
                     shape = RoundedCornerShape(18.dp),
@@ -403,20 +373,6 @@ fun SettingsScreen(
                             style = MaterialTheme.typography.bodySmall,
                             color = MutedSlateLavender
                         )
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            FilterChip(
-                                selected = allowListType == "CONTACT",
-                                onClick = { allowListType = "CONTACT" },
-                                label = { Text(appStr(R.string.allowlist_type_contact)) },
-                                modifier = Modifier.testTag("allowlist_chip_contact")
-                            )
-                            FilterChip(
-                                selected = allowListType == "APP",
-                                onClick = { allowListType = "APP" },
-                                label = { Text(appStr(R.string.allowlist_type_app)) },
-                                modifier = Modifier.testTag("allowlist_chip_app")
-                            )
-                        }
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -425,12 +381,7 @@ fun SettingsScreen(
                             OutlinedTextField(
                                 value = allowListInput,
                                 onValueChange = { allowListInput = it },
-                                label = {
-                                    Text(
-                                        if (allowListType == "CONTACT") appStr(R.string.allowlist_hint_contact)
-                                        else appStr(R.string.allowlist_hint_app)
-                                    )
-                                },
+                                label = { Text(appStr(R.string.allowlist_hint_app)) },
                                 singleLine = true,
                                 modifier = Modifier.weight(1f).testTag("allowlist_input")
                             )
@@ -438,7 +389,7 @@ fun SettingsScreen(
                                 onClick = {
                                     val clean = allowListInput.trim()
                                     if (clean.isNotBlank()) {
-                                        onAddAllowListEntry(allowListType, clean, clean)
+                                        onAddAllowListEntry("APP", clean, clean)
                                         allowListInput = ""
                                     }
                                 },
@@ -449,9 +400,10 @@ fun SettingsScreen(
                             }
                         }
 
-                        if (allowListEntries.isNotEmpty()) {
+                        val appEntries = allowListEntries.filter { it.entryType.equals("APP", ignoreCase = true) }
+                        if (appEntries.isNotEmpty()) {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                allowListEntries.forEach { entry ->
+                                appEntries.forEach { entry ->
                                     Surface(
                                         shape = RoundedCornerShape(10.dp),
                                         color = MaterialTheme.colorScheme.surfaceVariant
@@ -937,10 +889,6 @@ fun SettingsScreen(
                         StatusAuditRow(
                             appStr(R.string.settings_audit_media),
                             appStr(if (permissions.mediaAccessGranted) R.string.settings_val_granted else R.string.settings_val_disabled)
-                        )
-                        StatusAuditRow(
-                            appStr(R.string.settings_audit_screen),
-                            appStr(if (permissions.screenCaptureConsentActive) R.string.settings_val_session_consented else R.string.settings_val_per_use)
                         )
                         StatusAuditRow(
                             appStr(R.string.settings_audit_net),

@@ -5,10 +5,10 @@ import kotlinx.serialization.Serializable
 @Serializable
 sealed interface SafeHerRoute {
     @Serializable
-    data object Dashboard : SafeHerRoute
+    data object Clock : SafeHerRoute
 
     @Serializable
-    data object ProtectionAgent : SafeHerRoute
+    data object Dashboard : SafeHerRoute
 
     @Serializable
     data object Alerts : SafeHerRoute

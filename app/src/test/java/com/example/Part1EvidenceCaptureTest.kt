@@ -194,10 +194,22 @@ class Part1EvidenceCaptureTest {
 
     @Test
     fun `platform guidance provides STABLE and CAN_CHANGE fields WhatsApp wa_me builder and Facebook ID extractor`() {
-        // Check all 7 platforms have guidance and non-empty fields
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        assertEquals("Does not change", context.getString(R.string.stability_badge_stable))
+        assertEquals("Can change", context.getString(R.string.stability_badge_can_change))
+
+        // Check all 7 platforms have guidance, non-empty fields, and ALL STABLE fields precede CAN_CHANGE fields
         for (platform in IncidentPlatform.entries) {
             val spec = PlatformEvidenceGuide.guidanceFor(platform)
             assertTrue("Missing fields for $platform", spec.fields.isNotEmpty())
+            var seenCanChange = false
+            for (field in spec.fields) {
+                if (field.stability == FieldStability.CAN_CHANGE) {
+                    seenCanChange = true
+                } else if (seenCanChange) {
+                    throw AssertionError("Platform $platform has STABLE field ${field.key} after CAN_CHANGE field")
+                }
+            }
         }
         val tg = PlatformEvidenceGuide.guidanceFor(IncidentPlatform.TELEGRAM)
         assertNotNull(tg.warningBannerRes)

@@ -23,7 +23,6 @@ import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.EnhancedEncryption
 import androidx.compose.material.icons.filled.HealthAndSafety
 import androidx.compose.material.icons.filled.LockPerson
-import androidx.compose.material.icons.filled.PhoneInTalk
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -58,7 +57,6 @@ fun SafetyHubScreen(
     onOpenStalkingTracker: () -> Unit = {},
     onOpenPrivateContentProtection: () -> Unit,
     onOpenSafetyCenter: () -> Unit,
-    onOpenFindHelpEthiopia: () -> Unit,
     onBack: () -> Unit
 ) {
     BackHandler(onBack = onBack)
@@ -167,18 +165,6 @@ fun SafetyHubScreen(
                     accent = RiskLowSafeColor,
                     testTag = "hub_card_safety_center",
                     onClick = onOpenSafetyCenter
-                )
-            }
-
-            item {
-                SafetyHubFeatureCard(
-                    title = appStr(R.string.hub_card_find_help_title),
-                    description = appStr(R.string.hub_card_find_help_desc),
-                    badgeText = "ET",
-                    icon = Icons.Filled.PhoneInTalk,
-                    accent = RiskLowSafeColor,
-                    testTag = "hub_card_find_help",
-                    onClick = onOpenFindHelpEthiopia
                 )
             }
         }

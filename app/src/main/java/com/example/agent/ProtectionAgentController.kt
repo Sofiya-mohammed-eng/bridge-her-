@@ -39,7 +39,6 @@ import com.example.media.ScanMediaType
 import com.example.media.VideoSafetyAnalyzer
 import com.example.service.AlertNotificationHelper
 import com.example.service.GalleryMediaWatcher
-import com.example.service.ProtectionOverlayManager
 import com.example.service.SafeHerAccessibilityService
 import com.example.service.SafeHerBackgroundProtectionService
 import com.example.service.SafeHerNotificationListenerService
@@ -51,12 +50,10 @@ import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.first
 
 data class PermissionStatusSnapshot(
-    val notificationListenerGranted: Boolean,
-    val accessibilityServiceEnabled: Boolean,
-    val postNotificationsGranted: Boolean,
-    val screenCaptureConsentActive: Boolean,
+    val notificationListenerGranted: Boolean = false,
+    val accessibilityServiceEnabled: Boolean = false,
+    val postNotificationsGranted: Boolean = false,
     val mediaAccessGranted: Boolean = false,
-    val overlayGranted: Boolean = false,
     val batteryOptimizationIgnored: Boolean = false,
     val backgroundServiceRunning: Boolean = false
 )
@@ -86,9 +83,6 @@ class ProtectionAgentController(
     private val _activeWarningAlertId = MutableStateFlow<Long?>(null)
     val activeWarningAlertId: StateFlow<Long?> = _activeWarningAlertId.asStateFlow()
 
-    private val _latestScreenCheckResult = MutableStateFlow<MediaAnalysisResult?>(null)
-    val latestScreenCheckResult: StateFlow<MediaAnalysisResult?> = _latestScreenCheckResult.asStateFlow()
-
     fun observeAlerts(): Flow<List<SecurityAlertEntity>> = alertDao.observeAllAlerts()
     fun observeThreatCount(): Flow<Int> = alertDao.observeThreatCount()
     fun observeIntegrations(): Flow<List<AppIntegrationEntity>> = integrationDao.observeAllIntegrations()
@@ -101,10 +95,6 @@ class ProtectionAgentController(
 
     fun dismissWarningWindow() {
         _activeWarningAlertId.value = null
-    }
-
-    fun publishScreenCheckResult(result: MediaAnalysisResult) {
-        _latestScreenCheckResult.value = result
     }
 
     suspend fun ensureDefaultIntegrationsSeeded() {
@@ -144,11 +134,12 @@ class ProtectionAgentController(
 
     suspend fun addAllowListEntry(entryType: String, identifier: String, displayLabel: String): Long {
         val dao = allowListDao ?: return -1L
+        if (!entryType.equals("APP", ignoreCase = true)) return -1L
         val cleanId = identifier.trim()
         if (cleanId.isBlank()) return -1L
         return dao.insert(
             AllowListEntryEntity(
-                entryType = entryType.uppercase(),
+                entryType = "APP",
                 identifier = cleanId,
                 displayLabel = displayLabel.ifBlank { cleanId }
             )
@@ -173,28 +164,21 @@ class ProtectionAgentController(
         )
     }
 
-    suspend fun isAllowListed(sourcePackage: String, senderLabel: String): Boolean {
+    suspend fun isAllowListed(sourcePackage: String, @Suppress("UNUSED_PARAMETER") senderLabel: String): Boolean {
         val entries = allowListDao?.getAllOnce() ?: return false
         val normalizedPkg = normalizePackageForMatrix(sourcePackage).lowercase()
         val rawPkg = sourcePackage.lowercase()
-        val cleanSender = senderLabel.trim().lowercase()
         return entries.any { entry ->
-            when (entry.entryType.uppercase()) {
-                "APP" -> {
-                    val target = entry.identifier.trim().lowercase()
-                    target == rawPkg || target == normalizedPkg
-                }
-                "CONTACT" -> {
-                    val target = entry.identifier.trim().lowercase()
-                    target.isNotBlank() && cleanSender.isNotBlank() &&
-                        (cleanSender == target || cleanSender.contains(target))
-                }
-                else -> false
+            if (entry.entryType.equals("APP", ignoreCase = true)) {
+                val target = entry.identifier.trim().lowercase()
+                target == rawPkg || target == normalizedPkg
+            } else {
+                false
             }
         }
     }
 
-    fun getPermissionSnapshot(screenCaptureConsent: Boolean): PermissionStatusSnapshot {
+    fun getPermissionSnapshot(): PermissionStatusSnapshot {
         val notifGranted = runCatching {
             NotificationManagerCompat.getEnabledListenerPackages(context).contains(context.packageName)
         }.getOrDefault(false)
@@ -221,10 +205,6 @@ class ProtectionAgentController(
             GalleryMediaWatcher.hasMediaReadPermission(context)
         }.getOrDefault(false)
 
-        val overlayGranted = runCatching {
-            ProtectionOverlayManager.canShowOverlay(context)
-        }.getOrDefault(false)
-
         val batteryIgnored = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             runCatching {
                 val pm = context.getSystemService(PowerManager::class.java)
@@ -238,9 +218,7 @@ class ProtectionAgentController(
             notificationListenerGranted = notifGranted,
             accessibilityServiceEnabled = a11yGranted,
             postNotificationsGranted = postNotifGranted,
-            screenCaptureConsentActive = screenCaptureConsent,
             mediaAccessGranted = mediaGranted,
-            overlayGranted = overlayGranted,
             batteryOptimizationIgnored = batteryIgnored,
             backgroundServiceRunning = SafeHerBackgroundProtectionService.isRunning
         )
@@ -258,24 +236,6 @@ class ProtectionAgentController(
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         runCatching { context.startActivity(intent) }
-    }
-
-    fun openOverlaySettings() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            val intent = Intent(
-                Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                Uri.parse("package:${context.packageName}")
-            ).apply {
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
-            runCatching { context.startActivity(intent) }.onFailure {
-                val fallback = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-                    data = Uri.parse("package:${context.packageName}")
-                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                }
-                runCatching { context.startActivity(fallback) }
-            }
-        }
     }
 
     fun openBatteryOptimizationSettings() {
@@ -466,14 +426,6 @@ class ProtectionAgentController(
                     streakMode = prefs.streakModeEnabled
                 )
             }
-            if (prefs.floatingOverlayEnabled) {
-                ProtectionOverlayManager.showFloatingWarning(
-                    context = context,
-                    alert = persisted,
-                    languagePreference = prefs.selectedLanguage,
-                    isBlurredMedia = false
-                )
-            }
         }
         return persisted
     }
@@ -555,14 +507,6 @@ class ProtectionAgentController(
                 blurredThumbnail = null,
                 discreet = true,
                 streakMode = prefs.streakModeEnabled
-            )
-        }
-        if (!inlineOverlayHandled && prefs.floatingOverlayEnabled) {
-            ProtectionOverlayManager.showFloatingWarning(
-                context = context,
-                alert = persisted,
-                languagePreference = prefs.selectedLanguage,
-                isBlurredMedia = true
             )
         }
         return persisted
@@ -654,14 +598,6 @@ class ProtectionAgentController(
                 blurredThumbnail = blurredThumb,
                 discreet = true,
                 streakMode = prefs.streakModeEnabled
-            )
-        }
-        if (prefs.floatingOverlayEnabled) {
-            ProtectionOverlayManager.showFloatingWarning(
-                context = context,
-                alert = persisted,
-                languagePreference = prefs.selectedLanguage,
-                isBlurredMedia = true
             )
         }
         return persisted

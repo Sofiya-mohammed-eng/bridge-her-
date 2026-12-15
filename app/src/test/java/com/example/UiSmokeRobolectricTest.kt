@@ -98,10 +98,14 @@ class UiSmokeRobolectricTest {
         val context = ApplicationProvider.getApplicationContext<Context>()
         idleAll()
 
+        // Unlock SafeHer from ClockScreen disguise
+        composeRule.onNodeWithTag("secret_unlock_trigger").performClick()
+        idleAll()
+
         // 1. Visit all 6 bottom navigation tabs and scroll each screen's list
         val bottomTabs = listOf(
             "nav_dashboard",
-            "nav_agent",
+            "nav_find_help",
             "nav_alerts",
             "nav_vault",
             "nav_safety_hub",
@@ -111,6 +115,20 @@ class UiSmokeRobolectricTest {
             composeRule.onNodeWithTag(tabTag).assertIsDisplayed().performClick()
             scrollCurrentScreenLists()
         }
+
+        // Verify Home shows simplified 3-part layout without Trust Strip or OFFLINE pill
+        composeRule.onNodeWithTag("nav_dashboard").performClick()
+        idleAll()
+        composeRule.onNodeWithTag("dashboard_status_card").assertIsDisplayed()
+        composeRule.onNodeWithTag("dashboard_onboarding_button").assertIsDisplayed()
+        composeRule.onNodeWithTag("dashboard_see_all_alerts_button").assertIsDisplayed()
+        assert(composeRule.onAllNodes(hasTestTag("dashboard_trust_strip")).fetchSemanticsNodes().isEmpty())
+        assert(composeRule.onAllNodes(hasTestTag("badge_offline_pill")).fetchSemanticsNodes().isEmpty())
+
+        // Verify Find Help tab shows Immediate Crisis card
+        composeRule.onNodeWithTag("nav_find_help").performClick()
+        idleAll()
+        composeRule.onNodeWithTag("crisis_support_card").assertIsDisplayed()
 
         // 2. Open Safety Hub and visit every Safety Hub screen, scrolling each list
         fun openSafetyHubCard(index: Int, tag: String) {
@@ -125,6 +143,7 @@ class UiSmokeRobolectricTest {
 
         composeRule.onNodeWithTag("nav_safety_hub").performClick()
         idleAll()
+        assert(composeRule.onAllNodes(hasTestTag("hub_card_find_help")).fetchSemanticsNodes().isEmpty())
 
         // 2a. Unified Evidence Assistant (Incidents + Timeline tabs + New Incident Form)
         openSafetyHubCard(2, "hub_card_evidence")
@@ -163,32 +182,43 @@ class UiSmokeRobolectricTest {
         composeRule.onNodeWithTag("private_content_back_button").performClick()
         idleAll()
 
-        // 2c. Safety Center (exercises WrapRow guide buttons)
+        // 2c. Safety Center + "How to collect evidence" collapsible platform guides
         openSafetyHubCard(4, "hub_card_safety_center")
-        scrollCurrentScreenLists()
-        composeRule.onNodeWithTag("safety_center_back_button").performClick()
+        val scLists = composeRule.onAllNodes(hasScrollToIndexAction())
+        if (scLists.fetchSemanticsNodes().isNotEmpty()) {
+            scLists[0].performScrollToNode(hasTestTag("sc_collect_card_telegram"))
+            idleAll()
+        }
+        composeRule.onNodeWithTag("sc_collect_toggle_telegram").performClick()
+        idleAll()
+        if (scLists.fetchSemanticsNodes().isNotEmpty()) {
+            scLists[0].performScrollToNode(hasTestTag("sc_start_incident_telegram"))
+            idleAll()
+        }
+        composeRule.onNodeWithTag("sc_start_incident_telegram").performClick()
+        idleAll()
+        composeRule.onNodeWithTag("incident_form_title").assertExists()
+        composeRule.onNodeWithTag("incident_cancel_button").performScrollTo().performClick()
+        idleAll()
+        composeRule.onNodeWithTag("evidence_assistant_back_button").performClick()
+        idleAll()
+        composeRule.onNodeWithTag("nav_safety_hub").performClick()
         idleAll()
 
-        // 2d. Find Help in Ethiopia
-        openSafetyHubCard(5, "hub_card_find_help")
-        scrollCurrentScreenLists()
-        composeRule.onNodeWithTag("find_help_back_button").performClick()
+        // 3. Open 3-step Setup from Home and advance to Step 3 Monitored Apps
+        composeRule.onNodeWithTag("nav_dashboard").performClick()
         idleAll()
-
-        // 3. Return to Agent tab and scroll down to Messaging App integration cards (WrapRow route pills)
-        composeRule.onNodeWithTag("nav_agent").performClick()
+        composeRule.onNodeWithTag("dashboard_onboarding_button").performClick()
         idleAll()
+        repeat(2) {
+            composeRule.onNodeWithTag("onboarding_next_button").performScrollTo().performClick()
+            idleAll()
+        }
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             ShadowLooper.idleMainLooper()
-            val lists = composeRule.onAllNodes(hasScrollToIndexAction())
-            if (lists.fetchSemanticsNodes().isNotEmpty()) {
-                runCatching {
-                    lists[0].performScrollToNode(hasTestTag("toggle_app_com.whatsapp"))
-                }
-            }
             composeRule.onAllNodes(hasTestTag("toggle_app_com.whatsapp")).fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("toggle_app_com.whatsapp").assertIsDisplayed()
+        composeRule.onNodeWithTag("toggle_app_com.whatsapp").performScrollTo().assertIsDisplayed()
         scrollCurrentScreenLists()
     }
 }

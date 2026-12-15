@@ -76,8 +76,7 @@ fun ProtectionHealthScreen(
         Triple("notification", appStr(R.string.health_route_notif), permissions.notificationListenerGranted),
         Triple("accessibility", appStr(R.string.health_route_a11y), permissions.accessibilityServiceEnabled),
         Triple("gallery_watcher", appStr(R.string.health_route_gallery), permissions.mediaAccessGranted && privacySettings.galleryWatcherEnabled),
-        Triple("share_sheet", appStr(R.string.health_route_share), true),
-        Triple("screen_check", appStr(R.string.health_route_screen), permissions.screenCaptureConsentActive)
+        Triple("share_sheet", appStr(R.string.health_route_share), true)
     )
 
     val hasRevokedOrStopped = privacySettings.protectionEnabled && (

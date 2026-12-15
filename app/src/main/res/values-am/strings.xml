@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">SafeHer Ethiopia</string>
+    <string name="app_name">Clock</string>
     <string name="accessibility_service_label">የመሣሪያ ውስጥ የማያ ገጽ ፍተሻ አጋዥ</string>
     <string name="accessibility_service_description">የመሣሪያ ውስጥ የማያ ገጽ ፍተሻ አጋዥ በባለቤቱ ፈቃድ የተፈቀዱ መተግበሪያዎችን ብቻ በስልክ ላይ ይፈትሻል። የይለፍ ቃላት፣ የባንክ መረጃዎች ወይም መልዕክቶች ከስልክዎ አይወጡም።</string>
     <string name="notification_listener_label">የመሣሪያ ውስጥ የማሳወቂያ አጋዥ</string>
 
     <!-- Navigation & Top Bar -->
     <string name="nav_home">መነሻ</string>
-    <string name="nav_agent">ተከላካይ</string>
+    <string name="nav_find_help">እርዳታ</string>
     <string name="nav_alerts">ማንቂያዎች</string>
     <string name="nav_vault">ማከማቻ</string>
     <string name="nav_settings">ግላዊነት</string>
@@ -31,10 +31,9 @@
     <string name="notif_big_text_format">%1$s በጥንቃቄ ለመመልከት፣ ሪፖርት ለማድረግ፣ ለማገድ ወይም ማስረጃ ለማስቀመጥ ገምግም / ክፈትን ይንኩ።</string>
     <string name="notif_action_review">ገምግም / ክፈት</string>
     <string name="notif_action_ignore">ችላ በል</string>
-    <string name="notif_screen_check_title">SafeHer የስክሪን ደህንነት ፍተሻ</string>
-    <string name="notif_screen_check_body">በስልክ ላይ የአንድ ጊዜ የስክሪን ፍተሻ በመከናወን ላይ…</string>
 
     <!-- Dashboard -->
+    <string name="safeher_ethiopia_title">SafeHer Ethiopia</string>
     <string name="enable_protection">ጥበቃን አንቃ</string>
     <string name="protection_active">ጥበቃ ነቅቷል</string>
     <string name="protection_active_tap_pause">ጥበቃ ነቅቷል — ለማቆም ይንኩ</string>
@@ -55,6 +54,7 @@
     <string name="dashboard_metric_on_device_engine">በስልክ ላይ ሞተር</string>
     <string name="dashboard_btn_integrations">ግንኙነቶች</string>
     <string name="dashboard_recent_alerts">የቅርብ ጊዜ የደህንነት ማንቂያዎች</string>
+    <string name="dashboard_see_all_alerts">ሁሉንም ይመልከቱ</string>
     <string name="dashboard_no_alerts_title">እስካሁን ምንም ማንቂያ የለም</string>
     <string name="dashboard_no_alerts_body">መልዕክቶችን፣ ምስሎችን ወይም ሊንኮችን በስልክ ላይ ለመፈተሽ ጥበቃን ያንቁ ወይም በAndroid Share Menu ወደ SafeHer ያጋሩ።</string>
     <string name="preview_hidden_tap">ለደህንነትዎ ቅድመ-እይታ ተደብቋል — ለመገምገም ይንኩ</string>
@@ -93,10 +93,6 @@
     <string name="agent_perm_post_desc">አደገኛ ይዘት ሲገኝ SafeHer ቅድሚያ ማንቂያ እንዲያሳይ ይፈቅዳል።</string>
     <string name="agent_perm_post_allowed">ተፈቅዷል</string>
     <string name="agent_perm_post_allow">ማንቂያዎችን ፍቀድ</string>
-    <string name="agent_perm_screen_title">መ. የአንድ ጊዜ የስክሪን ደህንነት ፍተሻ (MediaProjection)</string>
-    <string name="agent_perm_screen_desc">Android በየጊዜው የስርዓት ፈቃድ ይጠይቃል። SafeHer በድብቅ ስክሪን አይቀዳም።</string>
-    <string name="agent_last_screen_check">የመጨረሻ ስክሪን ፍተሻ፡ %1$s (%2$s)</string>
-    <string name="agent_run_screen_check">የአንድ ጊዜ ስክሪን ፍተሻ አከናውን</string>
     <string name="agent_compat_header">የሚደገፉ መተግበሪያዎች ተኳኋኝነት</string>
     <string name="agent_supported_content">የሚደገፍ ይዘት፡ %1$s</string>
     <string name="agent_permissions_req">ፈቃዶች፡ %1$s</string>
@@ -147,6 +143,10 @@
     <string name="vault_delete_title">የተመሰጠረ ማስረጃ ይሰረዝ?</string>
     <string name="vault_delete_body">ይህ %1$s እና የተያያዙ ፋይሎችን ከዚህ ስልክ ለዘለቄታው ይሰርዛል።</string>
     <string name="vault_delete_permanently">ለዘለቄታው ሰርዝ</string>
+    <string name="vault_last_backup_fmt">የመጨረሻ ምትኬ፡ %1$s</string>
+    <string name="vault_backup_reminder_title">ማከማቻዎን ምትኬ ይያዙ</string>
+    <string name="vault_backup_reminder_body">ከመጨረሻው የተመሰጠረ ምትኬ በኋላ %1$d አዲስ ወይም የተሻሻለ መረጃ አለዎት።</string>
+    <string name="vault_open_backup_btn">ምትኬን ክፈት</string>
 
     <!-- Local Analysis Disclaimer -->
     <string name="ai_indicator_disclaimer">የደህንነት ምልክቶች በአካባቢ ህጎች እና በምስል ፍተሻ ላይ የተመሰረቱ ናቸው — ስህተት ሊሰሩ ይችላሉ፣ ወንጀል መፈጸሙን አያረጋግጡም ወይም አጥቂውን አይለዩም።</string>
@@ -156,7 +156,7 @@
     <string name="settings_subtitle">ፈቃዶችን፣ የምስጠራ ሁኔታን፣ የመረጃ ማቆያ ጊዜን እና ከመስመር ውጭ ጥበቃዎችን ያረጋግጡ።</string>
     <string name="settings_agent_title">የጥበቃ ወኪል</string>
     <string name="settings_agent_summary">%1$d ከ%2$d መተግበሪያዎች ነቅተዋል</string>
-    <string name="settings_manage_integrations">የመተግበሪያ ግንኙነቶችን እና ፈቃዶችን አስተዳድር</string>
+    <string name="settings_manage_integrations">ማዋቀሪያን እና የመተግበሪያ ክትትልን ክፈት</string>
     <string name="settings_lang_analysis">ቋንቋ እና ትንተና</string>
     <string name="settings_mode_auto_badge">ራስ-ሰር</string>
     <string name="settings_mode_manual_badge">በእጅ</string>
@@ -174,7 +174,6 @@
     <string name="settings_audit_title">የደህንነት እና ፈቃድ ፍተሻ</string>
     <string name="settings_audit_notif">የማሳወቂያ ፈቃድ</string>
     <string name="settings_audit_a11y">የAccessibility አገልግሎት</string>
-    <string name="settings_audit_screen">የስክሪን ፍተሻ ፈቃድ</string>
     <string name="settings_audit_net">የኢንተርኔት / አውታረ መረብ ፈቃድ</string>
     <string name="settings_audit_vault">የማከማቻ ምስጠራ</string>
     <string name="settings_audit_backup">የክላውድ ምትኬ እና ማመሳሰል</string>
@@ -182,8 +181,6 @@
     <string name="settings_val_not_enabled">አልነቃም</string>
     <string name="settings_val_enabled_scoped">ነቅቷል (የተገደበ)</string>
     <string name="settings_val_disabled">ተዘግቷል</string>
-    <string name="settings_val_session_consented">በክፍለ-ጊዜ የተፈቀደ</string>
-    <string name="settings_val_per_use">በእያንዳንዱ አጠቃቀም ጥያቄ</string>
     <string name="settings_val_none_offline">የለም (100% ከመስመር ውጭ)</string>
     <string name="settings_val_backup_disabled">ተዘግቷል (allowBackup=false)</string>
     <string name="settings_biometric_title">በጣት አሻራ / ፊት መክፈት</string>
@@ -266,7 +263,7 @@
     <string name="evidence_field_time">ሰዓት HH:MM (አማራጭ)</string>
     <string name="evidence_field_username">የተጠቃሚ ስም (አማራጭ)</string>
     <string name="evidence_field_profile_url">የመገለጫ አድራሻ / URL (አማራጭ)</string>
-    <string name="evidence_field_phone">ስልክ ቁጥር (አማራጭ)</string>
+    <string name="evidence_field_phone">ስልክ ቁጥር ወይም ID</string>
     <string name="evidence_field_description">ዝርዝር መግለጫ (አማራጭ)</string>
     <string name="evidence_field_notes">የማስረጃ ማስታወሻዎች (አማራጭ)</string>
     <string name="evidence_field_urls">ተዛማጅ አድራሻዎች / URLs (አማራጭ)</string>
@@ -449,12 +446,6 @@
     <string name="onboarding_subtitle">SafeHer ለዲጂታል ትንኮሳ እንደ Grammarly ይሰራል። የሚፈልጓቸውን ፈቃዶች ብቻ ይስጡ—ሁሉም ትንተና 100% በስልክዎ ላይ ይቆያል።</string>
     <string name="onboarding_short_btn">የማዋቀር ዝርዝር</string>
     <string name="onboarding_open_btn">ማዋቀሪያን ክፈት</string>
-    <string name="onboarding_media_title">የጀርባ ጋለሪ ተመልካች</string>
-    <string name="onboarding_media_desc">አዲስ የወረዱ ምስሎችን በስልክ ላይ ለመፈተሽ አማራጭ ፈቃድ። የግል ፎቶዎች በፍጹም በVault ውስጥ አይቀመጡም።</string>
-    <string name="onboarding_media_grant">ሚዲያን ፍቀድ</string>
-    <string name="onboarding_overlay_title">ተንሳፋፊ የማስጠንቀቂያ ካርድ</string>
-    <string name="onboarding_overlay_desc">ጎጂ ይዘት ሲገኝ ከሌሎች መተግበሪያዎች በላይ የጥበቃ ካርድ ያሳያል።</string>
-    <string name="onboarding_overlay_grant">Overlay ፍቀድ</string>
     <string name="onboarding_finish_btn">ማዋቀርን ጨርስ</string>
     <string name="onboarding_skip">ለጊዜው እለፍ</string>
     <string name="onboarding_skipped">ታልፏል</string>
@@ -463,9 +454,13 @@
     <string name="onboarding_prev">ተመለስ</string>
     <string name="onboarding_next">ቀጥል</string>
     <string name="onboarding_impact_step_1">ከተዘለለ፡ መተግበሪያዎች ሲዘጉ SafeHer የሚመጡ የመልዕክት ማሳወቂያዎችን መፈተሽ አይችልም።</string>
-    <string name="onboarding_impact_step_2">ከተዘለለ፡ SafeHer በተደገፉ ውይይቶች ውስጥ የጥበቃ ማስጠንቀቂያዎችን በቀጥታ ማሳየት አይችልም።</string>
-    <string name="onboarding_impact_step_3">ከተዘለለ፡ አዲስ የወረዱ ምስሎች በራስ-ሰር አይመረመሩም።</string>
-    <string name="onboarding_impact_step_4">ከተዘለለ፡ ባትሪ ሲቀንስ Android የSafeHer የጀርባ ፍተሻን ሊያቆመው ይችላል።</string>
+    <string name="onboarding_impact_step_2">ከተዘለለ፡ ደረጃ 1 ከነቃ SafeHer በማሳወቂያ ማስጠንቀቂያዎች ጥበቃውን ይቀጥላል፣ ነገር ግን በውይይት ውስጥ ባነር አይታይም።</string>
+    <string name="onboarding_a11y_plain_desc">Android መተግበሪያዎች በሌሎች መተግበሪያዎች ውስጥ ያሉ መልዕክቶችን እንዲያነቡ አይፈቅድም። ይህን አማራጭ ፈቃድ ሲያበሩ SafeHer በስክሪን ላይ የሚታዩ የገቢ መልዕክቶችን ፈትሾ ከጎጂ መልዕክት በላይ ማስጠንቀቂያ ያሳያል። የይለፍ ቃሎችን ወይም እርስዎ የሚጽፉትን በፍጹም አያነብም፣ ስክሪን አያስቀምጥም፣ ምንም ነገር ከስልክ አይወጣም።</string>
+    <string name="onboarding_restricted_title">የተገደቡ ቅንብሮችን ይፍቀዱ (Android 13+)</string>
+    <string name="onboarding_restricted_body">Android የAccessibility ወይም የማሳወቂያ ፈቃድን እንዳታበሩ ካገደ፡ ከታች \"የመተግበሪያ መረጃ ክፈት\" ይንኩ → ከላይ በቀኝ በኩል ባለ 3 ነጥብ ምናሌ (⋮) ይንኩ → \"Allow restricted settings\" ይንኩ → ወደዚህ ይመለሱ።</string>
+    <string name="onboarding_open_app_info_btn">የመተግበሪያ መረጃ ክፈት</string>
+    <string name="onboarding_setup_apps_title">ክትትል የሚደረግባቸው መተግበሪያዎች</string>
+    <string name="onboarding_setup_apps_desc">SafeHer በዚህ ስልክ ላይ ብቻ እንዲፈትሽ የሚፈቅዱላቸውን የመልዕክት ወይም ማህበራዊ መተግበሪያዎች ይምረጡ።</string>
     <string name="onboarding_summary_title">SafeHerን ለመጠቀም ዝግጁ ነዎት</string>
     <string name="onboarding_summary_desc">ሁሉም ፍተሻዎች 100% በስልክዎ ላይ ይከናወናሉ። ከታች የናሙና ፍተሻ ያድርጉ ወይም ሌላ ሰው እያገዘዎት ከሆነ Helper Mode ይክፈቱ።</string>
     <string name="test_protection_btn">ጥበቃን ሞክር</string>
@@ -479,7 +474,6 @@
     <string name="health_route_a11y">የውይይት Accessibility መንገድ</string>
     <string name="health_route_gallery">የጋለሪ ተመልካች</string>
     <string name="health_route_share">የShare Sheet መቀበያ</string>
-    <string name="health_route_screen">የስክሪን ፍተሻ ክፍለ ጊዜ</string>
     <string name="health_never_seen">ገና ምንም እንቅስቃሴ የለም</string>
     <string name="health_status_ready">ንቁ</string>
     <string name="health_status_inactive">የቆመ</string>
@@ -505,8 +499,6 @@
     <string name="settings_live_controls_title">የቀጥታ ጥበቃ መቆጣጠሪያዎች</string>
     <string name="settings_hide_high_notif_title">HIGH/CRITICAL የሁኔታ ማሳወቂያዎችን ደብቅ</string>
     <string name="settings_hide_high_notif_desc">አደገኛ የመልዕክት ቅድመ-ዕይታዎችን ከላይ ደብቆ የተደበዘዘ የSafeHer ማስጠንቀቂያ ብቻ ያሳያል።</string>
-    <string name="settings_floating_overlay_title">ተንሳፋፊ የማስጠንቀቂያ ካርድ</string>
-    <string name="settings_floating_overlay_desc">ጎጂ መልዕክት ሲታይ ከውይይት በላይ አጭር የጥበቃ ካርድ ያሳያል (የOverlay ፈቃድ ያስፈልጋል)።</string>
     <string name="settings_gallery_watcher_title">የጀርባ ጋለሪ ሚዲያ ተመልካች</string>
     <string name="settings_gallery_watcher_desc">አዲስ የደረሱ ፎቶዎችንና ቪዲዮዎችን ከመክፈትዎ በፊት በስልክ ላይ ፈትሾ ያደበዝዛል።</string>
     <string name="settings_fallback_notif_title">ተተኪ የሁኔታ ማሳወቂያዎች</string>
@@ -514,10 +506,8 @@
     <string name="settings_audit_media">የተወሰነ የሚዲያ ፈቃድ (በስምምነት)</string>
 
     <string name="allowlist_title">የታመኑ ዝርዝር (Allow-List)</string>
-    <string name="allowlist_desc">ለመረጧቸው የታመኑ ሰዎች ወይም መተግበሪያዎች የቀጥታ ማንቂያን ይዝለሉ።</string>
-    <string name="allowlist_type_contact">የታመነ ሰው</string>
+    <string name="allowlist_desc">ለመረጧቸው መተግበሪያዎች የቀጥታ ማንቂያን ይዝለሉ።</string>
     <string name="allowlist_type_app">የታመነ መተግበሪያ</string>
-    <string name="allowlist_hint_contact">የላኪ ስም ወይም ስልክ</string>
     <string name="allowlist_hint_app">የመተግበሪያ ፓኬጅ (ለምሳሌ com.example.app)</string>
     <string name="allowlist_add_btn">ጨምር</string>
 
@@ -551,7 +541,7 @@
     <string name="helper_step_3_body">የባትሪ ገደብ ማንሳት ጥበቃው እንዳይቆም ይረዳል፤ የጋለሪ ፍተሻ ሁልጊዜ አማራጭ ነው።</string>
     <string name="helper_step_4_title">4. ማንቂያዎችን ከመመልከት በፊት ስልኩን ይመልሱ</string>
     <string name="helper_step_4_body">ጥበቃው መስራቱን ለማረጋገጥ ጥበቃን ሞክር ይጠቀሙ፣ ከዚያ የግል ማንቂያዎች በምስጢር እንዲቆዩ ስልኩን ለባለቤቱ ይመልሱ።</string>
-    <string name="helper_mode_start_setup_btn">የ5-ደረጃ ማዋቀሪያ ክፈት</string>
+    <string name="helper_mode_start_setup_btn">የ3-ደረጃ ማዋቀሪያ ክፈት</string>
 
     <!-- Feature A: Suspect Identity Cards & Platforms -->
     <string name="platform_sms_calls">SMS / የስልክ ጥሪዎች</string>
@@ -779,8 +769,8 @@
     <string name="evidence_tab_incidents">ክስተቶች</string>
     <string name="evidence_tab_timeline">የጊዜ መስመር</string>
     <string name="hub_card_evidence_unified_desc">በመድረክ የተመራ የተመሰጠረ የክስተት መዝገብ፣ በቋሚ መለያ የተደራጀ የጊዜ መስመር፣ ብዙ አባሪዎች እና PDF ማውጣት።</string>
-    <string name="stability_badge_stable">ቋሚ (STABLE)</string>
-    <string name="stability_badge_can_change">ሊቀየር የሚችል</string>
+    <string name="stability_badge_stable">አይቀየርም</string>
+    <string name="stability_badge_can_change">ሊቀየር ይችላል</string>
     <string name="attachment_kind_screenshot">ቅጽበታዊ ገጽ እይታ</string>
     <string name="attachment_kind_video">የስክሪን ቀረጻ</string>
     <string name="attachment_kind_chat_export">የወጣ ውይይት ፋይል</string>
@@ -934,4 +924,92 @@
     <string name="streak_overlay_discreet_title">የዕለት ተዕለት ማሳሰቢያ</string>
     <string name="streak_overlay_discreet_pill">ማሳሰቢያ</string>
     <string name="inline_media_shield_discreet_headline">ሚዲያው ተደብቋል — ከታች ያለውን እርምጃ ይምረጡ</string>
+
+    <!-- Clock Disguise UI -->
+    <string name="clock_screen_title">Clock</string>
+    <string name="clock_settings_cd">የሰዓት ቅንብሮች</string>
+    <string name="clock_tab_world_clock">የዓለም ሰዓት</string>
+    <string name="clock_tab_alarms">ማንቂያዎች</string>
+    <string name="clock_tab_stopwatch">ስቶፕዋች</string>
+    <string name="clock_tab_timers">ቆጣሪዎች</string>
+    <string name="clock_alarms_active_fmt">%1$d ንቁ</string>
+    <string name="clock_alarms_empty">ምንም ማንቂያ አልተቀመጠም። ማንቂያ ለመጨመር + ይንኩ።</string>
+    <string name="clock_add_alarm_cd">ማንቂያ ጨምር</string>
+    <string name="clock_delete_alarm_cd">ማንቂያ ሰርዝ</string>
+    <string name="clock_set_alarm_title">ማንቂያ አዘጋጅ</string>
+    <string name="clock_select_alarm_time">የማንቂያ ሰዓት ይምረጡ፡</string>
+    <string name="clock_hour_label">ሰዓት (0-23)</string>
+    <string name="clock_minute_label">ደቂቃ (0-59)</string>
+    <string name="clock_alarm_label_hint">መለያ</string>
+    <string name="clock_alarm_default_label">ማንቂያ</string>
+    <string name="clock_alarm_set_btn">አዘጋጅ</string>
+    <string name="clock_world_city_addis">አዲስ አበባ</string>
+    <string name="clock_world_city_nairobi">ናይሮቢ</string>
+    <string name="clock_world_city_london">ለንደን</string>
+    <string name="clock_world_city_dubai">ዱባይ</string>
+    <string name="clock_world_city_new_york">ኒው ዮርክ</string>
+    <string name="clock_world_city_tokyo">ቶኪዮ</string>
+    <string name="clock_world_local_tag">የአካባቢ ሰዓት</string>
+    <string name="clock_stopwatch_start">ጀምር</string>
+    <string name="clock_stopwatch_pause">አቁም</string>
+    <string name="clock_stopwatch_lap">ዙር</string>
+    <string name="clock_stopwatch_reset">ዳግም አስጀምር</string>
+    <string name="clock_stopwatch_lap_fmt">ዙር %1$d</string>
+    <string name="clock_timers_preset_fmt">%1$d ደቂቃ</string>
+    <string name="clock_timers_add_min">+1ደ</string>
+    <string name="clock_timers_sub_min">-1ደ</string>
+    <string name="clock_timers_done">ቆጣሪው ተጠናቋል</string>
+
+    <!-- Backup to User's Own Cloud -->
+    <string name="backup_cloud_card_title">ወደ የራሴ ክላውድ አስቀምጥ</string>
+    <string name="backup_cloud_card_body">SafeHer የ.shbak ምትኬ ፋይልዎን ከመተግበሪያው ከመውጣቱ በፊት በስልክዎ ላይ በማገገሚያ ይለፍ ቃልዎ ይመሰጥረዋል። የተመሰጠረውን ፋይል ወደ Google Drive፣ Telegram Saved Messages፣ ኢሜይልዎ ወይም SD ካርድ ማስቀመጥ ይችላሉ። SafeHer ምንም ሰርቨር ወይም የኢንተርኔት ፈቃድ የለውም።</string>
+    <string name="backup_cloud_warn_1">ጥቃት አድራሹ ሊከፍተው ወይም ሊደርስበት በማይችል መለያ ውስጥ ብቻ ያስቀምጡ።</string>
+    <string name="backup_cloud_warn_2">የማገገሚያ ይለፍ ቃልዎን ከረሱት SafeHerን ጨምሮ ማንም ሰው ምትኬውን መክፈት አይችልም።</string>
+    <string name="backup_cloud_warn_3">የክላውድ አገልግሎትዎ የሚያየው የተቆለፈ የተመሰጠረ ፋይል (.shbak) ብቻ ነው።</string>
+    <string name="backup_cloud_share_btn">የተመሰጠረ ፋይል አጋራ</string>
+    <string name="backup_cloud_picker_btn">ወደ Drive / አቃፊ አስቀምጥ</string>
+
+    <!-- Safety Center: How to Collect Evidence -->
+    <string name="sc_collect_section_title">ማስረጃ እንዴት እንደሚሰበሰብ</string>
+    <string name="sc_verify_app_version_note">መተግበሪያዎች በየጊዜው ስለሚታደሱ የምናሌ ስሞችን አሁን ካለዎት የመተግበሪያ ስሪት ጋር ያረጋግጡ።</string>
+    <string name="tag_on_your_phone">በስልክዎ ላይ</string>
+    <string name="tag_best_on_computer">በኮምፒውተር ይሻላል</string>
+    <string name="sc_start_incident_btn">ለዚህ መተግበሪያ ክስተት ጀምር</string>
+    <string name="sc_collect_all_title">ለሁሉም መተግበሪያዎች</string>
+    <string name="sc_collect_all_steps">1. ከማገድዎ፣ ድምፅ ከመዝጋትዎ ወይም ውይይት ከማጥፋትዎ በፊት ማስረጃ ይያዙ (ማገድ የቆዩ መልዕክቶችን ሊደብቅ ይችላል)።\n2. የላኪውን ስም፣ @username ወይም ስልክ ቁጥር፣ ቀን፣ ሰዓት እና ዙሪያውን ያለውን ውይይት የሚያሳይ ያልተቆረጠ ስክሪንሹት ይውሰዱ።\n3. የግል ጾታዊ ፎቶዎችን ወይም ቪዲዮዎችን በፍጹም አያስቀምጡ ወይም አያስተላልፉ — ሊንኮችን፣ ID እና መግለጫ ብቻ ይያዙ።\n4. ከውጭ የወጡ የውይይት ፋይሎችን እና ስክሪንሹቶችን ሳይቆርጡ እና ሳይቀይሩ በደህና ያስቀምጡ።</string>
+    <string name="sc_collect_telegram_steps">1. Profile → Info ክፍተው ስልክ ቁጥሩ ከታየ ይጻፉ፣ እንዲሁም @username እና t.me ሊንኩን ይቅዱ።\n2. በኮምፒውተር (Telegram Desktop)፡ ውይይቱን ይክፈቱ → (⋮) → Export chat history (JSON ወይም HTML) — ይህ ቁጥራዊ የላኪ IDን ያካትታል።\n3. በሕዝብ ቡድኖች ወይም ቻናሎች ውስጥ አደገኛ መልዕክቶችን ተጭነው Copy Link ይንኩ።\n4. የግላዊነት ማስጠንቀቂያ፡ የግል ውይይቶችን ID ለማግኘት ወደ ሶስተኛ ወገን ቦቶች በፍጹም አይላኩ።</string>
+    <string name="sc_collect_whatsapp_steps">1. ውይይቱን ይክፈቱ → አናት ላይ ያለውን ስም ይንኩ → ሙሉ ስልክ ቁጥሩን ከሀገር ኮድ ጋር (+251…) ይመዝግቡ።\n2. የመገለጫ ፎቶውን፣ የAbout ጽሑፉን እና የጋራ ቡድን ሊንክ ካለ ስክሪንሹት ያድርጉ።\n3. የውይይት ምናሌ (⋮) → More → Export chat (የግል ሚዲያ ካለ Without media) መርጠው በEvidence Assistant ውስጥ ያያይዙ።</string>
+    <string name="sc_collect_facebook_steps">1. የFacebook መገለጫውን ይክፈቱ → (…) ይንኩ → Copy link to profile (profile.php?id=1000… ካለው SafeHer ቁጥሩን ያወጣል)።\n2. በኮምፒውተር ይሻላል፡ ቀጥታ ሊንኩን ለመቅዳት በልጥፉ ወይም አስተያየቱ ላይ ያለውን ሰዓት/ቀን ይንኩ።\n3. ለMessenger ውይይቶች ሙሉ ስሙን፣ ሰዓቱን እና ዙሪያውን ያለውን መልስ የሚያሳይ ስክሪንሹት ይውሰዱ።</string>
+    <string name="sc_collect_instagram_steps">1. መገለጫውን ይክፈቱ → (…) → Copy profile URL ይንኩ እና @username ይጻፉ።\n2. (…) → About this account ክፍተው የተቀላቀለበትን ቀን፣ ሀገር እና የቀድሞ ስሞችን ስክሪንሹት ይውሰዱ።\n3. በልጥፎች፣ Reels ወይም Stories ላይ Share / (…) → Copy link ይንኩ እና ቀኑ የሚታይበትን ስክሪንሹት ያስቀምጡ።</string>
+    <string name="sc_collect_tiktok_steps">1. መገለጫውን ይክፈቱ → Share ቀስት → Copy link ይንኩ እና @username እና ስሙን ይጻፉ።\n2. በአደገኛ ቪዲዮዎች ላይ Share → Copy link ይንኩ ወይም መገለጫውንና አስተያየቶችን ቀስ ብለው ስክሪን ይቅረጹ።\n3. ማሳሰቢያ፡ TikTok ቋሚ ቁጥር ID በቀላሉ ስለማያሳይ እንደ ደካማ ማስረጃ ከቪዲዮ ሊንኮች እና ስክሪንሹቶች ጋር ይያዙ።</string>
+    <string name="sc_collect_sms_steps">1. ዋናዎቹን የSMS መልዕክቶች ሳያጠፉ ያቆዩ።\n2. የSMS ዝርዝር ወይም የጥሪ መዝገብ (Call log) ከፍተው ቁጥሩን ከ+251… ኮድ ጋር እና ትክክለኛውን ቀንና ሰዓት ይቅዱ።\n3. ቁጥሩን፣ ከታየ የሲም/አገልግሎት ስም፣ ቀኑን፣ ሰዓቱን እና የቆይታ ጊዜውን የሚያሳይ ያልተቆረጠ ስክሪንሹት ይውሰዱ።</string>
+
+    <!-- Safety Center: Permanent ID Guidance -->
+    <string name="sc_perm_id_section_title">ቋሚ መለያ (Permanent ID)</string>
+    <string name="sc_perm_id_tag_computer">በኮምፒውተር</string>
+    <string name="sc_perm_id_tag_phone">በስልክዎ ላይ</string>
+    <string name="sc_perm_id_telegram_steps">1. [በኮምፒውተር] Telegram Desktop &gt; Settings &gt; Advanced &gt; Experimental settings &gt; \"Show Peer IDs in Profile\" (በአዳዲስ ስሪቶች፡ Settings &gt; General) ያብሩ፣ ከዚያ መገለጫውን ከፍተው ID ይቅዱ።\n2. [በኮምፒውተር] አማራጭ፡ Telegram Web ላይ ውይይቱ ክፍት ሲሆን በአድራሻ አሞሌው ውስጥ ከ# በኋላ ያለውን ቁጥር ይውሰዱ።\n3. [በኮምፒውተር] አማራጭ፡ የውይይት ታሪክን በJSON ቅርጸት ኤክስፖርት ያድርጉ፤ የላኪው ID በፋይሉ ውስጥ ይገኛል።\nማስጠንቀቂያ፡ መልዕክቶችን ID ወደሚሰጡ ቦቶች በፍጹም አያስተላልፉ ወይም ይፋዊ ያልሆኑ የTelegram መተግበሪያዎችን አይጠቀሙ። መልዕክቱን ለማያውቁት ሰው ይልካሉ።</string>
+    <string name="sc_perm_id_facebook_steps">1. [በስልክዎ ወይም በኮምፒውተር] የአድራሻ አሞሌ፡ facebook.com/profile.php?id=ቁጥር መኖሩን ያረጋግጡ።\n2. [በኮምፒውተር] አለበለዚያ መገለጫው ላይ ቀኝ-ጠቅ (Right-click) &gt; View page source ይምረጡና \"entity_id\"፣ \"userID\" ወይም \"fb://profile/\" ብለው ይፈልጉ።\n3. [በኮምፒውተር ወይም ስልክ] facebook.com/profile.php?id=ቁጥር በብሮውዘር ከፍተው ትክክለኛውን መገለጫ መክፈቱን ያረጋግጡ።</string>
+    <string name="sc_perm_id_instagram_steps">1. [በስልክዎ ላይ] Instagram ይፋዊ ቋሚ ID ማሳያ የለውም፡ የመገለጫ ሊንክ፣ የልጥፍ እና የReel ሊንኮችን ወዲያውኑ ይቅዱ።\n2. [በስልክዎ ላይ] የመገለጫ ምናሌ (⋮) &gt; \"About this account\" ከፍተው የመለያውን ታሪክ ስክሪንሹት ያድርጉ።\n3. [በኮምፒውተር] አማራጭ፡ መገለጫው ላይ ቀኝ-ጠቅ &gt; View page source መርጠው የተጠቃሚ ID ይፈልጉ (በአዳዲስ ስሪቶች ላይ ላይሰራ ይችላል)።\nማስጠንቀቂያ፡ የሶስተኛ ወገን የመስመር ላይ ID መፈለጊያ ድረ-ገጾችን በፍጹም አይጠቀሙ — ማጭበርበሪያ ወይም መረጃ ሰብሳቢ ሊሆኑ ይችላሉ።</string>
+    <string name="sc_perm_id_tiktok_steps">1. [በኮምፒውተር] tiktok.com/@username በብሮውዘር ይክፈቱ &gt; ቀኝ-ጠቅ &gt; View page source ይምረጡ &gt; \"userID\" ወይም \"authorId\" ብለው ይፈልጉ።\n2. [በስልክዎ ላይ] ቀጥተኛ የቪዲዮ ሊንኮችን እና የመገለጫ ማጋሪያ ሊንኮችን እንደ ተጨማሪ ማስረጃ ያስቀምጡ።</string>
+    <string name="sc_perm_id_whatsapp_steps">1. [በስልክዎ ላይ] ስልክ ቁጥሩ ቋሚ መለያ ነው፡ ሙሉ ስልክ ቁጥሩን ከሀገር ኮድ (+251 ለኢትዮጵያ) ጋር ያስገቡ።\n2. [በስልክዎ ላይ] ስልክ ቁጥሩን እና የAbout ጽሑፉን የሚያሳይ የዕውቂያ መረጃ ገጽ ያልተቆረጠ ስክሪንሹት ይውሰዱ።</string>
+    <string name="sc_perm_id_sms_steps">1. [በስልክዎ ላይ] ስልክ ቁጥሩ ቋሚ መለያ ነው፡ የላኪውን ወይም የደዋዩን ሙሉ ቁጥር ከ+251 ጋር ያስገቡ።\n2. [በስልክዎ ላይ] ቁጥሩን፣ ቀኑን እና ትክክለኛ ሰዓቱን የሚያሳይ የSMS ዝርዝር ወይም የጥሪ መዝገብ ያልተቆረጠ ስክሪንሹት ይውሰዱ።</string>
+
+    <!-- Evidence Assistant: Permanent ID Capture, Provenance & Verification -->
+    <string name="suspect_how_found_label">እንዴት አገኙት?</string>
+    <string name="capture_method_desktop_setting">የዴስክቶፕ ቅንብር</string>
+    <string name="capture_method_page_source">የገጽ ምንጭ (Page source)</string>
+    <string name="capture_method_link">ሊንክ (Link)</string>
+    <string name="capture_method_chat_export">የውይይት ፋይል (Chat export)</string>
+    <string name="capture_method_phone_number">ስልክ ቁጥር</string>
+    <string name="capture_method_other">ሌላ</string>
+    <string name="suspect_reopened_check">ይህንን ID ተጠቅሜ መገለጫውን ደግሜ በመክፈት አረጋግጫለሁ</string>
+    <string name="suspect_captured_time_fmt">የተመዘገበበት ሰዓት፡ %1$s</string>
+    <string name="suspect_form_safety_reminder">ይህንን ለፖሊስ ወይም ለመድረኩ ይስጡ። ግለሰቡን በቀጥታ አይግጠሙ ወይም በይፋ አያጋሩት።</string>
+    <string name="suspect_field_tt_id">የTikTok ተጠቃሚ ID / authorId (ከገጽ ምንጭ)</string>
+    <string name="howto_tt_numeric_id">በኮምፒውተር መገለጫውን ይክፈቱ &gt; View page source &gt; \"userID\" ወይም \"authorId\" ብለው ይፈልጉ።</string>
+    <string name="suspect_field_ig_id">የInstagram ተጠቃሚ ID (አማራጭ፣ ከገጽ ምንጭ)</string>
+    <string name="howto_ig_numeric_id">ይፋዊ ማሳያ የለም። በኮምፒውተር View page source የID ቁጥር ሊያሳይ ይችላል። የድረ-ገጽ መፈለጊያዎችን አይጠቀሙ።</string>
+    <string name="suspect_reopened_verified_yes">ደግሞ በመክፈት የተረጋገጠ፡ አዎ</string>
+    <string name="suspect_reopened_verified_no">ደግሞ በመክፈት የተረጋገጠ፡ አይደለም</string>
 </resources>

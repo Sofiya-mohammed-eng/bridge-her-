@@ -1,6 +1,6 @@
 {
-  "name": "SafeHer Ethiopia",
-  "description": "Privacy-first, offline-capable personal digital safety agent protecting women and girls in Ethiopia with on-device multi-lingual threat detection and an AES-256-GCM encrypted local Evidence Vault.",
+  "name": "Clock",
+  "description": "Alarm clock application with timer, world clock, and secure personal tools.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

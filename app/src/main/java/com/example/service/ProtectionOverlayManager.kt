@@ -10,7 +10,6 @@ import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
-import android.provider.Settings
 import android.text.TextUtils
 import android.view.Gravity
 import android.view.View
@@ -22,13 +21,8 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.example.MainActivity
 import com.example.R
-import com.example.SafeHerApplication
 import com.example.ai.LanguagePreference
-import com.example.data.local.SecurityAlertEntity
 import com.example.ui.i18n.createLocalizedContext
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import java.util.concurrent.ConcurrentHashMap
 
 interface InlineOverlayCallbacks {
@@ -40,16 +34,13 @@ interface InlineOverlayCallbacks {
 }
 
 /**
- * Manages both:
- * 1. Anchored inline overlays inside supported messaging/social apps using
- *    `WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY` (no SYSTEM_ALERT_WINDOW required
- *    when AccessibilityService is enabled).
- * 2. Optional legacy `SYSTEM_ALERT_WINDOW` floating warning card when explicitly enabled.
+ * Manages anchored inline overlays inside supported messaging/social apps using
+ * `WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY` (no SYSTEM_ALERT_WINDOW required
+ * when AccessibilityService is enabled).
  */
 object ProtectionOverlayManager {
 
     private val mainHandler = Handler(Looper.getMainLooper())
-    private var currentOverlayView: View? = null
 
     private data class AttachedInlineOverlay(
         val view: View,
@@ -59,10 +50,6 @@ object ProtectionOverlayManager {
     )
 
     private val inlineOverlays = ConcurrentHashMap<String, AttachedInlineOverlay>()
-
-    fun canShowOverlay(context: Context): Boolean {
-        return Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(context)
-    }
 
     fun showOrUpdateInlineTextOverlay(
         service: AccessibilityService,
@@ -429,210 +416,6 @@ object ProtectionOverlayManager {
             background = GradientDrawable().apply {
                 setColor(fillColor)
                 cornerRadius = 8 * dp
-                setStroke((1 * dp).toInt(), Color.parseColor("#475569"))
-            }
-            setOnClickListener { onClick() }
-        }
-    }
-
-    fun showFloatingWarning(
-        context: Context,
-        alert: SecurityAlertEntity,
-        languagePreference: LanguagePreference,
-        isBlurredMedia: Boolean
-    ) {
-        if (!canShowOverlay(context)) return
-        mainHandler.post {
-            runCatching {
-                dismiss(context)
-                val wm = context.getSystemService(Context.WINDOW_SERVICE) as? WindowManager ?: return@runCatching
-                val locCtx = createLocalizedContext(context, languagePreference)
-                val dp = context.resources.displayMetrics.density
-                fun d(v: Int): Int = (v * dp).toInt()
-
-                val root = LinearLayout(context).apply {
-                    orientation = LinearLayout.VERTICAL
-                    setPadding(d(14), d(12), d(14), d(12))
-                    background = GradientDrawable().apply {
-                        setColor(Color.parseColor("#EE11141E"))
-                        cornerRadius = d(16).toFloat()
-                        setStroke(d(1), riskStrokeColor(alert.riskLevel))
-                    }
-                    elevation = d(10).toFloat()
-                }
-
-                val headerRow = LinearLayout(context).apply {
-                    orientation = LinearLayout.HORIZONTAL
-                    gravity = Gravity.CENTER_VERTICAL
-                }
-                val titleText = TextView(context).apply {
-                    text = if (isBlurredMedia) {
-                        locCtx.getString(R.string.shield_potentially_harmful_category, alert.threatCategory)
-                    } else {
-                        "${alert.threatCategory} • ${alert.sourceAppName}"
-                    }
-                    setTextColor(Color.WHITE)
-                    textSize = 14f
-                    setTypeface(typeface, android.graphics.Typeface.BOLD)
-                    maxLines = 2
-                    ellipsize = TextUtils.TruncateAt.END
-                    layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                }
-                val riskPill = TextView(context).apply {
-                    text = alert.riskLevel.uppercase()
-                    setTextColor(Color.WHITE)
-                    textSize = 11f
-                    setTypeface(typeface, android.graphics.Typeface.BOLD)
-                    setPadding(d(8), d(3), d(8), d(3))
-                    background = GradientDrawable().apply {
-                        setColor(riskStrokeColor(alert.riskLevel))
-                        cornerRadius = d(8).toFloat()
-                    }
-                }
-                val dismissBtn = TextView(context).apply {
-                    text = "  ✕"
-                    setTextColor(Color.parseColor("#CBD5E1"))
-                    textSize = 16f
-                    setPadding(d(8), d(4), d(4), d(4))
-                    setOnClickListener { dismiss(context) }
-                }
-                headerRow.addView(titleText)
-                headerRow.addView(riskPill)
-                headerRow.addView(dismissBtn)
-                root.addView(headerRow)
-
-                val explanationView = TextView(context).apply {
-                    text = alert.explanation
-                    setTextColor(Color.parseColor("#E2E8F0"))
-                    textSize = 12.5f
-                    maxLines = 3
-                    ellipsize = TextUtils.TruncateAt.END
-                    setPadding(0, d(6), 0, d(4))
-                }
-                root.addView(explanationView)
-
-                val signals = alert.warningSignalsSerialized.split("||").filter { it.isNotBlank() }.take(3)
-                if (signals.isNotEmpty()) {
-                    val signalsView = TextView(context).apply {
-                        text = signals.joinToString(" • ")
-                        setTextColor(Color.parseColor("#C4B5FD"))
-                        textSize = 11f
-                        maxLines = 2
-                        ellipsize = TextUtils.TruncateAt.END
-                        setPadding(0, 0, 0, d(8))
-                    }
-                    root.addView(signalsView)
-                }
-
-                val actionRow1 = LinearLayout(context).apply {
-                    orientation = LinearLayout.HORIZONTAL
-                }
-                val reportBtn = makeActionButton(
-                    context = context,
-                    label = locCtx.getString(R.string.warning_report),
-                    fillColor = Color.parseColor("#7C3AED")
-                ) {
-                    launchAlertAction(context, alert.id, AlertNotificationHelper.ACTION_REPORT)
-                    dismiss(context)
-                }
-                val captureBtn = makeActionButton(
-                    context = context,
-                    label = locCtx.getString(R.string.warning_capture_evidence),
-                    fillColor = Color.parseColor("#1E293B")
-                ) {
-                    launchAlertAction(context, alert.id, AlertNotificationHelper.ACTION_CAPTURE_EVIDENCE)
-                    dismiss(context)
-                }
-                actionRow1.addView(reportBtn, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
-                    marginEnd = d(6)
-                })
-                actionRow1.addView(captureBtn, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-                root.addView(actionRow1)
-
-                val actionRow2 = LinearLayout(context).apply {
-                    orientation = LinearLayout.HORIZONTAL
-                    setPadding(0, d(6), 0, 0)
-                }
-                val blockBtn = makeActionButton(
-                    context = context,
-                    label = locCtx.getString(R.string.warning_block_sender),
-                    fillColor = Color.parseColor("#1E293B")
-                ) {
-                    launchAlertAction(context, alert.id, AlertNotificationHelper.ACTION_BLOCK)
-                    dismiss(context)
-                }
-                val ignoreBtn = makeActionButton(
-                    context = context,
-                    label = locCtx.getString(R.string.warning_ignore),
-                    fillColor = Color.parseColor("#1E293B")
-                ) {
-                    val app = context.applicationContext as? SafeHerApplication
-                    if (app != null) {
-                        CoroutineScope(Dispatchers.IO).launch {
-                            runCatching {
-                                app.container.protectionAgentController.markAlertDecision(alert.id, "IGNORED")
-                            }
-                        }
-                    }
-                    dismiss(context)
-                }
-                actionRow2.addView(blockBtn, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
-                    marginEnd = d(6)
-                })
-                actionRow2.addView(ignoreBtn, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-                root.addView(actionRow2)
-
-                val windowType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
-                } else {
-                    @Suppress("DEPRECATION")
-                    WindowManager.LayoutParams.TYPE_PHONE
-                }
-                val params = WindowManager.LayoutParams(
-                    WindowManager.LayoutParams.MATCH_PARENT,
-                    WindowManager.LayoutParams.WRAP_CONTENT,
-                    windowType,
-                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
-                    PixelFormat.TRANSLUCENT
-                ).apply {
-                    gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-                    y = d(48)
-                }
-
-                wm.addView(root, params)
-                currentOverlayView = root
-            }
-        }
-    }
-
-    fun dismiss(context: Context) {
-        mainHandler.post {
-            runCatching {
-                val view = currentOverlayView ?: return@runCatching
-                val wm = context.getSystemService(Context.WINDOW_SERVICE) as? WindowManager
-                wm?.removeViewImmediate(view)
-            }
-            currentOverlayView = null
-        }
-    }
-
-    private fun makeActionButton(
-        context: Context,
-        label: String,
-        fillColor: Int,
-        onClick: () -> Unit
-    ): Button {
-        val dp = context.resources.displayMetrics.density
-        return Button(context).apply {
-            text = label
-            isAllCaps = false
-            setTextColor(Color.WHITE)
-            textSize = 12f
-            maxLines = 1
-            ellipsize = TextUtils.TruncateAt.END
-            background = GradientDrawable().apply {
-                setColor(fillColor)
-                cornerRadius = (10 * dp)
                 setStroke((1 * dp).toInt(), Color.parseColor("#475569"))
             }
             setOnClickListener { onClick() }

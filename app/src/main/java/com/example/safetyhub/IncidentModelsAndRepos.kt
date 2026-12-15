@@ -979,11 +979,18 @@ object IncidentPdfExporter {
                     add("   -- Suspect Identity Card (${suspect.platform.storageKey}) --")
                     fun addField(label: String, field: CapturedFieldValue) {
                         if (field.isNonBlank()) {
-                            val meta = listOfNotNull(
-                                field.howCaptured.takeIf { it.isNotBlank() },
-                                field.capturedAtIso.takeIf { it.isNotBlank() }
-                            ).joinToString(" @ ")
-                            add("     $label: ${field.value}${if (meta.isNotBlank()) " [$meta]" else ""}")
+                            val metaParts = mutableListOf<String>()
+                            if (field.howCaptured.isNotBlank()) {
+                                metaParts.add("Method: ${field.howCaptured}")
+                            }
+                            if (field.verifiedByReopening) {
+                                metaParts.add("Reopened to verify: Yes")
+                            }
+                            if (field.capturedAtIso.isNotBlank()) {
+                                metaParts.add("Captured at: ${field.capturedAtIso}")
+                            }
+                            val meta = if (metaParts.isNotEmpty()) " [${metaParts.joinToString(", ")}]" else ""
+                            add("     $label: ${field.value}$meta")
                         }
                     }
                     val p = suspect.payload

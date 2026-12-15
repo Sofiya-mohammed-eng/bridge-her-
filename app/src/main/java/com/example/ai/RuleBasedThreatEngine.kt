@@ -83,6 +83,14 @@ class RuleBasedThreatEngine(
     private val suppressedPhraseHashes = ConcurrentHashMap.newKeySet<String>()
     private val suppressedSenderKeys = ConcurrentHashMap.newKeySet<String>()
     private val senderHistoryTimestamps = ConcurrentHashMap<String, MutableList<Long>>()
+    private val senderThreatHistory = ConcurrentHashMap<String, MutableList<SenderThreatEvent>>()
+
+    data class SenderThreatEvent(
+        val timestampMs: Long,
+        val category: ThreatCategory,
+        val riskLevel: RiskLevel,
+        val score: Float
+    )
 
     fun registerFalsePositive(text: String) {
         val normalized = normalizeText(text)
@@ -115,6 +123,26 @@ class RuleBasedThreatEngine(
         suppressedPhraseHashes.clear()
         suppressedSenderKeys.clear()
         senderHistoryTimestamps.clear()
+        senderThreatHistory.clear()
+    }
+
+    fun getPriorThreatEvents(key: String, now: Long = System.currentTimeMillis(), windowMs: Long = 48 * 3600 * 1000L): List<SenderThreatEvent> {
+        if (key.isBlank() || key.contains("unknown") || key.contains("active screen")) return emptyList()
+        val list = senderThreatHistory[key] ?: return emptyList()
+        val cutoff = now - windowMs
+        return synchronized(list) {
+            list.filter { it.timestampMs >= cutoff }
+        }
+    }
+
+    fun recordSenderThreatEvent(key: String, category: ThreatCategory, risk: RiskLevel, score: Float, now: Long = System.currentTimeMillis()) {
+        if (key.isBlank() || key.contains("unknown") || key.contains("active screen")) return
+        val list = senderThreatHistory.computeIfAbsent(key) { mutableListOf() }
+        val cutoff = now - 72 * 3600 * 1000L
+        synchronized(list) {
+            list.removeAll { it.timestampMs < cutoff }
+            list.add(SenderThreatEvent(now, category, risk, score))
+        }
     }
 
     fun isSuppressed(rawText: String, sourcePackage: String = "", senderLabel: String = ""): Boolean {
@@ -436,7 +464,7 @@ class RuleBasedThreatEngine(
             matchedSignals.add("Impersonation / fake profile cue (በስምሽ አካውንት / piroofaayilii sobaa / created another account)")
         }
 
-        // Repeat Sender within 24 Hours: +1 point to top score
+        // Repeat & Escalating Harassment Tracking per sender
         val now = System.currentTimeMillis()
         val cleanSenderKey = if (sourcePackage.isBlank() && senderLabel.isBlank()) {
             ""
@@ -444,7 +472,37 @@ class RuleBasedThreatEngine(
             "${sourcePackage.trim().lowercase()}|${senderLabel.trim().lowercase()}"
         }
         val has24hRepeat = isRepeatSenderWithin24h || checkAndRecordSenderRepeat(cleanSenderKey, now)
-        if (has24hRepeat && categoryScores.isNotEmpty()) {
+        var escalatingPatternDetected = false
+
+        if (cleanSenderKey.isNotBlank()) {
+            checkAndRecordSenderRepeat(cleanSenderKey, now)
+            val priorThreats = getPriorThreatEvents(cleanSenderKey, now)
+            if (priorThreats.isNotEmpty() && categoryScores.isNotEmpty()) {
+                val currentTop = categoryScores.maxByOrNull { it.value }
+                if (currentTop != null && currentTop.value > 0f) {
+                    val hadPriorMildOrCoercion = priorThreats.any {
+                        it.category == ThreatCategory.HARASSMENT ||
+                            it.category == ThreatCategory.COERCION ||
+                            it.riskLevel == RiskLevel.MEDIUM
+                    }
+                    val isSevereNow = currentTop.key == ThreatCategory.THREAT ||
+                        currentTop.key == ThreatCategory.BLACKMAIL ||
+                        currentTop.key == ThreatCategory.DOXXING ||
+                        currentTop.key == ThreatCategory.SEXUAL_HARASSMENT
+
+                    if (hadPriorMildOrCoercion && isSevereNow) {
+                        escalatingPatternDetected = true
+                        categoryScores[currentTop.key] = currentTop.value + 1.5f
+                        matchedSignals.add("Escalating harassment pattern: Prior contact escalated to ${currentTop.key.displayName} (+1.5 weight)")
+                    } else if (priorThreats.size >= 2) {
+                        categoryScores[currentTop.key] = currentTop.value + 1.2f
+                        matchedSignals.add("Repeated threatening contact: ${priorThreats.size} prior warnings logged within 48h (+1.2 weight)")
+                    }
+                }
+            }
+        }
+
+        if (has24hRepeat && categoryScores.isNotEmpty() && !escalatingPatternDetected) {
             val currentTop = categoryScores.maxByOrNull { it.value }
             if (currentTop != null && currentTop.value > 0f) {
                 categoryScores[currentTop.key] = currentTop.value + 1.0f
@@ -487,9 +545,14 @@ class RuleBasedThreatEngine(
             else -> 0.05f
         }
 
+        // Record threat event for future escalation tracking
+        if (cleanSenderKey.isNotBlank()) {
+            recordSenderThreatEvent(cleanSenderKey, finalCategory, riskLevel, rawScore, now)
+        }
+
         val distinctSignals = matchedSignals.distinct().take(6)
         val isUncertain = riskLevel == RiskLevel.MEDIUM
-        val explanation = LocalizedExplanations.buildExplanation(
+        val baseExplanation = LocalizedExplanations.buildExplanation(
             targetLang = explanationLang,
             category = finalCategory,
             riskLevel = riskLevel,
@@ -497,6 +560,11 @@ class RuleBasedThreatEngine(
             isUncertain = isUncertain,
             signalCount = distinctSignals.size
         )
+        val explanation = if (escalatingPatternDetected) {
+            "Escalating harassment pattern detected: this sender has repeatedly contacted you with escalating severity. $baseExplanation"
+        } else {
+            baseExplanation
+        }
 
         return TextThreatResult(
             category = finalCategory,

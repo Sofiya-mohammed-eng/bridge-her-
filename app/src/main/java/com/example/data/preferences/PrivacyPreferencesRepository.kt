@@ -17,7 +17,6 @@ private val Context.safeHerDataStore: DataStore<Preferences> by preferencesDataS
 
 data class PrivacySettingsState(
     val protectionEnabled: Boolean = false,
-    val screenCaptureConsentActive: Boolean = false,
     val biometricLockEnabled: Boolean = true,
     val vaultPinHash: String = "",
     val vaultPinSalt: String = "",
@@ -30,7 +29,6 @@ data class PrivacySettingsState(
     val manualEngineLanguage: LanguagePreference = LanguagePreference.ENGLISH,
     val pausedUntilTimestampMs: Long = 0L,
     val hideHighRiskNotifications: Boolean = false,
-    val floatingOverlayEnabled: Boolean = false,
     val galleryWatcherEnabled: Boolean = false,
     val galleryWatcherConsentShown: Boolean = false,
     val onboardingCompleted: Boolean = false,
@@ -43,7 +41,9 @@ data class PrivacySettingsState(
     val recoveryPassphraseConfigured: Boolean = false,
     val fallbackNotificationsEnabled: Boolean = false,
     val streakModeEnabled: Boolean = false,
-    val camouflageConsentAccepted: Boolean = false
+    val camouflageConsentAccepted: Boolean = false,
+    val secretUnlockHour: Int = 7,
+    val secretUnlockMinute: Int = 13
 ) {
     val hasVaultPinConfigured: Boolean
         get() = vaultPinHash.isNotBlank() && vaultPinSalt.isNotBlank()
@@ -59,7 +59,6 @@ class PrivacyPreferencesRepository(private val context: Context) {
 
     private object Keys {
         val PROTECTION_ENABLED = booleanPreferencesKey("protection_enabled")
-        val SCREEN_CAPTURE_CONSENT = booleanPreferencesKey("screen_capture_consent")
         val BIOMETRIC_LOCK_ENABLED = booleanPreferencesKey("biometric_lock_enabled")
         val VAULT_PIN_HASH = stringPreferencesKey("vault_pin_hash")
         val VAULT_PIN_SALT = stringPreferencesKey("vault_pin_salt")
@@ -72,7 +71,6 @@ class PrivacyPreferencesRepository(private val context: Context) {
         val MANUAL_ENGINE_LANGUAGE = stringPreferencesKey("manual_engine_language")
         val PAUSED_UNTIL_TS = longPreferencesKey("paused_until_ts")
         val HIDE_HIGH_RISK_NOTIFICATIONS = booleanPreferencesKey("hide_high_risk_notifications")
-        val FLOATING_OVERLAY_ENABLED = booleanPreferencesKey("floating_overlay_enabled")
         val GALLERY_WATCHER_ENABLED = booleanPreferencesKey("gallery_watcher_enabled")
         val GALLERY_WATCHER_CONSENT_SHOWN = booleanPreferencesKey("gallery_watcher_consent_shown")
         val ONBOARDING_COMPLETED = booleanPreferencesKey("onboarding_completed")
@@ -86,6 +84,8 @@ class PrivacyPreferencesRepository(private val context: Context) {
         val FALLBACK_NOTIFICATIONS_ENABLED = booleanPreferencesKey("fallback_notifications_enabled")
         val STREAK_MODE_ENABLED = booleanPreferencesKey("streak_mode_enabled")
         val CAMOUFLAGE_CONSENT_ACCEPTED = booleanPreferencesKey("camouflage_consent_accepted")
+        val SECRET_UNLOCK_HOUR = intPreferencesKey("secret_unlock_hour")
+        val SECRET_UNLOCK_MINUTE = intPreferencesKey("secret_unlock_minute")
     }
 
     val settingsFlow: Flow<PrivacySettingsState> = context.safeHerDataStore.data.map { prefs ->
@@ -93,7 +93,6 @@ class PrivacyPreferencesRepository(private val context: Context) {
         val safeManual = if (manualRaw == LanguagePreference.AUTO) LanguagePreference.ENGLISH else manualRaw
         PrivacySettingsState(
             protectionEnabled = prefs[Keys.PROTECTION_ENABLED] ?: false,
-            screenCaptureConsentActive = prefs[Keys.SCREEN_CAPTURE_CONSENT] ?: false,
             biometricLockEnabled = prefs[Keys.BIOMETRIC_LOCK_ENABLED] ?: true,
             vaultPinHash = prefs[Keys.VAULT_PIN_HASH] ?: "",
             vaultPinSalt = prefs[Keys.VAULT_PIN_SALT] ?: "",
@@ -106,7 +105,6 @@ class PrivacyPreferencesRepository(private val context: Context) {
             manualEngineLanguage = safeManual,
             pausedUntilTimestampMs = prefs[Keys.PAUSED_UNTIL_TS] ?: 0L,
             hideHighRiskNotifications = prefs[Keys.HIDE_HIGH_RISK_NOTIFICATIONS] ?: false,
-            floatingOverlayEnabled = prefs[Keys.FLOATING_OVERLAY_ENABLED] ?: false,
             galleryWatcherEnabled = prefs[Keys.GALLERY_WATCHER_ENABLED] ?: false,
             galleryWatcherConsentShown = prefs[Keys.GALLERY_WATCHER_CONSENT_SHOWN] ?: false,
             onboardingCompleted = prefs[Keys.ONBOARDING_COMPLETED] ?: false,
@@ -119,7 +117,9 @@ class PrivacyPreferencesRepository(private val context: Context) {
             recoveryPassphraseConfigured = prefs[Keys.RECOVERY_PASSPHRASE_CONFIGURED] ?: false,
             fallbackNotificationsEnabled = prefs[Keys.FALLBACK_NOTIFICATIONS_ENABLED] ?: false,
             streakModeEnabled = prefs[Keys.STREAK_MODE_ENABLED] ?: false,
-            camouflageConsentAccepted = prefs[Keys.CAMOUFLAGE_CONSENT_ACCEPTED] ?: false
+            camouflageConsentAccepted = prefs[Keys.CAMOUFLAGE_CONSENT_ACCEPTED] ?: false,
+            secretUnlockHour = prefs[Keys.SECRET_UNLOCK_HOUR] ?: 7,
+            secretUnlockMinute = prefs[Keys.SECRET_UNLOCK_MINUTE] ?: 13
         )
     }
 
@@ -148,10 +148,6 @@ class PrivacyPreferencesRepository(private val context: Context) {
         context.safeHerDataStore.edit { it[Keys.HIDE_HIGH_RISK_NOTIFICATIONS] = enabled }
     }
 
-    suspend fun setFloatingOverlayEnabled(enabled: Boolean) {
-        context.safeHerDataStore.edit { it[Keys.FLOATING_OVERLAY_ENABLED] = enabled }
-    }
-
     suspend fun setGalleryWatcherEnabled(enabled: Boolean) {
         context.safeHerDataStore.edit {
             it[Keys.GALLERY_WATCHER_ENABLED] = enabled
@@ -165,10 +161,6 @@ class PrivacyPreferencesRepository(private val context: Context) {
 
     suspend fun setOnboardingCompleted(completed: Boolean) {
         context.safeHerDataStore.edit { it[Keys.ONBOARDING_COMPLETED] = completed }
-    }
-
-    suspend fun setScreenCaptureConsent(active: Boolean) {
-        context.safeHerDataStore.edit { it[Keys.SCREEN_CAPTURE_CONSENT] = active }
     }
 
     suspend fun setBiometricLockEnabled(enabled: Boolean) {
@@ -243,6 +235,13 @@ class PrivacyPreferencesRepository(private val context: Context) {
         context.safeHerDataStore.edit { it[Keys.CAMOUFLAGE_CONSENT_ACCEPTED] = accepted }
     }
 
+    suspend fun setSecretUnlockTime(hour: Int, minute: Int) {
+        context.safeHerDataStore.edit {
+            it[Keys.SECRET_UNLOCK_HOUR] = hour.coerceIn(0, 23)
+            it[Keys.SECRET_UNLOCK_MINUTE] = minute.coerceIn(0, 59)
+        }
+    }
+
     suspend fun incrementEvidenceSinceBackup() {
         context.safeHerDataStore.edit {
             val current = it[Keys.EVIDENCE_COUNT_SINCE_BACKUP] ?: 0
@@ -267,7 +266,6 @@ class PrivacyPreferencesRepository(private val context: Context) {
         manualEngineLanguage: String,
         autoDeleteRetentionDays: Int,
         hideHighRiskNotifications: Boolean,
-        floatingOverlayEnabled: Boolean,
         discreetNotificationsEnabled: Boolean,
         backupReminderEnabled: Boolean,
         backupReminderThreshold: Int
@@ -280,7 +278,6 @@ class PrivacyPreferencesRepository(private val context: Context) {
             it[Keys.MANUAL_ENGINE_LANGUAGE] = safeManual.storageKey
             it[Keys.RETENTION_DAYS] = autoDeleteRetentionDays
             it[Keys.HIDE_HIGH_RISK_NOTIFICATIONS] = hideHighRiskNotifications
-            it[Keys.FLOATING_OVERLAY_ENABLED] = floatingOverlayEnabled
             it[Keys.DISCREET_NOTIFICATIONS_ENABLED] = discreetNotificationsEnabled
             it[Keys.BACKUP_REMINDER_ENABLED] = backupReminderEnabled
             it[Keys.BACKUP_REMINDER_THRESHOLD] = backupReminderThreshold.coerceIn(1, 50)

@@ -14,6 +14,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
@@ -31,9 +32,13 @@ import com.example.security.CamouflageConfig
 import com.example.security.HabitStreakRepository
 import com.example.security.HabitWithStreakView
 import com.example.service.AlertNotificationHelper
+import com.example.ui.screens.BackupRestoreScreen
+import com.example.ui.screens.EvidenceVaultScreen
 import com.example.ui.screens.HabitStreakFrontScreen
 import com.example.ui.screens.SettingsScreen
 import com.example.ui.theme.SafeHerTheme
+import com.example.ui.viewmodel.BackupUiState
+import com.example.ui.viewmodel.VaultUiState
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -344,8 +349,7 @@ class Part2StreakCamouflageTest {
                     permissions = PermissionStatusSnapshot(
                         notificationListenerGranted = false,
                         accessibilityServiceEnabled = false,
-                        postNotificationsGranted = false,
-                        screenCaptureConsentActive = false
+                        postNotificationsGranted = false
                     ),
                     integrations = emptyList(),
                     isKeystoreActive = true,
@@ -357,11 +361,15 @@ class Part2StreakCamouflageTest {
                     onSetRetentionDays = {},
                     onChangeVaultPin = {},
                     onDeleteAllLocalData = {},
-                    onNavigateToAgent = {},
+                    onNavigateToSetup = {},
                     onEnableStreakModeWithConsent = { consentConfirmed = true }
                 )
             }
         }
+
+        // Removed floating overlay & trusted contact allow-list controls must stay absent
+        assertTrue(composeRule.onAllNodesWithTag("settings_floating_overlay_switch").fetchSemanticsNodes().isEmpty())
+        assertTrue(composeRule.onAllNodesWithTag("allowlist_chip_contact").fetchSemanticsNodes().isEmpty())
 
         // Code Legend card renders coded titles + real meanings inside the Settings LazyColumn
         composeRule.onNode(hasScrollToIndexAction())
@@ -382,6 +390,73 @@ class Part2StreakCamouflageTest {
         composeRule.waitForIdle()
 
         assertTrue(consentConfirmed)
+    }
+
+    @Test
+    fun `unlocked vault displays last backup and 5-item reminder and backup screen displays Save to my cloud card`() {
+        var openBackupClicked = false
+        composeRule.setContent {
+            SafeHerTheme {
+                EvidenceVaultScreen(
+                    privacySettings = PrivacySettingsState(
+                        vaultPinHash = "hash",
+                        vaultPinSalt = "salt",
+                        lastBackupAtMs = 0L,
+                        evidenceCountSinceBackup = 5
+                    ),
+                    vaultState = VaultUiState(isUnlocked = true),
+                    evidenceList = emptyList(),
+                    isKeystoreActive = true,
+                    onSetupPin = {},
+                    onUnlockWithPin = {},
+                    onUnlockViaBiometric = {},
+                    onLockVault = {},
+                    onSearchChange = {},
+                    onCategoryFilterChange = {},
+                    onOpenDetail = {},
+                    onCloseDetail = {},
+                    onAttachScreenshot = { _, _ -> },
+                    onPrepareExport = {},
+                    onConfirmExportUri = {},
+                    onCancelExport = {},
+                    onDeleteEvidence = {},
+                    onOpenBackupRestore = { openBackupClicked = true }
+                )
+            }
+        }
+        composeRule.onNodeWithTag("vault_last_backup_text").assertIsDisplayed()
+        composeRule.onNodeWithTag("vault_backup_reminder_card").assertIsDisplayed()
+        composeRule.onNodeWithTag("vault_reminder_open_backup_btn").performClick()
+        assertTrue(openBackupClicked)
+    }
+
+    @Test
+    fun `backup restore screen prominently renders Save to my cloud card and actions`() {
+        composeRule.setContent {
+            SafeHerTheme {
+                BackupRestoreScreen(
+                    privacySettings = PrivacySettingsState(),
+                    backupState = BackupUiState(suggestedPassphrase = "solar-river-mountain-shield-9"),
+                    onRegenerateSuggestion = {},
+                    onSetOrChangePassphrase = { _, _, cb -> cb(true, null) },
+                    onPrepareRecoveryCard = {},
+                    onWriteRecoveryCardUri = {},
+                    onClearPendingRecoveryCard = {},
+                    onWriteBackupUri = { _, _, cb -> cb(true) },
+                    onShareBackupFile = { _, _ -> },
+                    onInspectBackupUri = { _, _ -> },
+                    onApplyRestore = { _, cb -> cb() },
+                    onClearRestorePreview = {},
+                    onToggleBackupReminder = {},
+                    onSelectBackupReminderThreshold = {},
+                    onQuickExit = {},
+                    onBack = {}
+                )
+            }
+        }
+        composeRule.onNodeWithTag("backup_save_cloud_card").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("backup_cloud_share_button").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("backup_cloud_save_picker_button").performScrollTo().assertIsDisplayed()
     }
 
     @Test

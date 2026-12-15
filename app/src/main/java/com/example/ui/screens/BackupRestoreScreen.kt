@@ -25,6 +25,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.Backup
+import androidx.compose.material.icons.filled.CloudUpload
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.EnhancedEncryption
 import androidx.compose.material.icons.filled.Key
@@ -32,6 +33,7 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Verified
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -121,6 +123,9 @@ fun BackupRestoreScreen(
     var exportPassInput by remember { mutableStateOf("") }
     var pendingExportMode by remember { mutableStateOf<BackupExportIntentMode?>(null) }
     var showExportConfirmDialog by remember { mutableStateOf(false) }
+    var showCloudPassphraseDialog by remember { mutableStateOf(false) }
+    var pendingCloudMode by remember { mutableStateOf<BackupExportIntentMode?>(null) }
+    var cloudPassInput by remember { mutableStateOf("") }
 
     var pendingInspectUri by remember { mutableStateOf<Uri?>(null) }
     var restorePassInput by remember { mutableStateOf("") }
@@ -304,6 +309,121 @@ fun BackupRestoreScreen(
                                         modifier = Modifier.minimumInteractiveComponentSize()
                                     )
                                 }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Prominent "Save to my cloud" card
+            item {
+                Card(
+                    shape = RoundedCornerShape(18.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    border = BorderStroke(1.dp, ElectricViolet.copy(alpha = 0.55f)),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("backup_save_cloud_card")
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Icon(Icons.Filled.CloudUpload, contentDescription = null, tint = ElectricViolet)
+                            Text(
+                                text = appStr(R.string.backup_cloud_card_title),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                        Text(
+                            text = appStr(R.string.backup_cloud_card_body),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(12.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.Top,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    Icon(Icons.Filled.Warning, contentDescription = null, tint = RiskMediumColor, modifier = Modifier.size(16.dp))
+                                    Text(appStr(R.string.backup_cloud_warn_1), style = MaterialTheme.typography.bodySmall, color = MutedSlateLavender)
+                                }
+                                Row(
+                                    verticalAlignment = Alignment.Top,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    Icon(Icons.Filled.Warning, contentDescription = null, tint = RiskMediumColor, modifier = Modifier.size(16.dp))
+                                    Text(appStr(R.string.backup_cloud_warn_2), style = MaterialTheme.typography.bodySmall, color = MutedSlateLavender)
+                                }
+                                Row(
+                                    verticalAlignment = Alignment.Top,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    Icon(Icons.Filled.EnhancedEncryption, contentDescription = null, tint = RiskLowSafeColor, modifier = Modifier.size(16.dp))
+                                    Text(appStr(R.string.backup_cloud_warn_3), style = MaterialTheme.typography.bodySmall, color = MutedSlateLavender)
+                                }
+                            }
+                        }
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Button(
+                                onClick = {
+                                    if (PassphraseKdfManager.validatePassphrase(exportPassInput).isValid) {
+                                        pendingExportMode = BackupExportIntentMode.SHARE_SHEET
+                                        showExportConfirmDialog = true
+                                    } else {
+                                        cloudPassInput = exportPassInput
+                                        pendingCloudMode = BackupExportIntentMode.SHARE_SHEET
+                                        showCloudPassphraseDialog = true
+                                    }
+                                },
+                                enabled = !backupState.isBusy,
+                                colors = ButtonDefaults.buttonColors(containerColor = ElectricViolet),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(48.dp)
+                                    .testTag("backup_cloud_share_button")
+                            ) {
+                                Icon(Icons.Filled.Share, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Spacer(Modifier.width(6.dp))
+                                Text(appStr(R.string.backup_cloud_share_btn))
+                            }
+                            OutlinedButton(
+                                onClick = {
+                                    if (PassphraseKdfManager.validatePassphrase(exportPassInput).isValid) {
+                                        pendingExportMode = BackupExportIntentMode.SAVE_SAF
+                                        showExportConfirmDialog = true
+                                    } else {
+                                        cloudPassInput = exportPassInput
+                                        pendingCloudMode = BackupExportIntentMode.SAVE_SAF
+                                        showCloudPassphraseDialog = true
+                                    }
+                                },
+                                enabled = !backupState.isBusy,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(48.dp)
+                                    .testTag("backup_cloud_save_picker_button")
+                            ) {
+                                Icon(Icons.Filled.Backup, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Spacer(Modifier.width(6.dp))
+                                Text(appStr(R.string.backup_cloud_picker_btn))
                             }
                         }
                     }
@@ -834,6 +954,62 @@ fun BackupRestoreScreen(
             },
             dismissButton = {
                 TextButton(onClick = { showReplaceConfirmDialog = false }) {
+                    Text(appStr(R.string.btn_cancel))
+                }
+            }
+        )
+    }
+
+    if (showCloudPassphraseDialog && pendingCloudMode != null) {
+        val cloudPassValid = PassphraseKdfManager.validatePassphrase(cloudPassInput).isValid
+        AlertDialog(
+            onDismissRequest = {
+                showCloudPassphraseDialog = false
+                pendingCloudMode = null
+            },
+            title = { Text(appStr(R.string.backup_create_title)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = appStr(R.string.backup_passphrase_rules),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MutedSlateLavender
+                    )
+                    OutlinedTextField(
+                        value = cloudPassInput,
+                        onValueChange = { cloudPassInput = it },
+                        label = { Text(appStr(R.string.backup_enter_export_passphrase)) },
+                        visualTransformation = PasswordVisualTransformation(),
+                        singleLine = true,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("backup_cloud_pass_input")
+                    )
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        exportPassInput = cloudPassInput
+                        pendingExportMode = pendingCloudMode
+                        showCloudPassphraseDialog = false
+                        pendingCloudMode = null
+                        showExportConfirmDialog = true
+                    },
+                    enabled = cloudPassValid,
+                    colors = ButtonDefaults.buttonColors(containerColor = ElectricViolet),
+                    modifier = Modifier.testTag("backup_cloud_pass_confirm")
+                ) {
+                    Text(appStr(R.string.btn_continue))
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        showCloudPassphraseDialog = false
+                        pendingCloudMode = null
+                    }
+                ) {
                     Text(appStr(R.string.btn_cancel))
                 }
             }

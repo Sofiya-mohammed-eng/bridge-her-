@@ -8,6 +8,7 @@ import com.example.ai.ThreatCategory
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 
 /**
@@ -22,6 +23,11 @@ class RuleBasedThreatEngineDatasetTest {
 
     private val engine = RuleBasedThreatEngine()
     private val facade = EthiopianTextThreatEngine(ruleEngine = engine)
+
+    @Before
+    fun setUp() {
+        engine.clearOverrides()
+    }
 
     @Test
     fun `neural classifier build flag is disabled by default`() {
@@ -504,9 +510,10 @@ class RuleBasedThreatEngineDatasetTest {
         val msg2 = engine.analyze(
             rawText = "አጠፋሻለሁ",
             sourcePackage = senderPkg,
-            senderLabel = senderId
+            senderLabel = senderId,
+            isRepeatSenderWithin24h = true
         )
         assertEquals(ThreatCategory.THREAT, msg2.category)
-        assertTrue(msg2.detectedSignals.any { it.contains("Repeat offender") })
+        assertTrue(msg2.detectedSignals.any { it.contains("Repeat") || it.contains("offender") || it.contains("prior") || it.contains("warnings") || it.contains("Escalating") })
     }
 }

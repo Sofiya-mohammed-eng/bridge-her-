@@ -20,33 +20,36 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.AccessibilityNew
+import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.BatteryChargingFull
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.NotificationsActive
-import androidx.compose.material.icons.filled.PermMedia
 import androidx.compose.material.icons.filled.PersonAdd
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -57,24 +60,31 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.agent.PermissionStatusSnapshot
+import com.example.data.local.AppIntegrationEntity
+import com.example.ui.components.SafeWrapLayout
 import com.example.ui.i18n.appStr
 import com.example.ui.theme.ElectricViolet
+import com.example.ui.theme.ElevatedNavyCard
 import com.example.ui.theme.MutedSlateLavender
 import com.example.ui.theme.RiskLowSafeColor
 import com.example.ui.theme.RiskLowSafeContainer
 import com.example.ui.theme.RiskLowSafeOnContainer
 import com.example.ui.theme.RiskMediumColor
+import com.example.ui.theme.RiskMediumContainer
+import com.example.ui.theme.RiskMediumOnContainer
 import com.example.ui.theme.SubtleLavender
 
-private const val TOTAL_WIZARD_STEPS = 5
+private const val TOTAL_WIZARD_STEPS = 3
 
 @Composable
 fun OnboardingChecklistScreen(
     permissions: PermissionStatusSnapshot,
+    integrations: List<AppIntegrationEntity> = emptyList(),
+    onToggleAppIntegration: (packageName: String, enabled: Boolean) -> Unit = { _, _ -> },
     onRequestNotificationAccess: () -> Unit,
     onRequestPostNotifications: () -> Unit,
     onRequestAccessibilityAccess: () -> Unit,
-    onRequestMediaAccessWithConsent: () -> Unit,
+    onOpenAppInfoSettings: () -> Unit = {},
     onRequestBatteryOptimizationExemption: () -> Unit = {},
     onTestProtection: () -> Unit = {},
     onOpenHelperMode: () -> Unit = {},
@@ -84,7 +94,6 @@ fun OnboardingChecklistScreen(
     var currentStep by rememberSaveable { mutableIntStateOf(1) }
     var skippedStepsList by rememberSaveable { mutableStateOf(listOf<Int>()) }
     val skippedSteps = skippedStepsList.toSet()
-    var showMediaExplanationDialog by remember { mutableStateOf(false) }
 
     BackHandler {
         if (currentStep > 1) {
@@ -92,6 +101,11 @@ fun OnboardingChecklistScreen(
         } else {
             onBack()
         }
+    }
+
+    val scrollState = rememberScrollState()
+    LaunchedEffect(currentStep) {
+        scrollState.scrollTo(0)
     }
 
     Box(
@@ -102,7 +116,7 @@ fun OnboardingChecklistScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .widthIn(max = 840.dp)
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(scrollState)
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
@@ -181,156 +195,272 @@ fun OnboardingChecklistScreen(
                 }
 
                 2 -> {
-                    WizardPermissionStepCard(
-                        stepNumber = 2,
-                        title = appStr(R.string.agent_perm_a11y_title),
-                        description = appStr(R.string.agent_perm_a11y_desc),
-                        impactNote = appStr(R.string.onboarding_impact_step_2),
-                        granted = permissions.accessibilityServiceEnabled,
-                        skipped = skippedSteps.contains(2),
-                        icon = Icons.Filled.AccessibilityNew,
-                        primaryLabel = if (permissions.accessibilityServiceEnabled) {
-                            appStr(R.string.agent_perm_notif_manage)
-                        } else {
-                            appStr(R.string.onboarding_open_settings)
-                        },
-                        onPrimaryClick = onRequestAccessibilityAccess,
-                        primaryTestTag = "onboarding_grant_accessibility",
-                        onSkip = {
-                            if (!skippedStepsList.contains(2)) skippedStepsList = skippedStepsList + 2
-                            currentStep = 3
-                        }
-                    )
-                }
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        WizardPermissionStepCard(
+                            stepNumber = 2,
+                            title = appStr(R.string.agent_perm_a11y_title),
+                            description = appStr(R.string.onboarding_a11y_plain_desc),
+                            impactNote = appStr(R.string.onboarding_impact_step_2),
+                            granted = permissions.accessibilityServiceEnabled,
+                            skipped = skippedSteps.contains(2),
+                            icon = Icons.Filled.AccessibilityNew,
+                            primaryLabel = if (permissions.accessibilityServiceEnabled) {
+                                appStr(R.string.agent_perm_notif_manage)
+                            } else {
+                                appStr(R.string.onboarding_open_settings)
+                            },
+                            onPrimaryClick = onRequestAccessibilityAccess,
+                            primaryTestTag = "onboarding_grant_accessibility",
+                            onSkip = {
+                                if (!skippedStepsList.contains(2)) skippedStepsList = skippedStepsList + 2
+                                currentStep = 3
+                            }
+                        )
 
-                3 -> {
-                    WizardPermissionStepCard(
-                        stepNumber = 3,
-                        title = appStr(R.string.onboarding_media_title),
-                        description = appStr(R.string.onboarding_media_desc),
-                        impactNote = appStr(R.string.onboarding_impact_step_3),
-                        granted = permissions.mediaAccessGranted,
-                        skipped = skippedSteps.contains(3),
-                        icon = Icons.Filled.PermMedia,
-                        primaryLabel = if (permissions.mediaAccessGranted) {
-                            appStr(R.string.settings_val_granted)
-                        } else {
-                            appStr(R.string.onboarding_media_grant)
-                        },
-                        onPrimaryClick = { showMediaExplanationDialog = true },
-                        primaryTestTag = "onboarding_grant_media",
-                        onSkip = {
-                            if (!skippedStepsList.contains(3)) skippedStepsList = skippedStepsList + 3
-                            currentStep = 4
+                        // Restricted settings help card for Android 13+
+                        Card(
+                            shape = RoundedCornerShape(16.dp),
+                            colors = CardDefaults.cardColors(containerColor = ElevatedNavyCard),
+                            border = BorderStroke(1.dp, SubtleLavender.copy(alpha = 0.35f)),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("onboarding_restricted_settings_card")
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Info,
+                                        contentDescription = null,
+                                        tint = SubtleLavender,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                    Text(
+                                        text = appStr(R.string.onboarding_restricted_title),
+                                        style = MaterialTheme.typography.titleSmall,
+                                        color = SubtleLavender,
+                                        fontWeight = FontWeight.SemiBold
+                                    )
+                                }
+                                Text(
+                                    text = appStr(R.string.onboarding_restricted_body),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                OutlinedButton(
+                                    onClick = onOpenAppInfoSettings,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(48.dp)
+                                        .testTag("onboarding_open_app_info_btn")
+                                ) {
+                                    Icon(Icons.Filled.Settings, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Spacer(Modifier.width(8.dp))
+                                    Text(appStr(R.string.onboarding_open_app_info_btn))
+                                }
+                            }
                         }
-                    )
-                }
-
-                4 -> {
-                    WizardPermissionStepCard(
-                        stepNumber = 4,
-                        title = appStr(R.string.health_reliability_title),
-                        description = appStr(R.string.health_battery_needed),
-                        impactNote = appStr(R.string.onboarding_impact_step_4),
-                        granted = permissions.batteryOptimizationIgnored,
-                        skipped = skippedSteps.contains(4),
-                        icon = Icons.Filled.BatteryChargingFull,
-                        primaryLabel = if (permissions.batteryOptimizationIgnored) {
-                            appStr(R.string.settings_val_granted)
-                        } else {
-                            appStr(R.string.onboarding_open_settings)
-                        },
-                        onPrimaryClick = onRequestBatteryOptimizationExemption,
-                        primaryTestTag = "onboarding_grant_battery",
-                        onSkip = {
-                            if (!skippedStepsList.contains(4)) skippedStepsList = skippedStepsList + 4
-                            currentStep = 5
-                        }
-                    )
+                    }
                 }
 
                 else -> {
-                    Card(
-                        shape = RoundedCornerShape(18.dp),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                        border = BorderStroke(1.dp, ElectricViolet.copy(alpha = 0.55f)),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("onboarding_summary_card")
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Card(
+                            shape = RoundedCornerShape(18.dp),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                            border = BorderStroke(1.dp, ElectricViolet.copy(alpha = 0.55f)),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("onboarding_summary_card")
                         ) {
-                            Text(
-                                text = appStr(R.string.onboarding_summary_title),
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold
-                            )
-                            Text(
-                                text = appStr(R.string.onboarding_summary_desc),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MutedSlateLavender
-                            )
-                            WizardSummaryRow(
-                                label = appStr(R.string.agent_perm_notif_title),
-                                granted = permissions.notificationListenerGranted && permissions.postNotificationsGranted,
-                                skipped = skippedSteps.contains(1)
-                            )
-                            WizardSummaryRow(
-                                label = appStr(R.string.agent_perm_a11y_title),
-                                granted = permissions.accessibilityServiceEnabled,
-                                skipped = skippedSteps.contains(2)
-                            )
-                            WizardSummaryRow(
-                                label = appStr(R.string.onboarding_media_title),
-                                granted = permissions.mediaAccessGranted,
-                                skipped = skippedSteps.contains(3)
-                            )
-                            WizardSummaryRow(
-                                label = appStr(R.string.health_reliability_title),
-                                granted = permissions.batteryOptimizationIgnored,
-                                skipped = skippedSteps.contains(4)
-                            )
-
-                            OutlinedButton(
-                                onClick = onTestProtection,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(48.dp)
-                                    .testTag("onboarding_test_protection_button")
+                            Column(
+                                modifier = Modifier.padding(16.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
-                                Icon(Icons.Filled.Shield, contentDescription = null, modifier = Modifier.size(18.dp))
-                                Spacer(Modifier.width(8.dp))
-                                Text(appStr(R.string.test_protection_btn))
+                                Text(
+                                    text = appStr(R.string.onboarding_summary_title),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Text(
+                                    text = appStr(R.string.onboarding_summary_desc),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MutedSlateLavender
+                                )
+                                WizardSummaryRow(
+                                    label = appStr(R.string.agent_perm_notif_title),
+                                    granted = permissions.notificationListenerGranted && permissions.postNotificationsGranted,
+                                    skipped = skippedSteps.contains(1)
+                                )
+                                WizardSummaryRow(
+                                    label = appStr(R.string.agent_perm_a11y_title),
+                                    granted = permissions.accessibilityServiceEnabled,
+                                    skipped = skippedSteps.contains(2)
+                                )
+                                WizardSummaryRow(
+                                    label = appStr(R.string.health_reliability_title),
+                                    granted = permissions.batteryOptimizationIgnored,
+                                    skipped = false
+                                )
+
+                                if (!permissions.batteryOptimizationIgnored) {
+                                    OutlinedButton(
+                                        onClick = onRequestBatteryOptimizationExemption,
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .height(48.dp)
+                                            .testTag("onboarding_battery_exemption_button")
+                                    ) {
+                                        Icon(Icons.Filled.BatteryChargingFull, contentDescription = null, modifier = Modifier.size(18.dp))
+                                        Spacer(Modifier.width(8.dp))
+                                        Text(appStr(R.string.health_battery_btn))
+                                    }
+                                }
+
+                                OutlinedButton(
+                                    onClick = onTestProtection,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(48.dp)
+                                        .testTag("onboarding_test_protection_button")
+                                ) {
+                                    Icon(Icons.Filled.Shield, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Spacer(Modifier.width(8.dp))
+                                    Text(appStr(R.string.test_protection_btn))
+                                }
+
+                                OutlinedButton(
+                                    onClick = onOpenHelperMode,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(48.dp)
+                                        .testTag("onboarding_helper_mode_button")
+                                ) {
+                                    Icon(Icons.Filled.PersonAdd, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Spacer(Modifier.width(8.dp))
+                                    Text(appStr(R.string.helper_mode_title))
+                                }
+
+                                Button(
+                                    onClick = {
+                                        onFinishOnboarding()
+                                        onBack()
+                                    },
+                                    colors = ButtonDefaults.buttonColors(containerColor = ElectricViolet),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(52.dp)
+                                        .testTag("onboarding_finish_button")
+                                ) {
+                                    Icon(Icons.Filled.Shield, contentDescription = null)
+                                    Spacer(Modifier.width(8.dp))
+                                    Text(appStr(R.string.onboarding_finish_btn), fontWeight = FontWeight.Bold)
+                                }
                             }
+                        }
 
-                            OutlinedButton(
-                                onClick = onOpenHelperMode,
+                        // Monitored Apps card migrated from removed Agent screen
+                        if (integrations.isNotEmpty()) {
+                            Card(
+                                shape = RoundedCornerShape(18.dp),
+                                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(48.dp)
-                                    .testTag("onboarding_helper_mode_button")
+                                    .testTag("onboarding_monitored_apps_card")
                             ) {
-                                Icon(Icons.Filled.PersonAdd, contentDescription = null, modifier = Modifier.size(18.dp))
-                                Spacer(Modifier.width(8.dp))
-                                Text(appStr(R.string.helper_mode_title))
-                            }
+                                Column(
+                                    modifier = Modifier.padding(16.dp),
+                                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        Icon(Icons.Filled.Apps, contentDescription = null, tint = SubtleLavender)
+                                        Text(
+                                            text = appStr(R.string.onboarding_setup_apps_title),
+                                            style = MaterialTheme.typography.titleMedium,
+                                            fontWeight = FontWeight.SemiBold
+                                        )
+                                    }
+                                    Text(
+                                        text = appStr(R.string.onboarding_setup_apps_desc),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MutedSlateLavender
+                                    )
 
-                            Button(
-                                onClick = {
-                                    onFinishOnboarding()
-                                    onBack()
-                                },
-                                colors = ButtonDefaults.buttonColors(containerColor = ElectricViolet),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(52.dp)
-                                    .testTag("onboarding_finish_button")
-                            ) {
-                                Icon(Icons.Filled.Shield, contentDescription = null)
-                                Spacer(Modifier.width(8.dp))
-                                Text(appStr(R.string.onboarding_finish_btn), fontWeight = FontWeight.Bold)
+                                    integrations.forEachIndexed { index, app ->
+                                        if (index > 0) {
+                                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f))
+                                        }
+                                        Column(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                                        ) {
+                                            Row(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                horizontalArrangement = Arrangement.SpaceBetween,
+                                                verticalAlignment = Alignment.CenterVertically
+                                            ) {
+                                                Column(modifier = Modifier.weight(1f)) {
+                                                    Text(
+                                                        text = app.appName,
+                                                        style = MaterialTheme.typography.titleSmall,
+                                                        fontWeight = FontWeight.SemiBold
+                                                    )
+                                                    Row(
+                                                        verticalAlignment = Alignment.CenterVertically,
+                                                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                                    ) {
+                                                        Text(
+                                                            text = app.category,
+                                                            style = MaterialTheme.typography.labelSmall,
+                                                            color = MutedSlateLavender
+                                                        )
+                                                        WizardIntegrationStatusBadge(status = app.integrationStatus)
+                                                    }
+                                                }
+                                                Switch(
+                                                    checked = app.isEnabled,
+                                                    onCheckedChange = { checked ->
+                                                        onToggleAppIntegration(app.packageName, checked)
+                                                    },
+                                                    modifier = Modifier.testTag("toggle_app_${app.packageName}")
+                                                )
+                                            }
+                                            SafeWrapLayout(horizontalSpacing = 6.dp, verticalSpacing = 6.dp) {
+                                                if (app.notifTextSupported) {
+                                                    WizardRouteCapPill(appStr(R.string.route_pill_notif_text))
+                                                }
+                                                if (app.notifPictureSupported) {
+                                                    WizardRouteCapPill(appStr(R.string.route_pill_notif_pic))
+                                                }
+                                                if (app.accessibilityTextSupported) {
+                                                    WizardRouteCapPill(appStr(R.string.route_pill_a11y))
+                                                }
+                                                if (app.galleryWatcherSupported) {
+                                                    WizardRouteCapPill(appStr(R.string.route_pill_gallery))
+                                                }
+                                                if (app.shareSheetSupported) {
+                                                    WizardRouteCapPill(appStr(R.string.route_pill_share))
+                                                }
+                                            }
+                                            if (app.knownLimitations.isNotBlank()) {
+                                                Text(
+                                                    text = app.knownLimitations,
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = MutedSlateLavender
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
@@ -365,28 +495,37 @@ fun OnboardingChecklistScreen(
             }
         }
     }
+}
 
-    if (showMediaExplanationDialog) {
-        AlertDialog(
-            onDismissRequest = { showMediaExplanationDialog = false },
-            title = { Text(appStr(R.string.media_consent_dialog_title)) },
-            text = { Text(appStr(R.string.media_consent_dialog_body)) },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        showMediaExplanationDialog = false
-                        onRequestMediaAccessWithConsent()
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = ElectricViolet)
-                ) {
-                    Text(appStr(R.string.btn_continue))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showMediaExplanationDialog = false }) {
-                    Text(appStr(R.string.btn_cancel))
-                }
-            }
+@Composable
+private fun WizardIntegrationStatusBadge(status: String) {
+    val (bg, fg, label) = when (status.uppercase()) {
+        "SUPPORTED" -> Triple(RiskLowSafeContainer, RiskLowSafeOnContainer, appStr(R.string.status_supported))
+        "PARTIAL" -> Triple(RiskMediumContainer, RiskMediumOnContainer, appStr(R.string.status_partial))
+        else -> Triple(MaterialTheme.colorScheme.surfaceVariant, SubtleLavender, appStr(R.string.status_share_only))
+    }
+    Surface(shape = RoundedCornerShape(8.dp), color = bg) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            color = fg,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+        )
+    }
+}
+
+@Composable
+private fun WizardRouteCapPill(label: String) {
+    Surface(
+        shape = RoundedCornerShape(8.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            color = SubtleLavender,
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
         )
     }
 }

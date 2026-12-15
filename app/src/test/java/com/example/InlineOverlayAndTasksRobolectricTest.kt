@@ -20,6 +20,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.example.agent.PermissionStatusSnapshot
 import com.example.ai.LanguagePreference
 import com.example.data.local.SafetyDatabase
+import com.example.data.local.SecurityAlertEntity
 import com.example.data.local.SuppressedRuleEntity
 import com.example.data.preferences.PrivacyPreferencesRepository
 import com.example.data.preferences.PrivacySettingsState
@@ -148,6 +149,8 @@ class InlineOverlayAndTasksRobolectricTest {
         assertTrue(manifestText.contains("android.permission.INTERNET") && manifestText.contains("tools:node=\"remove\""))
         assertFalse(manifestText.contains("CALL_PHONE"))
         assertFalse(manifestText.contains("SYSTEM_ALERT_WINDOW"))
+        assertFalse(manifestText.contains("FOREGROUND_SERVICE_MEDIA_PROJECTION"))
+        assertFalse(manifestText.contains("SafeHerMediaProjectionService"))
     }
 
     @Test
@@ -237,10 +240,11 @@ class InlineOverlayAndTasksRobolectricTest {
     }
 
     @Test
-    fun `guided 5-step setup wizard transitions steps shows skip impact notes and HelperMode hides sensitive tabs`() {
+    fun `guided 3-step setup wizard transitions steps shows restricted settings help and HelperMode hides sensitive tabs`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         var showHelper by mutableStateOf(false)
         var testedProtection = false
+        var openedAppInfo = false
         var finished = false
 
         composeRule.setContent {
@@ -255,13 +259,12 @@ class InlineOverlayAndTasksRobolectricTest {
                                 permissions = PermissionStatusSnapshot(
                                     notificationListenerGranted = false,
                                     accessibilityServiceEnabled = false,
-                                    postNotificationsGranted = false,
-                                    screenCaptureConsentActive = false
+                                    postNotificationsGranted = false
                                 ),
                                 onRequestNotificationAccess = {},
                                 onRequestPostNotifications = {},
                                 onRequestAccessibilityAccess = {},
-                                onRequestMediaAccessWithConsent = {},
+                                onOpenAppInfoSettings = { openedAppInfo = true },
                                 onRequestBatteryOptimizationExemption = {},
                                 onTestProtection = { testedProtection = true },
                                 onOpenHelperMode = { showHelper = true },
@@ -282,22 +285,26 @@ class InlineOverlayAndTasksRobolectricTest {
             }
         }
 
-        // Step 1 -> skip shows impact note or advances to Step 2
+        // Step 1 -> skip advances to Step 2
         composeRule.onNodeWithTag("onboarding_step_indicator").assertIsDisplayed()
-        composeRule.onNodeWithText("Step 1 of 5").assertIsDisplayed()
+        composeRule.onNodeWithText("Step 1 of 3").assertIsDisplayed()
         composeRule.onNodeWithTag("onboarding_skip_step_button").performScrollTo().performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithText("Step 2 of 5").assertIsDisplayed()
+        composeRule.onNodeWithText("Step 2 of 3").assertIsDisplayed()
 
-        // Advance steps 2 -> 3 -> 4 -> 5
-        repeat(3) {
-            composeRule.onNodeWithTag("onboarding_next_button").performScrollTo().performClick()
-            composeRule.waitForIdle()
-        }
-        composeRule.onNodeWithText("Step 5 of 5").assertIsDisplayed()
-        composeRule.onNodeWithTag("onboarding_summary_card").assertIsDisplayed()
+        // Step 2 shows Android 13+ Restricted Settings card & Open App Info button
+        composeRule.onNodeWithTag("onboarding_restricted_settings_card").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("onboarding_open_app_info_btn").performScrollTo().performClick()
+        assertTrue(openedAppInfo)
 
-        // Trigger Test protection & Helper Mode from Step 5
+        // Advance Step 2 -> Step 3
+        composeRule.onNodeWithTag("onboarding_next_button").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Step 3 of 3").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("onboarding_summary_card").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("onboarding_battery_exemption_button").performScrollTo().assertIsDisplayed()
+
+        // Trigger Test protection & Helper Mode from Step 3
         composeRule.onNodeWithTag("onboarding_test_protection_button").performScrollTo().performClick()
         assertTrue(testedProtection)
         composeRule.onNodeWithTag("onboarding_helper_mode_button").performScrollTo().performClick()
@@ -316,9 +323,28 @@ class InlineOverlayAndTasksRobolectricTest {
     }
 
     @Test
-    fun `dashboard offline badge renders cleanly without overlap across all three languages`() {
+    fun `simplified dashboard shows SafeHer Ethiopia card setup button and max 5 alerts across all three languages`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         var lang by mutableStateOf(LanguagePreference.ENGLISH)
+        val sixAlerts = (1L..6L).map { idx ->
+            SecurityAlertEntity(
+                id = idx,
+                sourceAppPackage = "org.telegram.messenger",
+                sourceAppName = "Telegram",
+                senderLabel = "Sender $idx",
+                contentPreview = "Sample message $idx",
+                contentType = "TEXT",
+                threatCategory = "Harassment",
+                riskLevel = "HIGH",
+                confidenceScore = 0.8f,
+                detectedLanguage = "en",
+                explanation = "Test indicator",
+                warningSignalsSerialized = "[]",
+                recommendedActionsSerialized = "[]",
+                isUncertain = false,
+                createdAt = 1_000L + idx
+            )
+        }
 
         composeRule.setContent {
             SafeHerTheme {
@@ -327,19 +353,11 @@ class InlineOverlayAndTasksRobolectricTest {
                 ) {
                     DashboardScreen(
                         privacySettings = PrivacySettingsState(),
-                        alerts = emptyList(),
-                        evidenceCount = 0,
-                        integrations = emptyList(),
-                        permissions = PermissionStatusSnapshot(
-                            notificationListenerGranted = false,
-                            accessibilityServiceEnabled = false,
-                            postNotificationsGranted = false,
-                            screenCaptureConsentActive = false
-                        ),
+                        alerts = sixAlerts,
                         onToggleProtection = {},
                         onOpenAlert = {},
-                        onNavigateToAgent = {},
-                        onNavigateToVault = {}
+                        onNavigateToAlerts = {},
+                        onNavigateToOnboarding = {}
                     )
                 }
             }
@@ -348,8 +366,15 @@ class InlineOverlayAndTasksRobolectricTest {
         for (target in listOf(LanguagePreference.ENGLISH, LanguagePreference.AMHARIC, LanguagePreference.AFAAN_OROMO)) {
             lang = target
             composeRule.waitForIdle()
-            composeRule.onNodeWithTag("badge_offline_pill").assertIsDisplayed()
+            composeRule.onNodeWithTag("dashboard_status_card").assertIsDisplayed()
+            composeRule.onNodeWithTag("enable_protection_button").assertIsDisplayed()
+            composeRule.onNodeWithTag("dashboard_onboarding_button").assertIsDisplayed()
+            composeRule.onNodeWithTag("dashboard_see_all_alerts_button").assertIsDisplayed()
+            assertTrue(composeRule.onAllNodesWithTag("badge_offline_pill").fetchSemanticsNodes().isEmpty())
+            assertTrue(composeRule.onAllNodesWithTag("dashboard_trust_strip").fetchSemanticsNodes().isEmpty())
         }
+        composeRule.onNodeWithTag("dashboard_alert_card_1").performScrollTo().assertIsDisplayed()
+        assertTrue(composeRule.onAllNodesWithTag("dashboard_alert_card_6").fetchSemanticsNodes().isEmpty())
     }
 
     @Test

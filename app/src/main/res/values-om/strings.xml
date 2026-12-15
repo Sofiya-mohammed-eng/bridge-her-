@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">SafeHer Ethiopia</string>
+    <string name="app_name">Clock</string>
     <string name="accessibility_service_label">Gargaaraa Sakatta\'iinsa Iskuuriinii</string>
     <string name="accessibility_service_description">Gargaaraan sakatta\'iinsa iskuuriinii kun hayyama abbaa bilbilichaatiin appiiwwan filataman qofa bilbila irratti ilaala. Iccitiin jecha darbii, odeeffannoon baankii yookaan ergaawwan bilbila keessan irraa hin bahan.</string>
     <string name="notification_listener_label">Gargaaraa Beeksisaa Bilbila Keessaa</string>
 
     <!-- Navigation & Top Bar -->
     <string name="nav_home">Ka\'umsa</string>
-    <string name="nav_agent">Eegduu</string>
+    <string name="nav_find_help">Gargaarsa</string>
     <string name="nav_alerts">Akeekkachiisa</string>
     <string name="nav_vault">Kuusaa</string>
     <string name="nav_settings">Dhuunfaa</string>
@@ -31,10 +31,9 @@
     <string name="notif_big_text_format">%1$s Nagaa eeggachuuf, gabaasuuf, dhorkuuf ykn ragaa olkaa\'uuf Ilaali / bani tuqaa.</string>
     <string name="notif_action_review">Ilaali / bani</string>
     <string name="notif_action_ignore">Dhiisi</string>
-    <string name="notif_screen_check_title">Sakatta\'insa Iiskiriinii SafeHer</string>
-    <string name="notif_screen_check_body">Sakatta\'insa nageenya iiskiriinii yeroo tokkoo bilbila irratti raawwachaa jira…</string>
 
     <!-- Dashboard -->
+    <string name="safeher_ethiopia_title">SafeHer Ethiopia</string>
     <string name="enable_protection">EEGUMSA BANII</string>
     <string name="protection_active">EEGUMSI HOJII IRRA JIRA</string>
     <string name="protection_active_tap_pause">EEGUMSI HOJII IRRA JIRA — DHAABUUF TUQAA</string>
@@ -55,6 +54,7 @@
     <string name="dashboard_metric_on_device_engine">Mo\'ataa bilbila irraa</string>
     <string name="dashboard_btn_integrations">Walqunnamtii</string>
     <string name="dashboard_recent_alerts">Akeekkachiisa Dhihoo</string>
+    <string name="dashboard_see_all_alerts">Hunda ilaali</string>
     <string name="dashboard_no_alerts_title">Ammatti akeekkachiisni hin jiru</string>
     <string name="dashboard_no_alerts_body">Ergaawwan, suuraa yookaan liinkii bilbila irratti sakatta\'uuf Eegumsa banaa yookaan Android Share Menu fayyadamaa.</string>
     <string name="preview_hidden_tap">Nageenya keessaniif dhokfameera — Ilaaluuf tuqaa</string>
@@ -93,10 +93,6 @@
     <string name="agent_perm_post_desc">Yeroo qabiyyeen miidhaa qabu argamu SafeHer akeekkachiisa dursaa akka argisiisu hayyama.</string>
     <string name="agent_perm_post_allowed">Hayyamameera</string>
     <string name="agent_perm_post_allow">Akeekkachiisa Hayyami</string>
-    <string name="agent_perm_screen_title">D. Sakatta\'insa Iiskiriinii Yeroo Tokkoo (MediaProjection)</string>
-    <string name="agent_perm_screen_desc">Android yeroo hunda hayyama ifaa gaafata. SafeHer dhoksaan iiskiriinii hin waraabu.</string>
-    <string name="agent_last_screen_check">Sakatta\'insa Iiskiriinii Dhumaa: %1$s (%2$s)</string>
-    <string name="agent_run_screen_check">Sakatta\'insa Iiskiriinii Yeroo Tokkoo Raawwadhu</string>
     <string name="agent_compat_header">Wal-Simannaa Appiiwwan Deeggeramanii</string>
     <string name="agent_supported_content">Qabiyyee deeggeramu: %1$s</string>
     <string name="agent_permissions_req">Hayyama: %1$s</string>
@@ -147,6 +143,10 @@
     <string name="vault_delete_title">Ragaan Iccitii Haqamu?</string>
     <string name="vault_delete_body">Kuni %1$s fi faayila maxxanfame bilbila kana irraa dhaabbataan haqa.</string>
     <string name="vault_delete_permanently">Dhaabbataan Haqi</string>
+    <string name="vault_last_backup_fmt">Kuusaa dhumaa (backup): %1$s</string>
+    <string name="vault_backup_reminder_title">Kuusaa kee olkaa\'adhu (backup)</string>
+    <string name="vault_backup_reminder_body">Erga kuusaa icciitii dhumaa booda wantoota haaraa yookaan fooyya\'an %1$d qabda.</string>
+    <string name="vault_open_backup_btn">Backup Bani</string>
 
     <!-- Local Analysis Disclaimer -->
     <string name="ai_indicator_disclaimer">Akeektotni nageenyaa seerawwan bilbilaa fi sakatta\'iinsa suuraa irraa dhufu — dogoggora uumuu danda\'u, yakka ta\'uu isaa hin mirkaneessan, eenyummaa miidhaa geessisaas adda hin baasan.</string>
@@ -156,7 +156,7 @@
     <string name="settings_subtitle">Hayyama, haala iccitii, yeroo tursiisaa fi eegumsa offline mirkaneessaa.</string>
     <string name="settings_agent_title">Eegduu Nageenyaa</string>
     <string name="settings_agent_summary">Appiiwwan %1$d keessaa %2$d banamaniiru</string>
-    <string name="settings_manage_integrations">Walqunnamtii Appii fi Hayyama To\'adhu</string>
+    <string name="settings_manage_integrations">Qophii fi Hordoffii Appii Bani</string>
     <string name="settings_lang_analysis">Afaan fi Xiinxala</string>
     <string name="settings_mode_auto_badge">OFUMAAN</string>
     <string name="settings_mode_manual_badge">HARKAAN</string>
@@ -174,7 +174,6 @@
     <string name="settings_audit_title">Sakatta\'insa Nageenyaa fi Hayyamaa</string>
     <string name="settings_audit_notif">Hayyama Beeksisa</string>
     <string name="settings_audit_a11y">Tajaajila Accessibility</string>
-    <string name="settings_audit_screen">Hayyama Sakatta\'insa Iiskiriinii</string>
     <string name="settings_audit_net">Hayyama Interneetii / Network</string>
     <string name="settings_audit_vault">Iccitii Kuusaa Bilbilaa</string>
     <string name="settings_audit_backup">Kuusaa Duumessaa (Backup)</string>
@@ -182,8 +181,6 @@
     <string name="settings_val_not_enabled">HIN BANAMNE</string>
     <string name="settings_val_enabled_scoped">BANAMEERA (Daangeffamaa)</string>
     <string name="settings_val_disabled">CUFAMEERA</string>
-    <string name="settings_val_session_consented">HAYYAMA YEROO TOKKOO</string>
-    <string name="settings_val_per_use">GAFFII YEROO FAYYADAMAA</string>
     <string name="settings_val_none_offline">HIN JIRU (100% Offline)</string>
     <string name="settings_val_backup_disabled">CUFAMEERA (allowBackup=false)</string>
     <string name="settings_biometric_title">Kuusaa Ashaaraa / Fuulaan Banuu</string>
@@ -266,7 +263,7 @@
     <string name="evidence_field_time">Sa\'aatii HH:MM (dirqama miti)</string>
     <string name="evidence_field_username">Maqaa Fayyadamaa (dirqama miti)</string>
     <string name="evidence_field_profile_url">URL Piroofaayilii (dirqama miti)</string>
-    <string name="evidence_field_phone">Lakkoofsa Bilbilaa (dirqama miti)</string>
+    <string name="evidence_field_phone">Lakkoofsa bilbilaa ykn ID</string>
     <string name="evidence_field_description">Ibsa (dirqama miti)</string>
     <string name="evidence_field_notes">Yaadannoo Ragaa (dirqama miti)</string>
     <string name="evidence_field_urls">URLwwan Walqabatan (dirqama miti)</string>
@@ -449,12 +446,6 @@
     <string name="onboarding_subtitle">SafeHer miidhaa dijitaalaaf akka Grammarly hojjeta. Hayyama barbaaddan qofa kennaa—xiinxalli hundi 100% bilbila kana irratti hafa.</string>
     <string name="onboarding_short_btn">Tarree Qophii</string>
     <string name="onboarding_open_btn">Qophii Bani</string>
-    <string name="onboarding_media_title">Ilaaltuu Gaalarii Duubaa</string>
-    <string name="onboarding_media_desc">Suuraawwan haaraa bu\'an bilbila irratti sakatta\'uuf hayyama filannoo. Miidiyaan dhuunfaa gonkumaa Vault keessatti hin olkaa\'amu.</string>
-    <string name="onboarding_media_grant">Miidiyaa Hayyami</string>
-    <string name="onboarding_overlay_title">Kaardii Akeekkachiisa Bololii</string>
-    <string name="onboarding_overlay_desc">Yeroo qabiyyeen miidhaa qabu argamu appiiwwan biroo irratti kaardii eegumsaa agarsiisa.</string>
-    <string name="onboarding_overlay_grant">Overlay Hayyami</string>
     <string name="onboarding_finish_btn">Qophii Xumuri</string>
     <string name="onboarding_skip">Ammaaf darbi</string>
     <string name="onboarding_skipped">Darbameera</string>
@@ -463,9 +454,13 @@
     <string name="onboarding_prev">Duraanii</string>
     <string name="onboarding_next">Itti Aanu</string>
     <string name="onboarding_impact_step_1">Yoo darbite: Yeroo appiiwwan cufamanitti SafeHer beeksisa ergaa dhufan sakatta\'uu hin danda\'u.</string>
-    <string name="onboarding_impact_step_2">Yoo darbite: SafeHer haasaa keessatti akeekkachiisa kallattii agarsiisuu hin danda\'u.</string>
-    <string name="onboarding_impact_step_3">Yoo darbite: Suuraawwan haaraa gaalarii keessanitti bu\'an ofumaan hin sakatta\'aman.</string>
-    <string name="onboarding_impact_step_4">Yoo darbite: Yeroo baatiriin xiqqaatu Android sakatta\'insa duubaa SafeHer dhaabuu danda\'a.</string>
+    <string name="onboarding_impact_step_2">Yoo darbite: Yoo Tarkaanfii 1 bante SafeHer karaa beeksisaa si eega, garuu haasaa keessatti akeekkachiisa hin agarsiisu.</string>
+    <string name="onboarding_a11y_plain_desc">Android appiiwwan ergaa appii biraa keessaa akka dubbisan hin hayyamu. Hayyama filannoo kana banuun SafeHer barreeffama ergaa dhufuu iskiriinii irratti ilaalee ergaa miidhaa qabu olitti si akeekkachiisa. Jecha iccitii ykn waan ati barreessitu hin dubbisu, iskiriinii hin kuusu, homtuu bilbila irraa hin bahu.</string>
+    <string name="onboarding_restricted_title">Qindaa\'ina daangeffame hayyami (Android 13+)</string>
+    <string name="onboarding_restricted_body">Yoo Android Accessibility yookaan Notification Access banuu dhorke: gadii \"Odeeffannoo Appii Bani\" tuqi → gara mirgaa gubbaa tuqaa 3 (⋮) tuqi → \"Allow restricted settings\" tuqi → asitti deebi\'i.</string>
+    <string name="onboarding_open_app_info_btn">Odeeffannoo Appii Bani</string>
+    <string name="onboarding_setup_apps_title">Appiiwwan Hordofaman</string>
+    <string name="onboarding_setup_apps_desc">Appiiwwan ergaa yookaan hawaasummaa SafeHer bilbila kana irratti qofa sakatta\'uu danda\'u filadhu.</string>
     <string name="onboarding_summary_title">SafeHer fayyadamuuf qophiidha</string>
     <string name="onboarding_summary_desc">Sakatta\'insi hundi 100% bilbila keessan irratti hojjeta. Gadiitti fakkeenya yaaliin ilaalaa yookaan namni isin gargaaru yoo jiraate Helper Mode banaa.</string>
     <string name="test_protection_btn">Eegumsa yaali</string>
@@ -479,7 +474,6 @@
     <string name="health_route_a11y">Karaa Accessibility Haasaa</string>
     <string name="health_route_gallery">Ilaaltuu Gaalarii</string>
     <string name="health_route_share">Fudhattuu Share Sheet</string>
-    <string name="health_route_screen">Turtii Sakatta\'aa Iskiriinii</string>
     <string name="health_never_seen">Ammatti sochiin hin jiru</string>
     <string name="health_status_ready">Baniisaa</string>
     <string name="health_status_inactive">Dhaabbataa</string>
@@ -505,8 +499,6 @@
     <string name="settings_live_controls_title">To\'annoo Eegumsa Kallattii</string>
     <string name="settings_hide_high_notif_title">Beeksisaalee Haala HIGH/CRITICAL Dhoksi</string>
     <string name="settings_hide_high_notif_desc">Ilaalcha jalqabaa beeksisa balaa qabu ofumaan haqee akeekkachiisa shafaxsiifamaa SafeHer qofa agarsiisa.</string>
-    <string name="settings_floating_overlay_title">Kaardii Akeekkachiisa Bololii</string>
-    <string name="settings_floating_overlay_desc">Yeroo ergaan miidhaa qabu haasaa irratti mul\'atu kaardii eegumsaa gabaabaa agarsiisa (hayyama overlay barbaada).</string>
     <string name="settings_gallery_watcher_title">Ilaaltuu Miidiyaa Gaalarii Duubaa</string>
     <string name="settings_gallery_watcher_desc">Suuraawwanii fi viidiyoowwan haaraa osoo hin banin dura bilbila irratti sakatta\'ee shafaxsiisa.</string>
     <string name="settings_fallback_notif_title">Beeksisa Bakka Bu\'aa (Fallback)</string>
@@ -514,10 +506,8 @@
     <string name="settings_audit_media">Hayyama Miidiyaa Murtaa\'e (Walii Galteen)</string>
 
     <string name="allowlist_title">Tarree Amanamoo (Allow-List)</string>
-    <string name="allowlist_desc">Namoota amanaman yookaan appiiwwan filattaniif akeekkachiisa kallattii irra darbaa.</string>
-    <string name="allowlist_type_contact">Nama Amanamaa</string>
+    <string name="allowlist_desc">Appiiwwan filattaniif akeekkachiisa kallattii irra darbaa.</string>
     <string name="allowlist_type_app">Appii Amanamaa</string>
-    <string name="allowlist_hint_contact">Maqaa ergaa yookaan lakkoofsa</string>
     <string name="allowlist_hint_app">Paakeejii appii (fkf. com.example.app)</string>
     <string name="allowlist_add_btn">Dabali</string>
 
@@ -551,7 +541,7 @@
     <string name="helper_step_3_body">Qusannoo baatirii irraa bilisa gochuun eegumsi akka hin dhaabanne gargaara; sakatta\'iinsi gaalarii yeroo hunda filannoodha.</string>
     <string name="helper_step_4_title">4. Akeekkachiisa Ilaaluun Dura Bilbila Deebisaa</string>
     <string name="helper_step_4_body">Hojii isaa mirkaneessuuf Eegumsa yaali tuqaa, sana booda akeekkachiisni dhuunfaa icciitiin akka turu bilbila abbaaf deebisaa.</string>
-    <string name="helper_mode_start_setup_btn">Qophii Tarkaanfii 5 Bani</string>
+    <string name="helper_mode_start_setup_btn">Qophii Tarkaanfii 3 Bani</string>
 
     <!-- Feature A: Suspect Identity Cards & Platforms -->
     <string name="platform_sms_calls">SMS / Bilbila</string>
@@ -779,8 +769,8 @@
     <string name="evidence_tab_incidents">Taateewwan</string>
     <string name="evidence_tab_timeline">Sarara Yeroo</string>
     <string name="hub_card_evidence_unified_desc">Galmee taatee icciitii paltifoormiin qajeelfamu, garee sarara yeroo ID dhaabbataan, miiltowwan hedduu fi PDF baasuu.</string>
-    <string name="stability_badge_stable">DHAABBATA (STABLE)</string>
-    <string name="stability_badge_can_change">JIJJIRAMUU DANDA\'A</string>
+    <string name="stability_badge_stable">Hin jijjiiramu</string>
+    <string name="stability_badge_can_change">Jijjiiramuu danda\'a</string>
     <string name="attachment_kind_screenshot">Fakkii Iskiriinii</string>
     <string name="attachment_kind_video">Waraabbii Iskiriinii</string>
     <string name="attachment_kind_chat_export">Haasawa Baafame</string>
@@ -934,4 +924,92 @@
     <string name="streak_overlay_discreet_title">Yaadachiisa guyyaa</string>
     <string name="streak_overlay_discreet_pill">HUBACHIISA</string>
     <string name="inline_media_shield_discreet_headline">Miidiyaan dhokfameera — tarkaanfii gadii filadhu</string>
+
+    <!-- Clock Disguise UI -->
+    <string name="clock_screen_title">Clock</string>
+    <string name="clock_settings_cd">Qindaa\'ina Sa\'aatii</string>
+    <string name="clock_tab_world_clock">Sa\'aatii Addunyaa</string>
+    <string name="clock_tab_alarms">Alarms</string>
+    <string name="clock_tab_stopwatch">Stopwatch</string>
+    <string name="clock_tab_timers">Timers</string>
+    <string name="clock_alarms_active_fmt">%1$d hojii irra</string>
+    <string name="clock_alarms_empty">Alaarmiin hin qophoofne. Alaarmii dabaluuf + tuqi.</string>
+    <string name="clock_add_alarm_cd">Alaarmii Dabali</string>
+    <string name="clock_delete_alarm_cd">Alaarmii Haqi</string>
+    <string name="clock_set_alarm_title">Alaarmii Qopheessi</string>
+    <string name="clock_select_alarm_time">Yeroo alaarmii filadhu:</string>
+    <string name="clock_hour_label">Sa\'aatii (0-23)</string>
+    <string name="clock_minute_label">Daqiiqaa (0-59)</string>
+    <string name="clock_alarm_label_hint">Maqaa</string>
+    <string name="clock_alarm_default_label">Alaarmii</string>
+    <string name="clock_alarm_set_btn">Qopheessi</string>
+    <string name="clock_world_city_addis">Finfinnee</string>
+    <string name="clock_world_city_nairobi">Naayiroobii</string>
+    <string name="clock_world_city_london">Landan</string>
+    <string name="clock_world_city_dubai">Dubaay</string>
+    <string name="clock_world_city_new_york">Niiw Yoork</string>
+    <string name="clock_world_city_tokyo">Tookiyoo</string>
+    <string name="clock_world_local_tag">Sa\'aatii Naannoo</string>
+    <string name="clock_stopwatch_start">Jalqabi</string>
+    <string name="clock_stopwatch_pause">Dhaabi</string>
+    <string name="clock_stopwatch_lap">Marsaa</string>
+    <string name="clock_stopwatch_reset">Haaraa</string>
+    <string name="clock_stopwatch_lap_fmt">Marsaa %1$d</string>
+    <string name="clock_timers_preset_fmt">Daq. %1$d</string>
+    <string name="clock_timers_add_min">+1m</string>
+    <string name="clock_timers_sub_min">-1m</string>
+    <string name="clock_timers_done">Lakkoofsi xumurameera</string>
+
+    <!-- Backup to User's Own Cloud -->
+    <string name="backup_cloud_card_title">Gara duumessa kootti olkaa\'i</string>
+    <string name="backup_cloud_card_body">SafeHer faayila backup .shbak kee osoo appii kana keessaa hin bahin DURA bilbila kee irratti jecha icciitii deebisaatiin ni hidha. Faayila icciitii kana gara Google Drive, Telegram Saved Messages, imeelii kee ykn SD kaardii irratti qooduu fi olkaa\'uu dandeessa. SafeHer sarvarii fi hayyama interneetii hin qabu.</string>
+    <string name="backup_cloud_warn_1">Herrega namni miidhaa geessisu banuu ykn argachuu hin dandeenye qofa keessatti olkaa\'i.</string>
+    <string name="backup_cloud_warn_2">Yoo jecha icciitii deebisaa kee dagatte, SafeHer dabalatee namni kamiyyuu backup kana banuu hin danda\'u.</string>
+    <string name="backup_cloud_warn_3">Dhiyeessaan duumessaa kee faayila icciitii cufamaa (.shbak) qofa arga.</string>
+    <string name="backup_cloud_share_btn">Faayila Icciitii Qoodi</string>
+    <string name="backup_cloud_picker_btn">Gara Drive / Kuusaa Olkaa\'i</string>
+
+    <!-- Safety Center: How to Collect Evidence -->
+    <string name="sc_collect_section_title">Akkaataa ragaa itti walitti qaban</string>
+    <string name="sc_verify_app_version_note">Appiiwwan yeroo yeroon waan fooyya\'aniif maqaawwan tarree (menu) appii ammaa kee waliin mirkaneessi.</string>
+    <string name="tag_on_your_phone">Bilbila kee irratti</string>
+    <string name="tag_best_on_computer">Kompiitara irratti caala</string>
+    <string name="sc_start_incident_btn">Appii kanaaf taatee eegali</string>
+    <string name="sc_collect_all_title">Appiiwwan Hundaaf</string>
+    <string name="sc_collect_all_steps">1. OSOO hin dhorkin, sagalee hin cufin ykn haasawa hin haqin ragaa qabadhu (dhorkuun ergaa duraanii dhoksuu danda\'a).\n2. Fakkii iskiriinii hin muramin kan maqaa ergaa, @username ykn lakkoofsa bilbilaa, guyyaa, sa\'aatii fi haasawa naannoo agarsiisu kaasi.\n3. Suuraawwan ykn viidiyoowwan qaama saalaa gonkumaa hin kuusin ykn hin dabarsin — liinkii, ID fi ibsa barreeffamaa qofa olkaa\'i.\n4. Faayiloota haasawaa baafamanii fi iskiriinshootii osoo hin murin fi hin jijjiirin nagaan olkaa\'i.</string>
+    <string name="sc_collect_telegram_steps">1. Profile → Info baniitii yoo lakkoofsi bilbilaa mul\'ate galmeessi, akkasumas @username fi liinkii t.me koppii godhi.\n2. Kompiitara irratti (Telegram Desktop): haasawa bani → (⋮) → Export chat history (JSON ykn HTML) — kun ID lakkoofsaa ergaa ni hammata.\n3. Garee ykn chaanaala uummataa keessatti ergaa miidhaa qabu dhiibii Copy Link tuqi.\n4. Akeekkachiisa dhuunfaa: ID argachuuf haasawa dhuunfaa gara botoota qaama sadaffaatti gonkumaa hin ergin.</string>
+    <string name="sc_collect_whatsapp_steps">1. Haasawa bani → maqaa gubbaa tuqi → lakkoofsa bilbilaa guutuu koodii biyyaatiin (+251…) galmeessi.\n2. Fakkii piroofaayilii, barreeffama About fi liinkii garee waloo yoo jiraate iskiriinshootii kaasi.\n3. Tarree haasawaa (⋮) → More → Export chat (yoo miidiyaan dhuunfaa jiraate Without media) filadhuutii Evidence Assistant keessatti miilteessi.</string>
+    <string name="sc_collect_facebook_steps">1. Piroofaayilii Facebook bani → (…) tuqi → Copy link to profile (yoo profile.php?id=1000… qabaate SafeHer ID lakkoofsaa ni baasa).\n2. Kompiitara irratti caala: liinkii kallattii koppii gochuuf sa\'aatii ykn guyyaa poostii ykn yaadaa tuqi.\n3. Haasawa Messenger tiif maqaa guutuu, sa\'aatii fi deebiiwwan naannoo agarsiisu iskiriinshootii kaasi.</string>
+    <string name="sc_collect_instagram_steps">1. Piroofaayilii bani → (…) → Copy profile URL tuqiitii @username galmeessi.\n2. (…) → About this account bantee guyyaa makame, biyyaa fi maqaalee duraanii iskiriinshootii kaasi.\n3. Poostii, Reels ykn Stories irratti Share / (…) → Copy link tuqiitii guyyaan mul\'atu iskiriinshootii olkaa\'i.</string>
+    <string name="sc_collect_tiktok_steps">1. Piroofaayilii bani → xiyyaa Share → Copy link tuqiitii @username fi maqaa galmeessi.\n2. Viidiyoo miidhaa qabu irratti Share → Copy link tuqi ykn piroofaayilii fi yaadota suuta iskiriinii waraabi.\n3. Hubachiisa: TikTok ID lakkoofsaa dhaabbataa salphaatti waan hin agarsiisneef liinkii viidiyoo fi iskiriinshootii waliin akka ragaa laafaatti qabadhu.</string>
+    <string name="sc_collect_sms_steps">1. Ergaawwan SMS jalqabaa osoo hin haqin tursiisi.\n2. Bal\'ina SMS ykn tarree bilbilaa (Call log) bantee lakkoofsa guutuu +251… fi guyyaa fi sa\'aatii sirrii koppii godhi.\n3. Fakkii iskiriinii hin muramin kan lakkoofsa, tajaajilaa/SIM yoo mul\'ate, guyyaa, sa\'aatii fi turtii agarsiisu kaasi.</string>
+
+    <!-- Safety Center: Permanent ID Guidance -->
+    <string name="sc_perm_id_section_title">Eenyummaa Dhaabbataa (Permanent ID)</string>
+    <string name="sc_perm_id_tag_computer">Kompiitara irratti</string>
+    <string name="sc_perm_id_tag_phone">Bilbila kee irratti</string>
+    <string name="sc_perm_id_telegram_steps">1. [Kompiitara irratti] Telegram Desktop &gt; Settings &gt; Advanced &gt; Experimental settings &gt; \"Show Peer IDs in Profile\" (fooyya\'iinsa haaraa irratti: Settings &gt; General), ergasii piroofaayilii baniitii ID koppii godhi.\n2. [Kompiitara irratti] Filannoo biraa: Telegram Web irratti yeroo haasawni banamu lakkoofsa sarara teessoo irratti # booda jiru fudhadhu.\n3. [Kompiitara irratti] Filannoo biraa: seenaa haasawaa bifa JSON tiin baasi; ID ergaa faayila sana keessa jira.\nAkeekkachiisa: Ergaawwan gara botoota ID tti hin ergin ykn appiiwwan Telegram seera qabeessa hin taane hin fayyadamin. Ergaa nama hin beekamnetti ergu.</string>
+    <string name="sc_perm_id_facebook_steps">1. [Bilbila ykn kompiitara irratti] Sarara teessoo: facebook.com/profile.php?id=LAKKOOFSA ta\'uu mirkaneessi.\n2. [Kompiitara irratti] Yoo hin taane, piroofaayilii irratti mirga-cuqaasi (Right-click) &gt; View page source filadhuutii \"entity_id\", \"userID\" ykn \"fb://profile/\" barbaadi.\n3. [Kompiitara ykn bilbila irratti] facebook.com/profile.php?id=LAKKOOFSA banuun piroofaayilii sirrii ta\'uu mirkaneessi.</string>
+    <string name="sc_perm_id_instagram_steps">1. [Bilbila kee irratti] Instagram mul\'isa ID dhaabbataa seera qabeessa hin qabu: liinkii piroofaayilii, poostii fi riilii yeruma sana koppii godhi.\n2. [Bilbila kee irratti] Tarree piroofaayilii (⋮) &gt; \"About this account\" bantee seenaa herregootaa iskiriinshootii kaasi.\n3. [Kompiitara irratti] Filannoo: piroofaayilii irratti mirga-cuqaasi &gt; View page source filadhuutii ID fayyadamaa barbaadi (fooyya\'iinsa haaraa irratti hojjechuu dhiisuu danda\'a).\nAkeekkachiisa: Weebsaayitoota barbaacha ID qaama sadaffaa hin fayyadamin — gowwoomsaa ykn odeeffannoo kan walitti qaban ta\'uu danda\'u.</string>
+    <string name="sc_perm_id_tiktok_steps">1. [Kompiitara irratti] tiktok.com/@username braawzarii keessatti bani &gt; mirga-cuqaasi &gt; View page source filadhu &gt; \"userID\" ykn \"authorId\" barbaadi.\n2. [Bilbila kee irratti] Liinkiiwwan viidiyoo kallattii fi liinkiiwwan qoodinsa piroofaayilii akka ragaa deeggarsaatti olkaa\'i.</string>
+    <string name="sc_perm_id_whatsapp_steps">1. [Bilbila kee irratti] Lakkoofsi bilbilaa eenyummaa dhaabbataadha: lakkoofsa bilbilaa guutuu koodii biyyaatiin (+251 Itoophiyaaf) galchi.\n2. [Bilbila kee irratti] Fuula odeeffannoo qunnamtii kan lakkoofsa bilbilaa fi barreeffama About agarsiisu iskiriinshootii hin muramin kaasi.</string>
+    <string name="sc_perm_id_sms_steps">1. [Bilbila kee irratti] Lakkoofsi bilbilaa eenyummaa dhaabbataadha: lakkoofsa ergaa ykn bilbilaa guutuu +251 waliin galchi.\n2. [Bilbila kee irratti] Bal\'ina ergaa ykn galmee bilbilaa kan lakkoofsa, guyyaa fi sa\'aatii sirrii agarsiisu iskiriinshootii hin muramin kaasi.</string>
+
+    <!-- Evidence Assistant: Permanent ID Capture, Provenance & Verification -->
+    <string name="suspect_how_found_label">Akkamitti argatte?</string>
+    <string name="capture_method_desktop_setting">Qindaa\'ina Desktookii</string>
+    <string name="capture_method_page_source">Madda Fuulaa (Page source)</string>
+    <string name="capture_method_link">Liinkii</string>
+    <string name="capture_method_chat_export">Faayila Haasawaa</string>
+    <string name="capture_method_phone_number">Lakkoofsa bilbilaa</string>
+    <string name="capture_method_other">Kan biraa</string>
+    <string name="suspect_reopened_check">ID kanaan deebisee piroofaayilii banuun mirkaneesseera</string>
+    <string name="suspect_captured_time_fmt">Yeroo qabame: %1$s</string>
+    <string name="suspect_form_safety_reminder">Kana poolisiif ykn pailaatfoormichaaf kennaa. Nama sana dura hin dhaabbatinaa ykn ifatti hin qoodinaa.</string>
+    <string name="suspect_field_tt_id">ID Fayyadamaa TikTok / authorId (madda fuulaa irraa)</string>
+    <string name="howto_tt_numeric_id">Kompiitara irratti piroofaayilii bani &gt; View page source &gt; \"userID\" ykn \"authorId\" barbaadi.</string>
+    <string name="suspect_field_ig_id">ID Fayyadamaa Instagram (filannoo, madda fuulaa irraa)</string>
+    <string name="howto_ig_numeric_id">Mul\'isa seera qabeessa hin qabu. Kompiitara irratti View page source ID mul\'isuu danda\'a. Meeshaalee online hin fayyadamin.</string>
+    <string name="suspect_reopened_verified_yes">Deebisanii banuun mirkanaa\'eera: Eeyyee</string>
+    <string name="suspect_reopened_verified_no">Deebisanii banuun mirkanaa\'eera: Lakki</string>
 </resources>

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">SafeHer Ethiopia</string>
+    <string name="app_name">Clock</string>
     <string name="accessibility_service_label">On-Device Screen Check Helper</string>
     <string name="accessibility_service_description">On-device screen check helper inspects only user-authorized interfaces locally with your consent to highlight potential unwanted contact or risks. No passwords, banking data, or messages ever leave your device.</string>
     <string name="notification_listener_label">On-Device Notification Helper</string>
 
     <!-- Navigation & Top Bar -->
     <string name="nav_home">Home</string>
-    <string name="nav_agent">Agent</string>
+    <string name="nav_find_help">Find Help</string>
     <string name="nav_alerts">Alerts</string>
     <string name="nav_vault">Vault</string>
     <string name="nav_settings">Privacy</string>
@@ -31,10 +31,9 @@
     <string name="notif_big_text_format">%1$s Tap Review / open to inspect safely, Report, Block sender, or Save evidence.</string>
     <string name="notif_action_review">Review / open</string>
     <string name="notif_action_ignore">Ignore</string>
-    <string name="notif_screen_check_title">SafeHer On-Device Screen Check</string>
-    <string name="notif_screen_check_body">Performing single local frame safety analysis…</string>
 
     <!-- Dashboard -->
+    <string name="safeher_ethiopia_title">SafeHer Ethiopia</string>
     <string name="enable_protection">ENABLE PROTECTION</string>
     <string name="protection_active">PROTECTION ACTIVE</string>
     <string name="protection_active_tap_pause">PROTECTION ACTIVE — TAP TO PAUSE</string>
@@ -55,6 +54,7 @@
     <string name="dashboard_metric_on_device_engine">On-device engine</string>
     <string name="dashboard_btn_integrations">Integrations</string>
     <string name="dashboard_recent_alerts">Recent Security Alerts</string>
+    <string name="dashboard_see_all_alerts">See all</string>
     <string name="dashboard_no_alerts_title">No security alerts yet</string>
     <string name="dashboard_no_alerts_body">Enable Protection or share any suspicious message, image, or link to SafeHer using Android\'s Share Menu to check it locally.</string>
     <string name="preview_hidden_tap">Preview hidden for your safety — Tap to review / open</string>
@@ -93,10 +93,6 @@
     <string name="agent_perm_post_desc">Allows SafeHer to display high-priority local Security Alerts when harmful content is detected in the background.</string>
     <string name="agent_perm_post_allowed">Allowed</string>
     <string name="agent_perm_post_allow">Allow Alerts</string>
-    <string name="agent_perm_screen_title">D. On-Demand Screen Safety Check (MediaProjection)</string>
-    <string name="agent_perm_screen_desc">Android requires explicit per-session consent via system prompt. SafeHer never records screens secretly in the background.</string>
-    <string name="agent_last_screen_check">Last Screen Check: %1$s (%2$s)</string>
-    <string name="agent_run_screen_check">Run One-Time Screen Safety Check</string>
     <string name="agent_compat_header">Supported Applications Compatibility</string>
     <string name="agent_supported_content">Supported content: %1$s</string>
     <string name="agent_permissions_req">Permissions: %1$s</string>
@@ -147,6 +143,10 @@
     <string name="vault_delete_title">Delete Encrypted Evidence?</string>
     <string name="vault_delete_body">This permanently deletes %1$s and any encrypted attachments from this device.</string>
     <string name="vault_delete_permanently">Delete Permanently</string>
+    <string name="vault_last_backup_fmt">Last backup: %1$s</string>
+    <string name="vault_backup_reminder_title">Back up your vault</string>
+    <string name="vault_backup_reminder_body">You have %1$d new or updated item(s) since your last encrypted backup.</string>
+    <string name="vault_open_backup_btn">Open Backup</string>
 
     <!-- Local Analysis Disclaimer -->
     <string name="ai_indicator_disclaimer">Safety indicators come from local rules and visual checks — they can make mistakes and do not prove a crime occurred or identify an attacker.</string>
@@ -156,7 +156,7 @@
     <string name="settings_subtitle">Verify permissions, local encryption status, retention rules, and offline privacy safeguards.</string>
     <string name="settings_agent_title">Protection Agent</string>
     <string name="settings_agent_summary">%1$d of %2$d app integrations enabled</string>
-    <string name="settings_manage_integrations">Manage App Integrations &amp; Permissions</string>
+    <string name="settings_manage_integrations">Open Setup &amp; App Monitoring</string>
     <string name="settings_lang_analysis">Language &amp; Analysis</string>
     <string name="settings_mode_auto_badge">AUTO</string>
     <string name="settings_mode_manual_badge">MANUAL</string>
@@ -174,7 +174,6 @@
     <string name="settings_audit_title">Security &amp; Permission Audit</string>
     <string name="settings_audit_notif">Notification Access</string>
     <string name="settings_audit_a11y">Accessibility Service</string>
-    <string name="settings_audit_screen">Screen Check Consent</string>
     <string name="settings_audit_net">Network / Internet Permission</string>
     <string name="settings_audit_vault">Local Vault Encryption</string>
     <string name="settings_audit_backup">Cloud Backup &amp; Sync</string>
@@ -182,8 +181,6 @@
     <string name="settings_val_not_enabled">NOT ENABLED</string>
     <string name="settings_val_enabled_scoped">ENABLED (Scoped)</string>
     <string name="settings_val_disabled">DISABLED</string>
-    <string name="settings_val_session_consented">SESSION CONSENTED</string>
-    <string name="settings_val_per_use">PER-USE PROMPT</string>
     <string name="settings_val_none_offline">NONE (Strictly Offline)</string>
     <string name="settings_val_backup_disabled">DISABLED (allowBackup=false)</string>
     <string name="settings_biometric_title">Biometric Vault Unlock</string>
@@ -266,7 +263,7 @@
     <string name="evidence_field_time">Time HH:MM (optional)</string>
     <string name="evidence_field_username">Username / Handle (optional)</string>
     <string name="evidence_field_profile_url">Profile URL (optional)</string>
-    <string name="evidence_field_phone">Phone Number (optional)</string>
+    <string name="evidence_field_phone">Phone number or ID</string>
     <string name="evidence_field_description">Description (optional)</string>
     <string name="evidence_field_notes">Evidence Notes (optional)</string>
     <string name="evidence_field_urls">Relevant URLs (optional)</string>
@@ -449,12 +446,6 @@
     <string name="onboarding_subtitle">SafeHer works like Grammarly for digital abuse. Grant only the permissions you want—all analysis stays 100% on this device.</string>
     <string name="onboarding_short_btn">Setup Checklist</string>
     <string name="onboarding_open_btn">Open Setup</string>
-    <string name="onboarding_media_title">Background Gallery Watcher</string>
-    <string name="onboarding_media_desc">Optional scoped access to screen newly saved downloads/images locally. Sensitive media is never stored in Vault.</string>
-    <string name="onboarding_media_grant">Allow Media</string>
-    <string name="onboarding_overlay_title">Compact Floating Alert</string>
-    <string name="onboarding_overlay_desc">Show a protective alert card over other apps when harmful content is detected in real time.</string>
-    <string name="onboarding_overlay_grant">Allow Overlay</string>
     <string name="onboarding_finish_btn">Finish Setup</string>
     <string name="onboarding_skip">Skip for now</string>
     <string name="onboarding_skipped">Skipped</string>
@@ -463,9 +454,13 @@
     <string name="onboarding_prev">Previous</string>
     <string name="onboarding_next">Next</string>
     <string name="onboarding_impact_step_1">If skipped: SafeHer cannot check incoming message notifications when apps are closed.</string>
-    <string name="onboarding_impact_step_2">If skipped: SafeHer cannot display inline protective warnings inside supported chats.</string>
-    <string name="onboarding_impact_step_3">If skipped: Newly downloaded images in your gallery will not be checked automatically.</string>
-    <string name="onboarding_impact_step_4">If skipped: Android may pause SafeHer background checks when the battery is low.</string>
+    <string name="onboarding_impact_step_2">If skipped: SafeHer still protects you using notification warnings if Step 1 is enabled, without inline banners inside chats.</string>
+    <string name="onboarding_a11y_plain_desc">Android does not let apps read messages inside other apps. Turning on this optional permission lets SafeHer check visible incoming message text on screen and warn you right above a harmful message. SafeHer never reads passwords or what you type, never saves your screen, and sends nothing off your phone.</string>
+    <string name="onboarding_restricted_title">Allow restricted settings (Android 13+)</string>
+    <string name="onboarding_restricted_body">If Android blocks turning on Accessibility or Notification Access: tap Open App Info below → tap the 3-dot menu (⋮) in the top right → tap \"Allow restricted settings\" → come back here.</string>
+    <string name="onboarding_open_app_info_btn">Open App Info</string>
+    <string name="onboarding_setup_apps_title">Monitored Apps</string>
+    <string name="onboarding_setup_apps_desc">Choose which messaging or social apps SafeHer is allowed to inspect locally on this phone.</string>
     <string name="onboarding_summary_title">You are ready to use SafeHer</string>
     <string name="onboarding_summary_desc">All checks run 100% on your phone. Run a quick sample preview below or open Helper Mode if someone is assisting you.</string>
     <string name="test_protection_btn">Test protection</string>
@@ -479,7 +474,6 @@
     <string name="health_route_a11y">Chat Accessibility Route</string>
     <string name="health_route_gallery">Gallery Watcher</string>
     <string name="health_route_share">Share Sheet Intake</string>
-    <string name="health_route_screen">Screen Check Session</string>
     <string name="health_never_seen">No events yet</string>
     <string name="health_status_ready">Active</string>
     <string name="health_status_inactive">Inactive</string>
@@ -505,8 +499,6 @@
     <string name="settings_live_controls_title">Live Protection Controls</string>
     <string name="settings_hide_high_notif_title">Hide HIGH/CRITICAL Status Notifications</string>
     <string name="settings_hide_high_notif_desc">Automatically dismiss risky incoming status-bar previews while keeping a safe blurred SafeHer warning.</string>
-    <string name="settings_floating_overlay_title">Compact Floating Warning Card</string>
-    <string name="settings_floating_overlay_desc">Display a quick protective card when harmful messages appear over chats (requires overlay permission).</string>
     <string name="settings_gallery_watcher_title">Background Gallery Media Watcher</string>
     <string name="settings_gallery_watcher_desc">Locally screen newly received downloads and images with a pre-blur warning before you open them.</string>
     <string name="settings_fallback_notif_title">Fallback Status Notifications</string>
@@ -514,10 +506,8 @@
     <string name="settings_audit_media">Scoped Media Access (Consented)</string>
 
     <string name="allowlist_title">Trusted Allow-List</string>
-    <string name="allowlist_desc">Skip live alerts for trusted contacts or specific apps you choose.</string>
-    <string name="allowlist_type_contact">Trusted Contact</string>
+    <string name="allowlist_desc">Skip live alerts for specific apps you choose.</string>
     <string name="allowlist_type_app">Trusted App</string>
-    <string name="allowlist_hint_contact">Sender name or phone</string>
     <string name="allowlist_hint_app">App package (e.g. com.example.app)</string>
     <string name="allowlist_add_btn">Add</string>
 
@@ -551,7 +541,7 @@
     <string name="helper_step_3_body">Exempting battery optimization keeps protection reliable; gallery screening is always optional.</string>
     <string name="helper_step_4_title">4. Hand Back the Phone Before Reviewing Alerts</string>
     <string name="helper_step_4_body">Use Test protection to verify warnings work, then return the device to its owner so private alerts stay private.</string>
-    <string name="helper_mode_start_setup_btn">Open 5-Step Setup Wizard</string>
+    <string name="helper_mode_start_setup_btn">Open 3-Step Setup Wizard</string>
 
     <!-- Feature A: Suspect Identity Cards & Platforms -->
     <string name="platform_sms_calls">SMS / Phone Calls</string>
@@ -779,8 +769,8 @@
     <string name="evidence_tab_incidents">Incidents</string>
     <string name="evidence_tab_timeline">Timeline</string>
     <string name="hub_card_evidence_unified_desc">Encrypted platform-guided incident logs, timeline grouping by stable ID, multi-attachments &amp; PDF export.</string>
-    <string name="stability_badge_stable">STABLE</string>
-    <string name="stability_badge_can_change">CAN CHANGE</string>
+    <string name="stability_badge_stable">Does not change</string>
+    <string name="stability_badge_can_change">Can change</string>
     <string name="attachment_kind_screenshot">Screenshot</string>
     <string name="attachment_kind_video">Screen Recording</string>
     <string name="attachment_kind_chat_export">Chat Export</string>
@@ -934,4 +924,92 @@
     <string name="streak_overlay_discreet_title">Daily check-in alert</string>
     <string name="streak_overlay_discreet_pill">NOTICE</string>
     <string name="inline_media_shield_discreet_headline">Media hidden — choose an action below</string>
+
+    <!-- Clock Disguise UI -->
+    <string name="clock_screen_title">Clock</string>
+    <string name="clock_settings_cd">Clock Settings</string>
+    <string name="clock_tab_world_clock">World Clock</string>
+    <string name="clock_tab_alarms">Alarms</string>
+    <string name="clock_tab_stopwatch">Stopwatch</string>
+    <string name="clock_tab_timers">Timers</string>
+    <string name="clock_alarms_active_fmt">%1$d active</string>
+    <string name="clock_alarms_empty">No alarms set. Tap + to add an alarm.</string>
+    <string name="clock_add_alarm_cd">Add Alarm</string>
+    <string name="clock_delete_alarm_cd">Delete Alarm</string>
+    <string name="clock_set_alarm_title">Set Alarm</string>
+    <string name="clock_select_alarm_time">Select alarm time:</string>
+    <string name="clock_hour_label">Hour (0-23)</string>
+    <string name="clock_minute_label">Minute (0-59)</string>
+    <string name="clock_alarm_label_hint">Label</string>
+    <string name="clock_alarm_default_label">Alarm</string>
+    <string name="clock_alarm_set_btn">Set</string>
+    <string name="clock_world_city_addis">Addis Ababa</string>
+    <string name="clock_world_city_nairobi">Nairobi</string>
+    <string name="clock_world_city_london">London</string>
+    <string name="clock_world_city_dubai">Dubai</string>
+    <string name="clock_world_city_new_york">New York</string>
+    <string name="clock_world_city_tokyo">Tokyo</string>
+    <string name="clock_world_local_tag">Local Time</string>
+    <string name="clock_stopwatch_start">Start</string>
+    <string name="clock_stopwatch_pause">Pause</string>
+    <string name="clock_stopwatch_lap">Lap</string>
+    <string name="clock_stopwatch_reset">Reset</string>
+    <string name="clock_stopwatch_lap_fmt">Lap %1$d</string>
+    <string name="clock_timers_preset_fmt">%1$d min</string>
+    <string name="clock_timers_add_min">+1m</string>
+    <string name="clock_timers_sub_min">-1m</string>
+    <string name="clock_timers_done">Timer finished</string>
+
+    <!-- Backup to User's Own Cloud -->
+    <string name="backup_cloud_card_title">Save to my cloud</string>
+    <string name="backup_cloud_card_body">SafeHer encrypts your .shbak backup file on your phone using your recovery passphrase BEFORE it leaves this app. You can share or save that encrypted file to Google Drive, Telegram Saved Messages, your email, or an SD card. SafeHer has no server and zero internet permission.</string>
+    <string name="backup_cloud_warn_1">Only save to an account the abusive person cannot open or access.</string>
+    <string name="backup_cloud_warn_2">If you forget your recovery passphrase, nobody—including SafeHer—can open the backup.</string>
+    <string name="backup_cloud_warn_3">Your cloud provider only sees a locked encrypted file (.shbak).</string>
+    <string name="backup_cloud_share_btn">Share Encrypted File</string>
+    <string name="backup_cloud_picker_btn">Save to Drive / Folder</string>
+
+    <!-- Safety Center: How to Collect Evidence -->
+    <string name="sc_collect_section_title">How to collect evidence</string>
+    <string name="sc_verify_app_version_note">Verify menu names against your current app version — apps update their screens over time.</string>
+    <string name="tag_on_your_phone">On your phone</string>
+    <string name="tag_best_on_computer">Best on a computer</string>
+    <string name="sc_start_incident_btn">Start incident for this platform</string>
+    <string name="sc_collect_all_title">For All Platforms</string>
+    <string name="sc_collect_all_steps">1. Capture evidence BEFORE blocking, muting, or deleting chats (blocking can hide old messages).\n2. Take uncropped screenshots showing the sender\'s name, handle or phone number, date, time, and surrounding messages.\n3. Never save or forward intimate photos or videos — save links, IDs, and written descriptions only.\n4. Keep original exported chat files and unedited screenshots safe without cropping or renaming headers.</string>
+    <string name="sc_collect_telegram_steps">1. Open Profile → Info to check if their phone number is visible and copy their @username and t.me link.\n2. On a computer (Telegram Desktop): open the chat → menu (⋮) → Export chat history (JSON or HTML) so numeric sender IDs are included.\n3. In public groups or channels, long-press harmful messages → Copy Link.\n4. Privacy warning: never forward private chats to third-party Telegram ID bots.</string>
+    <string name="sc_collect_whatsapp_steps">1. Open the chat → tap the contact name at the top → record the full phone number with country code (+251…).\n2. Screenshot their profile photo, About text, and any shared group invite links.\n3. Open chat menu (⋮) → More → Export chat (Without media if intimate files exist) and attach it in Evidence Assistant.</string>
+    <string name="sc_collect_facebook_steps">1. Open their Facebook profile → tap (…) → Copy link to profile (if it shows profile.php?id=1000…, SafeHer can extract the numeric ID).\n2. Best on a computer: click the timestamp on a harmful post or comment to copy its direct permalink.\n3. For Messenger chats, screenshot full profile names, message timestamps, and surrounding replies.</string>
+    <string name="sc_collect_instagram_steps">1. Open their profile → tap (…) → Copy profile URL and note their @username.\n2. Open (…) → About this account → take a screenshot showing Date Joined, Account Based In, and Former Usernames.\n3. On posts, reels, or stories, tap Share / (…) → Copy link and record screenshots with visible dates.</string>
+    <string name="sc_collect_tiktok_steps">1. Open their profile → tap Share arrow → Copy link and note their @username and display name.\n2. Tap Share on each harmful video → Copy link, or record a slow screen recording showing the profile, bio, and comments.\n3. Note: TikTok accounts rarely expose a permanent numeric ID, so treat links/handles as weaker evidence paired with video links and screenshots.</string>
+    <string name="sc_collect_sms_steps">1. Keep original SMS threads without deleting them.\n2. Open SMS details or Phone call log → copy the full caller/sender number with international prefix (+251…) and exact date/time.\n3. Take a clear uncropped screenshot showing the number, carrier/SIM if visible, date, time, and duration.</string>
+
+    <!-- Safety Center: Permanent ID Guidance -->
+    <string name="sc_perm_id_section_title">Permanent ID</string>
+    <string name="sc_perm_id_tag_computer">On a computer</string>
+    <string name="sc_perm_id_tag_phone">On your phone</string>
+    <string name="sc_perm_id_telegram_steps">1. [On a computer] Telegram Desktop &gt; Settings &gt; Advanced &gt; Experimental settings &gt; \"Show Peer IDs in Profile\" (newer versions: Settings &gt; General), then open the profile and copy the ID.\n2. [On a computer] Alternative: Telegram Web, the number after # in the address bar when the chat is open.\n3. [On a computer] Alternative: export chat history as JSON; the sender ID is in the file.\nWarning: Do not forward messages to ID bots or use unofficial Telegram apps. They send the message to a stranger.</string>
+    <string name="sc_perm_id_facebook_steps">1. [On your phone or computer] Address bar: check for facebook.com/profile.php?id=NUMBER.\n2. [On a computer] Otherwise, right-click on the profile &gt; View page source and search for \"entity_id\", \"userID\" or \"fb://profile/\".\n3. [On a computer or phone] Verify by opening facebook.com/profile.php?id=NUMBER in a browser.</string>
+    <string name="sc_perm_id_instagram_steps">1. [On your phone] Instagram has no official permanent ID display: copy profile link, post links, and reel links immediately.\n2. [On your phone] Open profile menu (⋮) &gt; \"About this account\" and screenshot account history.\n3. [On a computer] Optional: right-click profile &gt; View page source and search for user ID (marked \"may not work\" on recent versions).\nWarning: Do not use third-party online ID lookup sites — they can be scams or harvest data.</string>
+    <string name="sc_perm_id_tiktok_steps">1. [On a computer] Open tiktok.com/@username in a browser &gt; right-click &gt; View page source &gt; search for \"userID\" or \"authorId\".\n2. [On your phone] Save direct video links and profile share links as essential corroborating evidence.</string>
+    <string name="sc_perm_id_whatsapp_steps">1. [On your phone] The phone number is the permanent identifier: enter the full phone number with country code (+251 for Ethiopia).\n2. [On your phone] Take an uncropped screenshot of the contact info page showing the phone number and About text.</string>
+    <string name="sc_perm_id_sms_steps">1. [On your phone] The phone number is the permanent identifier: enter the full sender or caller number with +251.\n2. [On your phone] Take an uncropped screenshot of the message details or call log showing the number, date, and exact time.</string>
+
+    <!-- Evidence Assistant: Permanent ID Capture, Provenance & Verification -->
+    <string name="suspect_how_found_label">How did you find it?</string>
+    <string name="capture_method_desktop_setting">Desktop setting</string>
+    <string name="capture_method_page_source">Page source</string>
+    <string name="capture_method_link">Link</string>
+    <string name="capture_method_chat_export">Chat export</string>
+    <string name="capture_method_phone_number">Phone number</string>
+    <string name="capture_method_other">Other</string>
+    <string name="suspect_reopened_check">I reopened the profile with this ID to check it</string>
+    <string name="suspect_captured_time_fmt">Captured: %1$s</string>
+    <string name="suspect_form_safety_reminder">Give this to the police or the platform. Do not confront the person or share it publicly.</string>
+    <string name="suspect_field_tt_id">TikTok User ID / authorId (from page source)</string>
+    <string name="howto_tt_numeric_id">On a computer, open profile &gt; View page source &gt; search \"userID\" or \"authorId\".</string>
+    <string name="suspect_field_ig_id">Instagram User ID (optional, page source)</string>
+    <string name="howto_ig_numeric_id">No official display. On a computer, View page source may reveal user ID. Do not use online lookup tools.</string>
+    <string name="suspect_reopened_verified_yes">Verified by reopening: Yes</string>
+    <string name="suspect_reopened_verified_no">Verified by reopening: No</string>
 </resources>
